@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"de.dlr.proseo.api.prip"},{"l":"de.dlr.proseo.api.prip.odata"},{"l":"de.dlr.proseo.api.prip.rest"},{"l":"de.dlr.proseo.api.prip.rest.model"}]

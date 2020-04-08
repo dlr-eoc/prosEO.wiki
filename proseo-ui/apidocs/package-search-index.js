@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"de.dlr.proseo.procmgr.rest"},{"l":"de.dlr.proseo.procmgr.rest.model"},{"l":"de.dlr.proseo.ui.backend"},{"l":"de.dlr.proseo.ui.cli"},{"l":"de.dlr.proseo.ui.cli.parser"},{"l":"de.dlr.proseo.ui.gui"}]

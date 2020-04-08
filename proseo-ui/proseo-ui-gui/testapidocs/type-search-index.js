@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"de.dlr.proseo.ui.gui","l":"MissionRestController"},{"p":"de.dlr.proseo.ui.gui","l":"OrderRestController"},{"p":"de.dlr.proseo.ui.gui","l":"processorClassGUITest"}]
