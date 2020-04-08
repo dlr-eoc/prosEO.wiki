@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"de.dlr.proseo.prodclmgr.rest","l":"ProductClassControllerTest"},{"p":"de.dlr.proseo.prodclmgr","l":"ProductClassTestConfiguration"},{"p":"de.dlr.proseo.prodclmgr.rest.model","l":"ProductClassUtilTest"}]
