@@ -44,7 +44,7 @@ a given output (target) product class (which again can be a user-level data prod
 auxiliary product etc.), and they specify the retrieval policies to apply to each of the input product classes (e. g. “ValIntersect”
 meaning “select all products, whose validity period intersects somehow with the validity period of the output product).
 
-![prosEO core data model](src/images/proseEOCoreDataModel.png)
+![prosEO core data model](https://github.com/dlr-eoc/prosEO/blob/master/src/images/prosEOCoreDataModel.png)
 
 Thinking in product dependencies like this turns the usual logic of specifying processing orders around, as the core data model
 in the figure above shows:
@@ -76,7 +76,7 @@ arbitrary number of processing facilities for the actual workload of processing 
 brain and the hands are not required to reside on the same cloud system; however, to ensure scalability the hands rely on the
 Kubernetes infrastructure.
 
-![prosEO components](src/images/proseEOComponents.png)
+![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/proseEOComponents.png)
 
 
 ## Operational Scenarios
@@ -301,7 +301,7 @@ into a redirection URL, which can be used by the client (usually automatically) 
 that it uses the same authentication info for the data download as it used for the initial request, otherwise the download attempt
 will fail with a “401 NOT AUTHORIZED” HTTP status.
 
-![PRIP communication sequence](src/images/PRIPCommunicationDiagram.png)
+![PRIP communication sequence](https://github.com/dlr-eoc/prosEO/blob/master/src/images/PRIPCommunicationDiagram.png)
 
 
 ## Users, Roles and Authentication
