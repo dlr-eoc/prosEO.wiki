@@ -76,7 +76,7 @@ arbitrary number of processing facilities for the actual workload of processing 
 brain and the hands are not required to reside on the same cloud system; however, to ensure scalability the hands rely on the
 Kubernetes infrastructure.
 
-![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/proseEOComponents.png)
+![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/prosEOComponents.png)
 
 
 ## Operational Scenarios
