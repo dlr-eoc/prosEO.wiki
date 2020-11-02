@@ -25,7 +25,7 @@ provide some tutorials to support your first steps with prosEO:
 
 The following guides provide detailed reference material on prosEO:
 - [Deployment Guide](TODO)
-- [Graphical User Interface (GUI) Guide](TODO)
+- [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](1.-prosEO-CLI%3A-Introduction)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
 - [Native API Reference Guide](TODO)
