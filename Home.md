@@ -25,9 +25,10 @@ provide some tutorials to support your first steps with prosEO:
 ## Reference Information
 
 The following guides provide detailed reference material on prosEO:
-- [Deployment Guide](TODO)
+- [Deployment Guide](Deployment-Guide)
 - [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](1.-prosEO-CLI%3A-Introduction)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
-- [Native API Reference Guide](TODO)
-- [prosEO Javadocs](TODO)
+- [Native API Reference Guide](Native-API-Reference-Guide)
+- [prosEO Javadocs](prosEO-Javadocs)
+- [Data Model Reference](Data-Model-Reference)
