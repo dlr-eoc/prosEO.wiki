@@ -9,7 +9,7 @@ The prosEO Metadata Database holds all knowledge about products,
 processors, processor configurations, orders and jobs in the
 reprocessing system. An overview diagram is given in Figure ‎2‑1 below.
 
-<img src="https://github.com/dlr-eoc/prosEO/blob/master/src/images/prosEOMetadataDatabase.png" title="prosEO Metadata Database" style="width:6.46512in;height:4.55039in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/prosEOMetadataDatabase.png" title="prosEO Metadata Database" style="width:6.46512in;height:4.55039in" />
 
 <span id="_Ref23231061" class="anchor"></span>Figure ‎2‑1: Product,
 processor, order and job metadata database
@@ -125,7 +125,7 @@ multiple missions. Therefore, a mission metadata model has been designed
 for the configuration of individual missions operating one or more
 spacecrafts each:
 
-<img src="media/image8.png" title="Configuration Data" style="width:6.00775in;height:2.74419in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ConfigurationData.png" title="Configuration Data" style="width:6.00775in;height:2.74419in" />
 
 <span id="_Toc31304595" class="anchor"></span>Figure ‎2‑2: Data model
 extension for multi-mission configuration
@@ -182,22 +182,22 @@ Data Model Aspects
 Several aspects of the data model are shown in greater detail in the
 following diagrams.
 
-<img src="media/image9.png" title="Detailed Design Product" style="width:6.47287in;height:4.33333in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProduct.png" title="Detailed Design Product" style="width:6.47287in;height:4.33333in" />
 
 <span id="_Toc31304596" class="anchor"></span>Figure ‎2‑3: Data model
 for product classes and products
 
-<img src="media/image10.png" title="Detailed Design Processor" style="width:6.46512in;height:4.08527in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProcessor.png" title="Detailed Design Processor" style="width:6.46512in;height:4.08527in" />
 
 <span id="_Toc31304597" class="anchor"></span>Figure ‎2‑4: Data model
 for processor classes, processors and configurations
 
-<img src="media/image11.png" title="Detailed Design Order" style="width:6.46512in;height:3.37209in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignOrder.png" title="Detailed Design Order" style="width:6.46512in;height:3.37209in" />
 
 <span id="_Toc31304598" class="anchor"></span>Figure ‎2‑5: Data model
 for order entry and job generation
 
-<img src="media/image12.png" title="Detailed Design User Mgmt" style="width:4.83721in;height:3.6124in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignUserMgmt.png" title="Detailed Design User Mgmt" style="width:4.83721in;height:3.6124in" />
 
 <span id="_Toc31304599" class="anchor"></span>Figure ‎2‑6: Data model
 for user management
