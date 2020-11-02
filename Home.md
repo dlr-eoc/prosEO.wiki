@@ -8,7 +8,7 @@ data as desired by a configured mission. The technical infrastructure used to de
 multi-mission infrastructure by design, with strict separation of competences and concerns.
 
 A full description of the design approach can be found in
-[Building a Production Service Based on prosEO](https://github.com/dlr-eoc/prosEO/wiki/Building-a-Production-Service-Based-on-prosEO).
+[Building a Production Service Based on prosEO](Building-a-Production-Service-Based-on-prosEO).
 
 
 ## Tutorials
@@ -26,7 +26,7 @@ provide some tutorials to support your first steps with prosEO:
 The following guides provide detailed reference material on prosEO:
 - [Deployment Guide](TODO)
 - [Graphical User Interface (GUI) Guide](TODO)
-- [Command Line Interface (CLI) Guide](TODO)
+- [Command Line Interface (CLI) Guide](1.-prosEO-CLI:-Introduction)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
 - [Native API Reference Guide](TODO)
 - [prosEO Javadocs](TODO)
