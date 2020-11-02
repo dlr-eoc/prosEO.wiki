@@ -212,7 +212,7 @@ way this document is generated):
 General Classes
 ---------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
@@ -312,7 +312,7 @@ General Classes
 Mission Configuration
 ---------------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
