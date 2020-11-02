@@ -9,7 +9,7 @@ The prosEO Metadata Database holds all knowledge about products,
 processors, processor configurations, orders and jobs in the
 reprocessing system. An overview diagram is given in Figure ‎2‑1 below.
 
-<img src="media/image7.png" title="prosEO Metadata Database" style="width:6.46512in;height:4.55039in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/prosEOMetadataDatabase.png" title="prosEO Metadata Database" style="width:6.46512in;height:4.55039in" />
 
 <span id="_Ref23231061" class="anchor"></span>Figure ‎2‑1: Product,
 processor, order and job metadata database
