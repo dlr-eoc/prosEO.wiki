@@ -1,4 +1,32 @@
-Welcome to the prosEO wiki!
+# Welcome to the prosEO wiki!
 
-In due course you will find here all the documentation available for prosEO. We will start with the Javadocs and the REST API.
+## Introduction
 
+The “prosEO” software system is an open-source processing control system is designed to perform all activities required to process
+Earth Observation satellite data (e. g. Sentinel data), generating user-level data, engineering data and/or housekeeping telemetry
+data as desired by a configured mission. The technical infrastructure used to deliver the Production Service is a cloud-native
+multi-mission infrastructure by design, with strict separation of competences and concerns.
+
+A full description of the design approach can be found in
+[Building a Production Service Based on prosEO](https://github.com/dlr-eoc/prosEO/wiki/Building-a-Production-Service-Based-on-prosEO).
+
+
+## Tutorials
+
+Processing earth observation data is no easy task, and configuring a generic processing system like prosEO may be challenging. We therefore
+provide some tutorials to support your first steps with prosEO:
+- [What To Do Before Configuring prosEO](TODO)
+- [Creating and Configuring a Mission](TODO)
+- [Writing and Integrating Data Processors](TODO)
+- [Using the Role-based Access Model](TODO)
+
+
+## Reference Information
+
+The following guides provide detailed reference material on prosEO:
+- [Deployment Guide](TODO)
+- [Graphical User Interface (GUI) Guide](TODO)
+- [Command Line Interface (CLI) Guide](TODO)
+- [Product Query and Download Guide (PRIP API Reference)](TODO)
+- [Native API Reference Guide](TODO)
+- [prosEO Javadocs](TODO)
