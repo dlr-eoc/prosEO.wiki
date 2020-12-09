@@ -3,6 +3,17 @@ Table of Content
 
 [Data Model Overview](#data-model-overview)
 1. [General Approach](#general-approach)
+2. [Data Model Aspects](#data-model-aspects)
+[Class Descriptions](#class-descriptions)
+1. [General Classes](#general-classes)
+2. [Mission Configuration](#mission-configuration)
+3. [Product Classes, Selection Rules and Products](#product-classes-selection-rules-and-products)
+4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
+5. [Order Entry and Job Generation](#order-entry-and-job-generation)
+6. [User Management](#user-management)
+
+Last updated: 2020-12-09 (version 1.3)
+
 
 Data Model Overview
 ===================
@@ -228,7 +239,7 @@ General Classes
 <tr class="odd">
 <td>PersistentObject</td>
 <td><p>The root class of all persistent objects. It provides an ID, a version and a set of mission-specific parameters for the object.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -254,7 +265,7 @@ General Classes
 <td>Parameter</td>
 <td><p>This class allows to add mission-specific parameters to any persistent object. A parameter consists of a type (of the enum ParameterType) and a value with a class that corresponds to the type.</p>
 <p>Example: Parameters for S5P include "collectionNumber", "revision" etc.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -284,7 +295,7 @@ General Classes
 <tr class="odd">
 <td>ParameterType</td>
 <td><p>The Java data type of the parameter</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -328,7 +339,7 @@ Mission Configuration
 <tr class="odd">
 <td>Mission</td>
 <td><p>An Earth Observation mission (currently only Sentinel-5P).</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -373,7 +384,7 @@ Mission Configuration
 <tr class="even">
 <td>Spacecraft</td>
 <td><p>A spacecraft used for a specific Mission. A Mission may operate more than one spacecraft.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -398,7 +409,7 @@ Mission Configuration
 <tr class="odd">
 <td>Payload</td>
 <td><p>The payload of a spacecraft, e. g. the TROPOMI instrument of Sentinel-5P. A spacecraft may have multiple payloads, each with its own set of ProductClasses.</p>
-<table style="width:100%">
+<table>
 <tbody>
 <tr class="odd">
 <td><em>Attribute</em></td>
@@ -412,7 +423,7 @@ Mission Configuration
 <td>Orbit</td>
 <td><p>The description of an orbit identified by its start and stop times (e. g. the "spacecraft midnight" events of the Sentinel-5P satellite). There must be no time gap between subsequent orbits of the same spacecraft.</p>
 <p>Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds spread evenly over the last 1000 seconds of the day) and to a microsecond precision. The public static variable orbitTimeFormatter gives a standard format for parsing and formatting orbit times.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -448,7 +459,7 @@ configuration class detail
 Product Classes, Selection Rules and Products
 ---------------------------------------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
@@ -459,7 +470,7 @@ Product Classes, Selection Rules and Products
 <tr class="odd">
 <td>ProductClass</td>
 <td><p>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. Alternatively a ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products).</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -484,16 +495,21 @@ Product Classes, Selection Rules and Products
 <td>A short description of the product type to display as informational text on the user interface</td>
 </tr>
 <tr class="even">
+<td>processingLevel</td>
+<td>ProcessingLevel</td>
+<td>The level of processing required for this product class (roughly equivalent to the number of processing steps required to produce data of this product class from unprocessed [level 0] data)</td>
+</tr>
+<tr class="odd">
 <td>productFileTemplate</td>
 <td>String</td>
 <td>Template for the generation of product files, indicating variable parts using Spring Expression Language; overrides file naming convention set in the Mission object.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>productType</td>
 <td>String</td>
 <td>The product type as it is agreed in the mission specification documents (e. g. L2_CLOUD___); unique within a mission</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>visibility</td>
 <td>ProductVisibility</td>
 <td>Visibility of products of this class to external users (internally all products are visible at all times)</td>
@@ -504,7 +520,7 @@ Product Classes, Selection Rules and Products
 <tr class="even">
 <td>ProductVisibility</td>
 <td><p>Visibility of products to external users (internally all products are visible at all times)</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -528,9 +544,73 @@ Product Classes, Selection Rules and Products
 </table></td>
 </tr>
 <tr class="odd">
+<td>ProcessingLevel</td>
+<td><p>Processing level, usually indicating the number of processing steps required to create a product of this class from unprocessed ("level 0") data. The enumeration values have been derived from a number of sources (listed below).</p>
+<p><em>Justification:</em>Informational attribute requested in ESA's Sentinel-5P Product Unit Definition and Metadata ICD (ESA-EOPG-EOPGC-SP-4, issue 1.4; a similar attribute will probably be requested for other Sentinel missions). In the framework of the Sentinel missions at least the following processing levels are used: L0, L1, L1A, L1B, L1C, L2, L2A, L2C. Processing of L3 products is planned for Sentinel-5P.</p>
+<p><em>Sources:</em></p>
+<p>[1] https://science.nasa.gov/earth-science/earth-science-data/data-processing-levels-for-eosdis-data-products/</p>
+<p>[2] https://cera-www.dkrz.de/docs/PostprocessingLevelDescriptions_for_CERA.pdf (based on [1])</p>
+<p>[3] http://uregina.ca/piwowarj/Think/ProcessingLevels.html</p>
+<p>[4] https://sentinel.esa.int/web/sentinel/sentinel-technical-guides</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L0</td>
+<td>Level zero: Reconstructed, unprocessed instrument and payload data at full resolution, with any and all communications artifacts</td>
+</tr>
+<tr class="even">
+<td>L1</td>
+<td>Level one: Data derived from level 0 at the instrument’s full time/space resolution, including supplemental information needed for further processing; the generic level L1 shall only be used, if none of the more specific levels L1A, L1B, L1C is applicable</td>
+</tr>
+<tr class="odd">
+<td>L1A</td>
+<td>Level 1A: Reconstructed, unprocessed instrument data at full resolution, time-referenced, and annotated with ancillary information, including radiometric and geometric calibration coefficients and georeferencing parameters</td>
+</tr>
+<tr class="even">
+<td>L1B</td>
+<td>Level 1B: Level 1A data that have been processed to sensor units</td>
+</tr>
+<tr class="odd">
+<td>L1C</td>
+<td>Level 1C: Further processed data at sensor units (e. g. orthorectified data)</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>Level 2: Data derived from Level 1 data that have been processed to geophysical quantities of interest, e.g. wave height, cloud fraction, aerosol optical depth or radiation at the top of atmosphere, possibly including uncertainty or quality estimates; the generic level L2 shall only be used, if none of the more specific levels L2A, L2B, L2C is applicable</td>
+</tr>
+<tr class="odd">
+<td>L2A</td>
+<td>Level 2A: Level 2 data in a first or intermediate processing stage</td>
+</tr>
+<tr class="even">
+<td>L2B</td>
+<td>Level 2B: Further processed level 2(A) data</td>
+</tr>
+<tr class="odd">
+<td>L2C</td>
+<td>Level 2C: Sometimes referred to as “level 2 cumulative”, i. e. aggregation of level 2 data over a larger time frame</td>
+</tr>
+<tr class="even">
+<td>L3</td>
+<td>Level 3: Variables mapped on uniform space-time grid scales (resampling), usually with some completeness and consistency; some sources (e. g. [3]) differentiate further into levels 3A, 3B etc.</td>
+</tr>
+<tr class="odd">
+<td>L4</td>
+<td>Level 4: Further derived products, e.g. climate indices, obtained from analysis of multiple lower-level products</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
 <td>SimpleSelectionRule</td>
 <td><p>A rule defining the required input ProductTypes for a certain output ProductType using an ordered list of SelectionPolicys. When selecting applicable Products for a JobStep the matching SelectionPolicy defines whether a Product satisfies a ProductQuery. Simple Selection Rules may be restricted to be applicable for only a well-defined set of Configured Processors.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -557,16 +637,16 @@ Product Classes, Selection Rules and Products
 <tr class="even">
 <td>mode</td>
 <td>String</td>
-<td>Processing mode, for which this selection rule is valid (level 7 "Mode" from Generic IPF Interface Specifications, sec. 4.1.3); this is restricted by the processing modes defined for the mission, but the (self evident and default) special value "ALWAYS" is always valid. If for both "ALWAYS" and a more specific processing modes Selection Rules are found for a given soure product class and configured processor combination, the rule for the specific processing mode prevails.</td>
+<td>Processing mode, for which this selection rule is valid (level 7 "Mode" from Generic IPF Interface Specifications, sec. 4.1.3); the attribute is optional, its values are restricted by the processing modes defined for the mission. If Selection Rules both without a mode and with a specific processing mode exist for a given source product class and configured processor combination, the rule for the specific processing mode prevails.</td>
 </tr>
 </tbody>
 </table></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>SimplePolicy</td>
 <td><p>A product retrieval policy consisting of a retrieval mode and a time interval with delta times as defined in Annex B of ESA's Generic IPF Interface Specifications.</p>
 <p>Note: As a future extension selection policies based on spatial coverage are envisioned.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -588,10 +668,10 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>DeltaTime</td>
 <td><p>Class representing a single overlapping time period</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -613,11 +693,11 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>PolicyType</td>
 <td><p>Available policy types as defined in ESA's Generic IPF Interface Specifications.</p>
 <p>Note: For Sentinel-5P only the policies LatestValCover, LatestValIntersect, ValIntersect, LatestValidityClosest, LatestValidity are used.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -661,7 +741,7 @@ Product Classes, Selection Rules and Products
 <p>Basically the outcomes of this mode is the same as the following sequence is applied:</p>
 <ol type="1">
 <li><p>Get files with “ValCover” mode</p></li>
-<li><p>Among the returned files select the one with start time closest to t0-dt0.</p></li>
+<li><p>Among the returned files select the one with start time closest to t<sub>0</sub>-dt<sub>0</sub>.</p></li>
 </ol></td>
 </tr>
 <tr class="even">
@@ -674,24 +754,24 @@ Product Classes, Selection Rules and Products
 </tr>
 <tr class="even">
 <td>LatestValidityClosest</td>
-<td>This mode gets the latest file which is nearest to ((t0–dt0)+( t1+dt1))/2.</td>
+<td>This mode gets the latest file which is nearest to ((t<sub>0</sub>–dt<sub>0</sub>)+( t<sub>1</sub>+dt<sub>1</sub>))/2.</td>
 </tr>
 <tr class="odd">
 <td>LatestValIntersect</td>
-<td>This mode gets the latest file that covers partly time interval [t0 – dt0 , t1 + dt1]. The latest record is the one with the more recent Generation Date.</td>
+<td>This mode gets the latest file that covers partly time interval [t<sub>0</sub> – dt<sub>0</sub> , t<sub>1</sub> + dt<sub>1</sub>]. The latest record is the one with the more recent Generation Date.</td>
 </tr>
 <tr class="even">
 <td>ValCover</td>
-<td>This mode gets all files that cover entirely time interval [t0 – dt0 , t1 + dt1].</td>
+<td>This mode gets all files that cover entirely time interval [t<sub>0</sub> – dt<sub>0</sub> , t<sub>1</sub> + dt<sub>1</sub>].</td>
 </tr>
 <tr class="odd">
 <td>ValIntersect</td>
-<td>This mode gets all files that cover partly time interval [t0 – dt0 , t1 + dt1].</td>
+<td>This mode gets all files that cover partly time interval [t<sub>0</sub> – dt<sub>0</sub> , t<sub>1</sub> + dt<sub>1</sub>].</td>
 </tr>
 </tbody>
 </table></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Product</td>
 <td><p>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.</p>
 <p>Products are considered equal if either of the following alternatives holds:</p>
@@ -712,7 +792,7 @@ Product Classes, Selection Rules and Products
 </ol>
 <p>Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.</p>
 <p>If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -769,10 +849,10 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>ProductQuality</td>
 <td><p>Quality annotation for products (determin<strong>e</strong>d by processor configuration)</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -799,10 +879,10 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ProductionType</td>
 <td><p>Production context for the generation of a product (from the ESA PRIP API specification, ESA-EOPG-EOPGC-IF-3, issue 1.4, sec. 3.2)</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -825,11 +905,11 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>ProductFile</td>
 <td><p>The data file and pertinent auxiliary files for a product at a given processing facility. Each product has at most one</p>
 <p>* data file representation at each of the processing facilities.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -896,10 +976,10 @@ Product Classes, Selection Rules and Products
 </tbody>
 </table></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>StorageType</td>
 <td><p>The available storage types</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -931,7 +1011,7 @@ selection rule and product class detail
 Processor Classes, Versions and Configurations
 ----------------------------------------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
@@ -942,7 +1022,7 @@ Processor Classes, Versions and Configurations
 <tr class="odd">
 <td>ProcessorClass</td>
 <td><p>A type of processor capable of generating products of a specific set of ProductClasses. There can be only one ProcessorClass capable of generating products of any one ProductClass.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -962,7 +1042,7 @@ Processor Classes, Versions and Configurations
 <tr class="even">
 <td>Processor</td>
 <td><p>A specific version of a ProcessorClass. Each permissible combination of a specific Processor with a specific Configuration is modelled as a ConfiguredProcessor. A Processor can consist of multiple tasks (note: for Sentinel-5P only one task per Processor is expected).</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1017,7 +1097,7 @@ Processor Classes, Versions and Configurations
 <tr class="odd">
 <td>Task</td>
 <td><p>A single, separately adressable execution step of a Processor. Tasks may be flagged as "external", in which case the input data products are forwarded to an external entity for processing, and the output products are retrieved from that external entity. (Level 4 "Task" from Generic IPF Interface Specifications, sec. 4.1.3)</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1062,7 +1142,7 @@ Processor Classes, Versions and Configurations
 <tr class="even">
 <td>Configuration</td>
 <td><p>A specific processor configuration, tied to a specific ConfiguredProcessor object. It mainly consists of a set of configuration files and template information for creating Job Order files for the associated processor.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1087,11 +1167,16 @@ Processor Classes, Versions and Configurations
 <td>Dynamic processing parameters, the values denoting default values, which may be changed by the Job Order File generator ("List_of_Dyn_ProcParam" from Generic IPF Interface Specifications, sec. 4.1.3).</td>
 </tr>
 <tr class="even">
+<td>mode</td>
+<td>String</td>
+<td>The processing mode, for which this configuration is valid; optional attribute, if set, it must match one of the processing modes for the mission. If not set, this configuration is valid for all processing modes; if for any individual planning case both a configuration without a mode and a configuration with a mode matching the requested processing mode exists, the more specific configuration prevails. Note that this does not make the "Processing_Mode" dynamic parameter obsolete: Since this parameter is mission-specific, no generic approach can ensure that it is set properly (or at all).</td>
+</tr>
+<tr class="odd">
 <td>processorClass</td>
 <td>ProcessorClass</td>
 <td>The processor class this configuration version belongs to</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>productQuality</td>
 <td>ProductQuality</td>
 <td>Indicates the suitability for general use of products generated with this configuration</td>
@@ -1102,7 +1187,7 @@ Processor Classes, Versions and Configurations
 <tr class="odd">
 <td>ConfigurationFile</td>
 <td><p>A processor configuration file; configuration files must be provided statically to the processor container and will not be stored in the Storage Manager</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1127,7 +1212,7 @@ Processor Classes, Versions and Configurations
 <tr class="even">
 <td>InputFile</td>
 <td><p>Input files for inclusion in generated Job Order Files; these files will be stored in the Storage Manager and provided from there, if they have the file name type "Physical".</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1157,7 +1242,7 @@ Processor Classes, Versions and Configurations
 <tr class="odd">
 <td>ConfiguredProcessor</td>
 <td><p>A specific version of a Processor combined with a specific Configuration object (i. e. a specific set of configuration data for the given processor version). A ConfiguredProcessor is what must be specified for the generation of the products of a prosEO order.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1193,7 +1278,7 @@ class, version and configuration class detail
 Order Entry and Job Generation
 ------------------------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
@@ -1204,7 +1289,7 @@ Order Entry and Job Generation
 <tr class="odd">
 <td>ProcessingOrder</td>
 <td><p>A customer order to process a specific set of ProductClasses for a specific period of time using a specific set of ConfiguredProcessors. An order may have properties like a product quality indicator (test vs operational), specific product delivery endpoints, specific (potentially mission-dependent) product generation attributes (e. g. a Copernicus collection number) etc.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1285,7 +1370,7 @@ Order Entry and Job Generation
 <tr class="even">
 <td>InputFilter</td>
 <td><p>Filter conditions to apply to an input product of a specific product class in addition to filter conditions contained in the applicable selection rule</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1305,7 +1390,7 @@ Order Entry and Job Generation
 <tr class="odd">
 <td>ClassOutputParameter</td>
 <td><p>Set of parameters to apply to a generated product of the referenced product class replacing the general output parameters</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1336,7 +1421,7 @@ Order Entry and Job Generation
 <p>RUNNING -&gt; FAILED: All jobs have been completed, but at least one of them failed</p>
 <p>PLANNED -&gt; FAILED: The order was cancelled by the operator</p>
 <p>COMPLETED/FAILED -&gt;; CLOSED: Delivery/failure has been acknowledged by customer and/or order fee has been paid</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1390,7 +1475,7 @@ Order Entry and Job Generation
 <tr class="even">
 <td>OrderSlicingType</td>
 <td><p>Possible methods for partitioning the order time period into individual job time periods for product generation</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1417,7 +1502,7 @@ Order Entry and Job Generation
 <td>Job</td>
 <td><p>A collection of job steps required to fulfil an order for a specific period of time (e. g. one orbit).</p>
 <p>Note: As a future extension a selection by geographical area in addition to or instead of a period of time is envisioned.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1457,7 +1542,7 @@ Order Entry and Job Generation
 <tr class="even">
 <td>JobState</td>
 <td><p>Enumeration describing possible job states.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1499,7 +1584,7 @@ Order Entry and Job Generation
 <tr class="even">
 <td>JobStep</td>
 <td><p>A single processor execution to produce a defined output product based on a defined set of required input product (modelled as ProductQuery objects). A JobStep can be executed as soon as all its ProductQuerys are satisfied.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1564,7 +1649,7 @@ Order Entry and Job Generation
 <tr class="odd">
 <td>JobStepState</td>
 <td><p>The possible processing states for a job step</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1606,7 +1691,7 @@ Order Entry and Job Generation
 <tr class="odd">
 <td>ProductQuery</td>
 <td><p>A ProductQuery models the need of a JobStep to use a Product of a certain ProductClass for a specific time period. The time period can be defined by conditions, and a Product is said to satisfy a ProductQuery, if it matches the given conditions. A JobStep can be executed as soon as all its ProductQuerys are satisfied.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1646,7 +1731,7 @@ Order Entry and Job Generation
 <tr class="even">
 <td>ProcessingFacility</td>
 <td><p>A processing facility for running prosEO jobs and storing prosEO product files, e. g. at a cloud service provider.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1666,29 +1751,29 @@ Order Entry and Job Generation
 <td>A short description of the processing facility</td>
 </tr>
 <tr class="odd">
+<td>facilityState</td>
+<td>FacilityState</td>
+<td>The run state the facility currently is in</td>
+</tr>
+<tr class="even">
 <td>localStorageManagerUrl</td>
 <td>string</td>
 <td>URL of the locally accessible Storage Manager instance on a specific processing node (to be used by the Processing Engine). This URL shall contain the string "%NODE_IP%", which will be replaced by the actual node IP of the Kubernetes worker node.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>name</td>
 <td>String</td>
 <td>The facility name (unique key)</td>
 </tr>
-<tr class="odd">
-<td>processingEnginePassword</td>
-<td>string</td>
-<td>Password for connecting to this facility's processing engine (Kubernetes instance)</td>
-</tr>
 <tr class="even">
+<td>processingEngineToken</td>
+<td>string</td>
+<td>Authentication token for connecting to this facility's processing engine (Kubernetes instance)</td>
+</tr>
+<tr class="odd">
 <td>processingEngineUrl</td>
 <td>String</td>
 <td>The URL to access this facility's processing engine (Kubernetes instance)</td>
-</tr>
-<tr class="odd">
-<td>processingEngineUser</td>
-<td>string</td>
-<td>User name for connecting to this facility's processing engine (Kubernetes instance)</td>
 </tr>
 <tr class="even">
 <td>storageManagerPassword</td>
@@ -1708,6 +1793,53 @@ Order Entry and Job Generation
 </tbody>
 </table></td>
 </tr>
+<tr class="odd">
+<td>FacilityState</td>
+<td><p>For the user as well as for planning and product access purposes it is important to know, whether a processing facility is operational or not. To this end the enumeration FacilityState provides the following values:</p>
+<ul>
+<li><p>DISABLED</p></li>
+<li><p>STOPPED</p></li>
+<li><p>STARTING</p></li>
+<li><p>RUNNING</p></li>
+<li><p>STOPPING</p></li>
+</ul>
+<p>Allowed state transitions are DISABLED &lt;--&gt; STOPPED --&gt; STARTING --&gt; RUNNING --&gt; STOPPING --&gt; STOPPED.</p>
+<p>Justification: Processing facilities may be taken down for maintenance, and processing facilities may be defined before they actually become available in the Cloud. Introducing a facility state prevents failing requests to unavailable facilities and creates transparency for the user.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DISABLED</td>
+<td>The processing facility must not be used. All requests concerning a facility in this state shall return the HTTP code 400 (Bad Request)</td>
+</tr>
+<tr class="even">
+<td>RUNNING</td>
+<td>The processing facility is fully available. All requests are allowed.</td>
+</tr>
+<tr class="odd">
+<td>STARTING</td>
+<td>The processing facility is in the run-up process. The facility is available for order planning, job step starting may be initiated, but may time out, all other requests shall return the HTTP code 503 (Temporarily Unavailable) either immediately or after a reasonable time out period.</td>
+</tr>
+<tr class="even">
+<td>STOPPED</td>
+<td>The processing facility is temporarily halted. The facility is available for order planning, but no job steps shall be started, and requests for product ingestion or download shall return the HTTP code 503 (Temporarily Unavailable) immediately.</td>
+</tr>
+<tr class="odd">
+<td>STOPPING</td>
+<td>The processing facility is in the process of being stopped. No new job steps shall be started, but running job steps are allowed to finish and can be queried. All other requests shall return the HTTP code 503 (Temporarily Unavailable) immediately.</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><img src="media/image16.png" title="FacilityState State Machine Diagram" style="width:4.79845in;height:2.77204in" /></td>
+</tr>
 </tbody>
 </table>
 
@@ -1717,7 +1849,7 @@ and job generation class detail
 User Management
 ---------------
 
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><strong>Entity (Class)</strong></th>
@@ -1728,7 +1860,7 @@ User Management
 <tr class="odd">
 <td>User</td>
 <td><p>A prosEO user (actually the user's credentials).</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1768,7 +1900,7 @@ User Management
 <tr class="even">
 <td>Authority</td>
 <td><p>An authority (also called a "privilege") is an atomic entitlement for a user to access a prosEO method or domain object.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1788,7 +1920,7 @@ User Management
 <tr class="odd">
 <td>Group</td>
 <td><p>A group of users</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1813,7 +1945,7 @@ User Management
 <tr class="even">
 <td>GroupAuthority</td>
 <td><p>A group authority (also called a "privilege") is an atomic entitlement for a group of users to access a prosEO method or domain object.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1834,7 +1966,7 @@ User Management
 <td>UserRole</td>
 <td><p>Low-level user roles, which can be bundled for user groups.</p>
 <p>In Spring Security, the user role values are prefixed with "ROLE_" to create authority strings for the Authority and GroupAuthority classes.</p>
-<table style="width:100%">
+<table>
 <thead>
 <tr class="header">
 <th><em>Attribute</em></th>
@@ -1958,3 +2090,4 @@ User Management
 
 <span id="_Toc31304609" class="anchor"></span>Table ‎3‑5: User
 management class detail
+
