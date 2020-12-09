@@ -1,3 +1,8 @@
+Table of Content
+----------------
+
+[Data Model Overview](#data-model-overview)
+1. [General Approach](#general-approach)
 
 Data Model Overview
 ===================
