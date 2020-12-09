@@ -1687,7 +1687,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="width:100%" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="transform:scale(0.25)" /></td>
 </tr>
 <tr class="odd">
 <td>ProductQuery</td>
