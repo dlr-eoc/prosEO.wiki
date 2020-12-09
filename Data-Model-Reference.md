@@ -1471,7 +1471,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" style="width:100%" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" width="718" height="540" /></td>
 </tr>
 <tr class="even">
 <td>OrderSlicingType</td>
@@ -1580,7 +1580,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" style="width:100%" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" width="668" height="417" /></td>
 </tr>
 <tr class="even">
 <td>JobStep</td>
@@ -1687,7 +1687,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="transform:scale(0.25)" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" width="771" height="519" /></td>
 </tr>
 <tr class="odd">
 <td>ProductQuery</td>
@@ -1839,7 +1839,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" style="transform:scale(0.25)" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" width="613" height="377" /></td>
 </tr>
 </tbody>
 </table>
