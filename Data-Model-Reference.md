@@ -1471,7 +1471,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" style="width:4.79845in;height:3.46938in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" style="width:100%" /></td>
 </tr>
 <tr class="even">
 <td>OrderSlicingType</td>
@@ -1580,7 +1580,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" style="width:4.79845in;height:2.83649in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" style="width:100%" /></td>
 </tr>
 <tr class="even">
 <td>JobStep</td>
@@ -1687,7 +1687,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="width:4.79845in;height:3.0954in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="width:100%" /></td>
 </tr>
 <tr class="odd">
 <td>ProductQuery</td>
@@ -1839,7 +1839,7 @@ Order Entry and Job Generation
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" style="width:4.79845in;height:2.77204in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" style="width:100%" /></td>
 </tr>
 </tbody>
 </table>
