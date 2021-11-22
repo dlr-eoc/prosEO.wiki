@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The “prosEO” software system is an open-source processing control system is designed to perform all activities required to process
+The “prosEO” software system is an open-source processing control system designed to perform all activities required to process
 Earth Observation satellite data (e. g. Sentinel data), generating user-level data, engineering data and/or housekeeping telemetry
 data as desired by a configured mission. The technical infrastructure used to deliver the Production Service is a cloud-native
 multi-mission infrastructure by design, with strict separation of competences and concerns.
