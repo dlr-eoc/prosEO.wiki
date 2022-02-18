@@ -15,6 +15,7 @@ A full description of the design approach can be found in
 
 Processing earth observation data is no easy task, and configuring a generic processing system like prosEO may be challenging. We therefore
 provide some tutorials to support your first steps with prosEO:
+
 - [What To Do Before Configuring prosEO](What-To-Do-Before-Configuring-prosEO)
 - [Creating and Configuring a Mission](Creating-and-Configuring-a-Mission)
 - [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
@@ -25,9 +26,10 @@ provide some tutorials to support your first steps with prosEO:
 ## Reference Information
 
 The following guides provide detailed reference material on prosEO:
+
 - [Deployment Guide](Deployment-Guide)
 - [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](1.-prosEO-CLI%3A-Introduction)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
-- [Native API Reference Guide and Javadocs](apidocs/index.html)
+- [Native API Reference Guide and Javadocs](https:./apidocs/index.html)
 - [Data Model Reference](Data-Model-Reference)

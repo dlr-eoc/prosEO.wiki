@@ -1,11 +1,10 @@
-# What To Do Before Configuring prosEO
-
 This page contains information on the steps recommended before starting to configure a mission in prosEO.
 
 ## Deployment Considerations
 
 There are many different deployment configurations possible for prosEO. The [Deployment Guide](Deployment-Guide) describes
 some of them. However before planning a prosEO deployment, a few initial questions need to be answered:
+
 - *Deployment in the Cloud or on-site?* With a public Cloud deployment, the advantages of e.g. a managed infrastructure or a
   managed Kubernetes environments may be leveraged, but on the other hand for continual operations a Cloud environment
   may not be the most cost-effective approach.
@@ -17,6 +16,7 @@ some of them. However before planning a prosEO deployment, a few initial questio
   technical issue as a business issue. Weighing the cost of a deployment in a public Cloud against an on-site deployment
   requires some understanding of the needed processing power, the data storage requirements (both permanent and transient),
   and especially the external data transfer volumes (both incoming and outgoing).
+
 Further details on the deployment of a prosEO instance can be found in the [Deployment Guide](Deployment-Guide).
 
 
@@ -24,6 +24,7 @@ Further details on the deployment of a prosEO instance can be found in the [Depl
 
 For the mission configuration itself, some basic conventions are required to be set up beforehand in order to streamline
 the configuration process:
+
 - *Input and output product classes:* The names of the product classes (or in some other terminology "product types") for the intended 
   output products as well as for the input and auxiliary products need to be fixed, as these are important for the interface
   to the processors operated by prosEO. The processors will receive so-called Job Order files, and within these the input
@@ -45,7 +46,9 @@ the configuration process:
   as parameter sets evolve over time). It **is** recommended to define a common set of product parameters before integration
   of the processor (i.e. development of their Wrapper classes) starts, because these parameters need to be extracted from the
   product files and updated in the metadata database by the processor-specific Wrapper classes.
+
 For more information on how to configure a mission please read:
+
 - [Creating and Configuring a Mission](Creating-and-Configuring-a-Mission)
 - [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
 
@@ -56,6 +59,7 @@ Some considerations regarding information security are related to the setup of t
 and are discussed in the [Deployment Guide](Deployment-Guide). But on top of these some security configuration at the user level
 is possible and required. prosEO uses a role-based access control (RBAC) model to separate user areas of concern. This model
 has two dimensions:
+
 - *Functional dimension:* Users (or rather user groups) can be assigned privileges to access certain functions of the prosEO
   application systems, e.g. reading data vs. updating, or restricting access to processing orders, to configuration parameters or
   to certain user or programming interfaces.
@@ -66,6 +70,7 @@ has two dimensions:
   mission. The second separation aspect is at the level of products visible on the interfaces (user or programming interfaces).
   Each product class has a "visibility" associated with it, which may be "PUBLIC", "RESTRICTED" or "INTERNAL", and each of
   these visibility levels requires a different privilege to access the products of any given class.
+
 These two dimensions of user privilege configuration require some advance planning to ensure a well-balanced set of permissions
 throughout the system. Further information on this topic including a sample user group setup can be found in
 [Using the Role-based Access Model](Using-the-Role-based-Access-Model).
