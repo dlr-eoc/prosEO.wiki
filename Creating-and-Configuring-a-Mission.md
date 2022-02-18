@@ -96,7 +96,7 @@ The remaining underscore characters are included literally in the template and a
 meaning-bearing parts from each other.
 
 The template contains some idioms for selecting product attributes and formatting them according to the mission needs. Some idioms
-we have come across so far are listed below:
+we have come across so far are listed below (line breaks inserted for readability):
 
 <table>
 <thead>
@@ -116,12 +116,16 @@ we have come across so far are listed below:
   some suitable replacement value</td>
 </tr>
 <tr class="odd">
-  <td>${T(java.time.format.DateTimeFormatter).ofPattern("uuuuMMdd'T'HHmmss").withZone(T(java.time.ZoneId).of("UTC")).format(X)}</td>
+  <td>${T(java.time.format.DateTimeFormatter)<br>
+  &nbsp;&nbsp;.ofPattern("uuuuMMdd'T'HHmmss")<br>
+  &nbsp;&nbsp;.withZone(T(java.time.ZoneId).of("UTC"))<br>
+  &nbsp;&nbsp;.format(X)}</td>
   <td>X</td><td>Include attribute X from class Product, but format it as a time stamp in the format `yyyymmddThhmmss`,
   using the UTC representation of the timestamp stored for the product</td>
 </tr>
 <tr class="even">
-  <td>${(new java.text.DecimalFormat("00000")).format(X}</td><td>X</td><td>Include attribute X from class Product,
+  <td>${(new java.text.DecimalFormat("00000"))<br>
+  &nbsp;&nbsp;.format(X}</td><td>X</td><td>Include attribute X from class Product,
   formatted as a five-digit number with leading zeroes</td>
 </tr>
 </tbody>
