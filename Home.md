@@ -29,6 +29,5 @@ The following guides provide detailed reference material on prosEO:
 - [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](1.-prosEO-CLI%3A-Introduction)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
-- [Native API Reference Guide](Native-API-Reference-Guide)
-- [prosEO Javadocs](prosEO-Javadocs)
+- [Native API Reference Guide and Javadocs](apidocs/index.html)
 - [Data Model Reference](Data-Model-Reference)
