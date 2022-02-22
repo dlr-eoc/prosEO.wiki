@@ -224,6 +224,9 @@ Repeat Password:
 prosEO (no mission)> 
 ```
 
+Passwords must conform to a password policy, which is currently set to be a minimum length of 10 characters and containing at
+least elements of three of the four character groups lowercase letters, uppercase letters, digits and special characters.
+
 Note that you are still not logged in to any mission – given that your are probably just going to configure your first mission
 at all, this is the only way it can be. And it will be for all future mission creations, or whenever you log in as `sysadm` (or
 whatever other user you created with the `ROOT` privilege).
@@ -258,13 +261,146 @@ prosEO (no mission)> mission create --file=PTM.json
 prosEO (no mission)>
 ```
 
-Now you have created your first mission in prosEO.
+Now you have created your first mission in prosEO. 
 
 
 
 ## Setup Users and User Groups
 
-TODO
+Since we are still working with the `sysadm` user, and by definition this user has very restricted privileges (most notably
+it is not able to log in to any mission), the next step is to populate the newly created mission with user groups and users.
+For a detailed discussion of the role-based access control model of prosEO please refer to
+[Using the Role-based Access Model](Using-the-Role-based-Access-Model). For the purpose of this tutorial it may suffice to say
+that:
+
+- Users are always created per mission. So the same username in a different mission technically speaking is a different user
+  in prosEO. This implies that the passwords will be different, unless the users themselves keep them synchronized, and that
+  privileges granted for one mission do not apply to any other mission.
+- Users should not be granted privileges directly. Rather, create user groups representing certain roles in the project/mission,
+  assign privileges to the group and make the users members of their appropriate groups.
+- Low-level privileges are not overlapping (at least that is what we strive for). So having "manager" privileges (i.e. being
+  able to create, update or delete a database object) does not entail having "reader" privileges on the same object. So as a
+  general rule a user group with manager privileges for some database object class should also be assigned reader privileges for it.
+- A general decision should be taken beforehand on whether personalized users shall be used, or functional user names. While
+  the former is recommended from an information security perspective, the latter is often done to avoid problems regarding
+  the storage and processing of personalized user data (with all its implications due to the EU's General Data Protection
+  Regulation [GDPR] and other legal requirements), since user activities are logged to some extent in prosEO.
+  
+First a user to manage all other users needs to be created for the mission. Since the `sysadm` user only has a very limited (!)
+set of privileges, we need to create the user with all necessary permissions in one step:
+
+```
+prosEO (no mission)> user create  --mission=PTM --identFile=usermgr.cred usermgr authorities=ROLE_MISSION_READER,ROLE_USERMGR,ROLE_CLI_USER,ROLE_GUI_USER
+(I2701) User account usermgr created
+prosEO (no mission)> 
+```
+
+The option `--identFile=<path to file>` allows us to specify the user credentials beforehand without resorting to the interactive
+prompt of username and password. The credentials file is a two-line file containing the username in the first and the password
+in the second line, like so:
+
+```
+usermgr
+userMgr.456
+```
+
+*Note:* On Unix-like systems the permissions on the credentials file must be set to readable for the file owner only.
+
+The authorities we grant to the user manager account give it a limited range of action: It is a single-purpose account, which only
+serves to create other users and user groups and assign the necessary privileges to them.
+
+Now the remaining users for the `prosEO Test Mission` can be created. The users are grouped into the following roles:
+
+- `operator`: Creates and manages processing orders and monitors system performance
+- `archivist`: Manages product data, e.g. by uploading additional products and deleting outdated products
+- `engineer`: Performs configuration tasks on the system
+- `approver`: Special role to ensure the four-eyes principle when releasing large (and possibly costly) reprocessing orders
+              into production
+- `prippublic`: Users (e.g. from the scientific community or external archives) who retrieve publicly available products
+              from the PRIP API
+- `externalprocessor`: Accounts for systems performing additional processing tasks externally by downloading intermediate
+              products with `RESTRICTED` visibility and uploading the results to the system
+- `internalprocessor`: Accounts for the data processors controlled by prosEO, which may update product data and upload their 
+              processing results to the system
+              
+The users and groups are created with a CLI script, which can be fed into the CLI from the system command line by way of input
+redirection. To simplify matters for the usage of the test mission, a multi-purpose user `proseo` is created, which effectively
+can do anything on the system except managing users:
+
+```
+login --identFile=testfiles/usermgr.cred PTM
+
+user create --identFile=testfiles/proseo.cred proseo authorities=ROLE_CLI_USER,ROLE_GUI_USER,ROLE_PRIP_USER
+user create --identFile=testfiles/sciuserprip.cred sciuserprip
+user create --identFile=testfiles/cfidevprip.cred cfidevprip
+user create --identFile=testfiles/wrapper.cred wrapper
+
+group create operator
+group grant operator ROLE_MISSION_READER
+group grant operator ROLE_PRODUCTCLASS_READER
+group grant operator ROLE_PRODUCT_READER_ALL
+group grant operator ROLE_PROCESSOR_READER
+group grant operator ROLE_ORDER_READER
+group grant operator ROLE_ORDER_MGR
+group grant operator ROLE_ORDER_PLANNER
+group grant operator ROLE_ORDER_MONITOR
+group grant operator ROLE_FACILITY_READER
+group grant operator ROLE_FACILITY_MONITOR
+
+group create archivist
+group grant archivist ROLE_MISSION_READER
+group grant archivist ROLE_PRODUCTCLASS_READER
+group grant archivist ROLE_PRODUCT_READER_ALL
+group grant archivist ROLE_PRODUCT_INGESTOR
+group grant archivist ROLE_PRODUCT_MGR
+group grant archivist ROLE_FACILITY_READER
+group grant archivist ROLE_FACILITY_MONITOR
+
+group create engineer
+group grant engineer ROLE_MISSION_READER
+group grant engineer ROLE_MISSION_MGR
+group grant engineer ROLE_PRODUCTCLASS_READER
+group grant engineer ROLE_PRODUCTCLASS_MGR
+group grant engineer ROLE_PRODUCT_READER_ALL
+group grant engineer ROLE_PROCESSOR_READER
+group grant engineer ROLE_PROCESSORCLASS_MGR
+group grant engineer ROLE_CONFIGURATION_MGR
+group grant engineer ROLE_FACILITY_READER
+group grant engineer ROLE_FACILITY_MGR
+group grant engineer ROLE_FACILITY_MONITOR
+group grant engineer ROLE_ORDER_READER
+group grant engineer ROLE_ORDER_MONITOR
+
+group create approver
+group grant approver ROLE_ORDER_READER
+group grant approver ROLE_ORDER_APPROVER
+
+group create prippublic
+group grant prippublic ROLE_PRIP_USER
+group grant prippublic ROLE_PRODUCT_READER
+
+group create externalprocessor
+group grant externalprocessor ROLE_PRIP_USER
+group grant externalprocessor ROLE_PRODUCT_READER_RESTRICTED
+group grant externalprocessor ROLE_PRODUCT_INGESTOR
+
+group create internalprocessor
+group grant internalprocessor ROLE_PRODUCT_GENERATOR
+group grant internalprocessor ROLE_PRODUCT_INGESTOR
+group grant internalprocessor ROLE_JOBSTEP_PROCESSOR
+
+group add operator proseo
+group add archivist proseo
+group add engineer proseo
+group add approver proseo
+group add prippublic esaprip
+group add externalprocessor knmiprip
+group add internalprocessor wrapper
+```
+
+For the exact meaning of the privileges assigned to each user group please refer to
+[Using the Role-based Access Model](Using-the-Role-based-Access-Model) and the
+[Data Model Reference](Data-Model-Reference#user-management).
 
 
 ## Configure Product Classes and Selection Rules
