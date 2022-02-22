@@ -589,7 +589,7 @@ Product Classes, Selection Rules and Products
 </tr>
 <tr class="even">
 <td>L1</td>
-<td>Level one: Data derived from level 0 at the instrument’s full time/space resolution, including supplemental information needed for further processing; the generic level L1 shall only be used, if none of the more specific levels L1A, L1B, L1C is applicable</td>
+<td>Level one: Data derived from Level 0 at the instrument’s full time/space resolution, including supplemental information needed for further processing; the generic level L1 shall only be used, if none of the more specific levels L1A, L1B, L1C is applicable</td>
 </tr>
 <tr class="odd">
 <td>L1A</td>

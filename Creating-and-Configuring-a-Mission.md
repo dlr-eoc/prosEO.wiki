@@ -328,12 +328,12 @@ redirection. To simplify matters for the usage of the test mission, a multi-purp
 can do anything on the system except managing users:
 
 ```
-login --identFile=testfiles/usermgr.cred PTM
+login --identFile=usermgr.cred PTM
 
-user create --identFile=testfiles/proseo.cred proseo authorities=ROLE_CLI_USER,ROLE_GUI_USER,ROLE_PRIP_USER
-user create --identFile=testfiles/sciuserprip.cred sciuserprip
-user create --identFile=testfiles/cfidevprip.cred cfidevprip
-user create --identFile=testfiles/wrapper.cred wrapper
+user create --identFile=proseo.cred proseo authorities=ROLE_CLI_USER,ROLE_GUI_USER,ROLE_PRIP_USER
+user create --identFile=sciuserprip.cred sciuserprip
+user create --identFile=cfidevprip.cred cfidevprip
+user create --identFile=wrapper.cred wrapper
 
 group create operator
 group grant operator ROLE_MISSION_READER
@@ -405,7 +405,109 @@ For the exact meaning of the privileges assigned to each user group please refer
 
 ## Configure Product Classes and Selection Rules
 
-TODO
+Product classes and their dependencies, expressed as selection rules, are at the core of prosEO's flexible workflow engine,
+which creates loosely coupled workflows depending on the requirements of each single processing step instead of relying on
+explicitly modelled processing workflows (or "processing chains").
+
+While in the field of earth observation the notion of different processing levels (ranging from L0 to L3 or sometimes L4) is
+common, where the processing of products for one level requires as input products of the next lower level, this model is at best 
+of illustrative value for prosEO. Product classes can be assigned a certain processing level, but this is for informational 
+purposes only and does not influence product processing control.
+
+Let's consider a simple model, where products of different levels depend on one another for processing:
+
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductClassesAndSelectionRules.png"
+     title="Product Classes and Selection Rules" />
+
+Figure ‎1: Product classes and selection rules
+
+Here, four processing levels are present (L0 to L3), and additionally one type of auxiliary data is used (data from external
+sources, which is not derived from data collected by the mission’s satellite sensor):
+
+- `PTM_L0`: Unprocessed instrument and payload data at full resolution. In our model there are no selection rules for
+  products of this class, and no processor will be defined, so products of this class must be *ingested* into the system
+  from some external source. In another configuration there may even be a L0 processor, which generates L0 products
+  from raw satellite data. In our example Level 0 data comes in chunks of fixed length (20 min of sensing time).
+- `PTM_L1B`: Data derived from Level 0 at the instrument’s full time/space resolution, processed to sensor units. A product
+  of this class consists of two component products of the classes `PTM_L1B_P1` and `PTM_L1B_P2` (think of P1 and P2 meaning
+  "part 1" and "part 2", respectively). PTM_L1B is therefore called the *enclosing* class, PTM_L1B_P1 and PTM_L1B_P2
+  are its *component* classes. Level 1B data is generated per orbit in this example.
+- `PTM_L2_A` and `PTM_L2_B`: Data derived from Level 1 data that have been processed to geophysical quantities of interest, 
+  say carbon monoxide and formaldehyde content of the atmosphere by geographic coordinate; for this example Level 2 data is kept 
+  at the same resolution as Level 1B data, i.e. products are generated per orbit. Note that PTM_L2_A and PTM_L2_B have different 
+  requirements as to their input data: PTM_L2_A requires the full Level 1B product (i.e. both parts), whereas for the generation
+  of PTM_L2_B it is sufficient to provide PTM_L1B_P1. Selecting the needed component of a multi-component product only will
+  reduce network transfer time and disk storage requirements and may even be compulsory for some data processors.
+- `PTM_L3`: Variables mapped on uniform space-time grid scales (resampling); in our example we use uniform product sizes
+  of four hours of calendar time (it may be more common to use calendar days here, but restricting the size to four hours
+  reduces the amount of test data we need to process).
+
+As fig. 1 shows, the dependencies between the different product classes are expressed as *selection rules.* In this example we
+use three types of selection *policies:*
+
+- `ValIntersect`: Select all input products with a sensing time period intersecting the sensing/validity time period of the
+  product to generate. In the example this applies to the selection of L0 products for L1B processing, and of L2 products for
+  L3 processing. This policy may be appropriate, if input products and intended output product differ in their validity
+  times (usually because the input products cover a smaller proportion of sensing time than the output products).
+- `LatestValIntersect`: As above, but only select the newest input product (i.e. the one most recently generated); a selection
+  policy common for selecting auxiliary data.
+- `LatestValCover`: Of all possible input products covering the full sensing/validity time period of the output product, select
+  the one most recently generated. This policy is common when input and output product cover the (exactly) same time period, or
+  when the input products cover a large time period compared to the time period of the output product (e.g. weather forecasts).
+  
+The full list of implemented selection policies can be found in the
+[Data Model Reference](Data-Model-Reference#product-classes-selection-rules-and-products), the authoritative source for selection
+rules is ESA’s Generic IPF Interface Specification (doc. ID MMFI-GSEG-EOPG-TN-07-0003, issue 1.8, 2009-08-03).
+
+Selection policies may have parameters, which extend the selection interval to both sides of the sensing/validity time interval
+of the output product. This is especially of interest for auxiliary products, whose validity periods may not be continuous (e.g.
+the IERS-B bulletins, which are only released once per month, leading to an extension of the search interval for the `ValIntersect`
+policy by 60 days to both sides the output product sensing time interval in our example).
+
+Creation of a product class requires only a few attributes to be set:
+
+- `productType`: The name of the product class (e.g. `PTM_L1B`)
+- `processingLevel`: The processing level (optional, but recommended for output product classes of the mission; usually not set
+                     for auxiliary product classes)
+- `visibility`: Degree of visibility for products of this class in either the GUI or the PRIP (valid values are `PUBLIC`,
+                `RESTRICTED` or `INTERNAL`; see also the discussion of product class access privileges in section
+                [Setup Users and User Groups](#Setup-Users-and-User-Groups) above)
+
+The configuration of a product class in a JSON file is given below as an example (note that the additional attribute `missionCode`
+is required to associate the product class with the correct mission):
+
+```
+{
+    "missionCode": "PTM",
+    "productType": "PTM_L1B",
+    "processingLevel": "L1B",
+    "visibility": "PUBLIC"
+}
+```
+
+The specification of selection rules is best done in simple text files using *Rule Language,* e.g. for the PTM_L1B product class
+in our example (white space and line breaks increase readability):
+
+```
+FOR PTM_L0     SELECT ValIntersect(0, 0);
+FOR AUX_IERS_B SELECT LatestValIntersect(60 D, 60 D)
+```
+
+A full specification of the language syntax can be found in the [Javadoc for the SelectionRule class]
+(https://raw.githubusercontent.com/dlr-eoc/prosEO/master/model/src/main/java/de/dlr/proseo/model/util/SelectionRule.java).
+
+Given a file named `PTM_L1B.json` for the product class definition and a file `PTM_L1B_rule.txt` for the selection rules with
+the content cited above, the PTM_L1B product class can be created by issuing the following commands in the CLI:
+
+```
+productclass create --file=testfiles/PTM_L1B.json
+productclass rule create --file=testfiles/PTM_L1B_rule.txt --format=PLAIN PTM_L1B
+```
+
+*Hint:* When actually configuring a mission, it will be easier to create the processor classes (see below) first and the
+product classes later, because then the relationship between product class and processor class can also be established
+at the same time, thereby avoiding a separate update step later.
+
 
 
 ## Configure Processor Classes, Versions and Configurations
