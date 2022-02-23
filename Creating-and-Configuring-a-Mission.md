@@ -493,8 +493,8 @@ FOR PTM_L0     SELECT ValIntersect(0, 0);
 FOR AUX_IERS_B SELECT LatestValIntersect(60 D, 60 D)
 ```
 
-A full specification of the language syntax can be found in the [Javadoc for the SelectionRule class]
-(https://dlr-eoc.github.io/prosEO/proseo-model/apidocs/de/dlr/proseo/model/util/SelectionRule.html).
+A full specification of the language syntax can be found in the 
+[Javadoc for the SelectionRule class](https://dlr-eoc.github.io/prosEO/proseo-model/apidocs/de/dlr/proseo/model/util/SelectionRule.html).
 
 Given a file named `PTM_L1B.json` for the product class definition and a file `PTM_L1B_rule.txt` for the selection rules with
 the content cited above, the PTM_L1B product class can be created by issuing the following commands in the CLI:
