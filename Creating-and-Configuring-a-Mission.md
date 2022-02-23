@@ -97,6 +97,7 @@ where:
 - `OPER` is one of the mission file classes as defined above
 - `L2_SAR` is the name of a product class (apparently some Synthetic Aperture Radar product at processing level L2)
 - `20220218T132201` and `20220218T133201` are the sensing start and stop times for the data acquisition on the satellite
+- `01` is a revision number, which is set as product parameter and may denote successive processings of the same product
 - `01234` is the orbit number
 - `1.0.0` is the version of the data processor used
 - `.nc` is a fixed extension, assuming that all output products of this mission are single files in NetCDF format
@@ -441,6 +442,12 @@ sources, which is not derived from data collected by the mission’s satellite s
 - `PTM_L3`: Variables mapped on uniform space-time grid scales (resampling); in our example we use uniform product sizes
   of four hours of calendar time (it may be more common to use calendar days here, but restricting the size to four hours
   reduces the amount of test data we need to process).
+
+*Hint:* Enclosing classes may also be used, if a data processor produces multiple outputs in one run. Since prosEO needs to
+focus on a single output product class for each single job step, all product classes, for which products are created (or may be
+created) in a single processor run, must be grouped into a “synthetic” enclosing product class, which then constitutes the
+single output of the job step. prosEO’s Production Planner will still produce one `output` entry in the Job Order file for
+each component product class of this synthetic enclosing class.
 
 As fig. 1 shows, the dependencies between the different product classes are expressed as *selection rules.* In this example we
 use three types of selection *policies:*
