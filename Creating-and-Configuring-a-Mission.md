@@ -193,9 +193,9 @@ user@localhost cli % java -jar proseo-ui-cli.jar
                             |   /---/ |  /-\  |
                             |   \---\ |  | |  |   prosEO - The Processing System for Earth Observation Data
 /----\ /----\ /----\ /----\ |       | |  | |  |
-|    | |    | |    | | ---+ |   /---/ |  | |  |   Command Line Interface  (v0.8.2)
+|    | |    | |    | | ---+ |   /---/ |  | |  |   Command Line Interface  (vx.x.x)
 | {} | |  /-/ | {} | \    \ |   \---\ |  \-/  |
-|    | |  |   |    | +--- | |       | |       |   :: Spring Boot ::       (v2.1.6.RELEASE)
+|    | |  |   |    | +--- | |       | |       |   :: Spring Boot ::       (vx.x.x)
 |  /-/ \--/   \----/ \----/ \-------/ \-------/
 |  |
 \--/
