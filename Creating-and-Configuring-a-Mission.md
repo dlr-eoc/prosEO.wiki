@@ -332,9 +332,6 @@ can do anything on the system except managing users:
 login --identFile=usermgr.cred PTM
 
 user create --identFile=proseo.cred proseo authorities=ROLE_CLI_USER,ROLE_GUI_USER,ROLE_PRIP_USER
-user create --identFile=sciuserprip.cred sciuserprip
-user create --identFile=cfidevprip.cred cfidevprip
-user create --identFile=wrapper.cred wrapper
 
 group create operator
 group grant operator ROLE_MISSION_READER
@@ -394,9 +391,9 @@ group add operator proseo
 group add archivist proseo
 group add engineer proseo
 group add approver proseo
-group add prippublic esaprip
-group add externalprocessor knmiprip
-group add internalprocessor wrapper
+group add prippublic proseo
+group add externalprocessor proseo
+group add internalprocessor proseo
 ```
 
 For the exact meaning of the privileges assigned to each user group please refer to
