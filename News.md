@@ -1,6 +1,24 @@
 # News
 
-### 27/07/2022: A new official version (0.9.0) of prosEO has been released.
+### 01/09/2022 A new version (0.9.1) of prosEO has been released.
+
+This version has mostly fixes for bugs and performance in the backend services and a few functional changes. The most notable are:
+- Functionality:
+  - Filtering of jobs by completion state added to GUI.
+  - Display current prosEO (GUI) version in the footer.
+- Usability:
+  - Job steps within jobs are now planned and released in ascending order of database ID for a more predictable planning/releasing progress.
+  - Job steps can be grouped in blocks for handling in the same database transaction during order planning and release.
+  - When refreshing an order detail page, the currently selected page stays selected.
+- Performance improvements:
+  - Speed improvements for order releasing in the Production Planner.
+  - Dispatcher cycle does not run concurrently to order releasing in Production Planner.
+  - Improved retry functionality when accessing an S3 backend storage from the Storage Manager.
+- Bug fixes:
+  - Improved handling of semaphores in Production Planner.
+  - Cache clean-up now relies on cached file sizes instead of (inaccurate) current operating system info in Storage Manager.
+
+### 27/07/2022: A new version (0.9.0) of prosEO has been released.
 
 This version has some functional enhancements and some bug fixes in the backend services. The most notable are:
 - Functionality:
