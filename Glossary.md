@@ -33,7 +33,13 @@
 |Level 0 Data| L0 | "Reconstructed unprocessed data at full space-time resolution with all available supplemental information to be used in subsequent processing." [1] |  
 |Level 1A Data| L1A | "Reconstructed unprocessed data at full resolution, time-referenced, and annotated with ancillary information, including radiometric and geometric calibration coefficients and geo-referencing parameters (e.g. ephemeris) computed and appended but not applied to the Level 0 data." [1] |  
 |Level 1B Data| L1B | "Radiometrically corrected and calibrated data in physical units at full instrument resolution as acquired." [1] |  
+|Level 1C Data| L1C | "L1B data orthorectified, re-sampled to a specified grid." [1] |  
 |Level 2 Data| L2 | "Derived geophysical parameters (e.g. sea surface temperature, leaf area index) at the same resolution and location as Level 1B source data." [1] |  
+|Level 2A Data| L2A | L2 Data in a first or intermediate processing stage. |  
+|Level 2B Data| L2B | Further processed L2A Data. |  
+|Level 2C Data| L2C | Sometimes referred to as “L2 cumulative”, i. e. aggregation of L2 Data over a larger time frame. |  
+|Level 3 Data| L3 | "Data or retrieved geophysical parameters which have been spatially and/or temporally re-sampled (i.e. derived from Level 1 or 2 products), usually with some completeness and consistency. Such re-sampling may include averaging and compositing." [1] |  
+|Level 4 Data| L4 | "Model output or results from analyses of lower level data (i.e. variables that are not directly measured by the instruments, but are derived from these measurements; could be derived from multiple instrument measurements)." [1] |  
 |Long Term Archives| LTA| Long term data storage, "ensuring the storage of the data and the interfaces and capability for retrieving them, ensuring their integrity" [1] |  
 |Metadata Database| | Holds configuration information for missions, product classes and their selection rules, processor classes, versions and configurations as well as metadata on processing orders with jobs and job steps and on input, auxiliary and output products including their storage location in one or more processing facilities. |  
 |Mission| | An earth-observation mission. |  
