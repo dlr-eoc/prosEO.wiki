@@ -1,5 +1,34 @@
 # News
 
+### 16/03/2023 A new version (0.9.4) of prosEO has been released.
+
+This version has the following changes:
+- GUI Usability:
+  - Order of menu items in order menu changed,
+  - Grafana dashboards added for monitoring (at endpoint ".../proseo/grafana", requires separate authentication for now),
+- Performance and technical improvements:
+  - Database model updated (entity naming improved, Github #134),
+  - Order cleanup split in separate transactions per order (Github #183),
+  - HTTP connection timeout in BaseWrapper implemented (Github #153),
+  - Production Planner offers choice between synchronous and asynchronous planning,
+  - Separate database transactions for facility information in Production Planner,
+  - Performance in order closing improved in Production Planner,
+- Functionality:
+  - New implementation for Storage Manager,
+  - More checks for mandatory fields and "null" values for lists in REST APIs (Github #129, #174),
+  - GeoFootprint field added to PRIP API (PRIP ICD issue 1.9),
+- Bug fixes:
+  - Mission deletion function corrected,
+  - Publication time truncated to milliseconds in Ingestor (PDGSANOM-9794),
+  - Fixed error in GUI, which led to the suppression of selection rules valid for all configured processors
+  - Ingestor now skips synchronization with Production Planner, if no Planner is configured,
+  - Fixed error in BaseWrapper, which led to a wrong Job Order file being handed over to the processor CFI,
+  - Some messages fixed
+- Documentation:
+  - Updates to deployment READMEs (not a functional change).
+
+A new CLI client has also been provided, which must be used with all prosEO instances using prosEO 0.9.4.
+
 ### 14/11/2022 A new version (0.9.3) of prosEO has been released.
 
 This version has the following changes:
