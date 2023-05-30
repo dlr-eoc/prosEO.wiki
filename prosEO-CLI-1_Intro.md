@@ -1,24 +1,47 @@
-# Command Line Interface (CLI) Guide
+# Command Line Interface (CLI) Guide - Introduction
 
 Two prosEO user interfaces are provided for managing and monitoring prosEO: The browser-based prosEO Graphical User Interface (GUI) and the command-line-based prosEO Command Line Interface (CLI).
 
 A CLI syntax overview is available [here](https://dlr-eoc.github.io/prosEO/proseo-ui/proseo-ui-cli/syntax.html#top).
 
+## Welcome Page
 
-## (Global) options
+When connecting to the CLI, the user is shown a welcome page (versions might differ):
+
+```
+                            /-------\ /-------\
+                            |       | |       |
+                            |   /---/ |  /-\  |
+                            |   \---\ |  | |  |   prosEO - The Processing System for Earth Observation Data
+/----\ /----\ /----\ /----\ |       | |  | |  |
+|    | |    | |    | | ---+ |   /---/ |  | |  |   Command Line Interface  (v0.5.1)
+| {} | |  /-/ | {} | \    \ |   \---\ |  \-/  |
+|    | |  |   |    | +--- | |       | |       |   :: Spring Boot ::       (v2.1.6.RELEASE)
+|  /-/ \--/   \----/ \----/ \-------/ \-------/
+|  |
+\--/
+ 
+(Type "help" for help.)
+ 
+prosEO (no mission)>
+```
+
+## (Global) Options
 
 - Information on commands and sub-commands can be accessed with the options `-h` or `--help`, see above.
 - Starting prosEO with the option `version` shows the CLI version and exits the CLI.
-- Starting prosEO with the option `identFile` and a path to a file containing user name (without mission prefix) and password (in two separate lines) completes the login. The file will only be read, if it is only readable by the current system user (as far as warranted by the operating system) .
+- Starting prosEO with the option `identFile` and a path to a file containing user name (without mission prefix) and password (in two separate lines) completes the login. The file will only be read, if it is only readable by the current system user (as far as warranted by the operating system).
 
 
-## Commands
+## General Commands
 
 - The `exit` command terminates the CLI.
 - The `help` command can be used to retrieve general information and displays the CLI syntax.
 - The `clear` command clears the terminal screen, but not the scrollback buffer.
 - The command `login` is used in order to login as a specific user to a specific mission. The user is prompted to enter a username and password. The command is granting the users access to a series of commands that are not available when logged out. The commands that can be used without login are: exit, help, clear, login, mission show. All the other commands require login. The system is not allowing the user to notice that the password is being typed/entered.
 - The `logout` command is  needed to log out. No commands except exit, help, clear, login, and mission show will be accepted after logout.
+
+## Specific Commands
 
 #### Managing prosEO missions, spacecrafts and orbits
 
@@ -36,7 +59,7 @@ A [tutorial on defining and running processing orders](Defining-and-Running-Proc
 
 #### Managing prosEO processor classes, versions and configurations
 
-A [tutorial on writing and integrating data processors](Writing-and-Integrating-Data-Processors) is provided.
+A [tutorial on configuring processor classes, versions and configurations](Creating-and-Configuring-a-Mission#configure-processor-classes,-versions-and-configurations) is provided.
 
 - The [processor sub-commands](https://dlr-eoc.github.io/prosEO/proseo-ui/proseo-ui-cli/syntax.html#processor) are used to manage processor classes, processors, configurations and configured processors.
 - The [configuration sub-commands](https://dlr-eoc.github.io/prosEO/proseo-ui/proseo-ui-cli/syntax.html#configuration) are used to manage processor configurations, consisting of configuration files and template information for creating job orders files for the associated processor.
