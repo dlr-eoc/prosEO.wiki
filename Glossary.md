@@ -43,7 +43,7 @@
 |Long Term Archives| LTA| Long term data storage, "ensuring the storage of the data and the interfaces and capability for retrieving them, ensuring their integrity" [1] |  
 |Metadata Database| | Holds configuration information for missions, product classes and their selection rules, processor classes, versions and configurations as well as metadata on processing orders with jobs and job steps and on input, auxiliary and output products including their storage location in one or more processing facilities. |  
 |Mission| | An earth-observation mission. |  
-|Near Real Time Data| | "Data that are available for use with a specified (small and application dependent) timeliness, which is typically within 3 hours from sensing time." [1] |
+|Near Real Time Data| NRT | "Data that are available for use with a specified (small and application dependent) timeliness, which is typically within 3 hours from sensing time." [1] |
 |On-Demand Processing| | "The production of User Level Data (typically higher level products) using a lower level (input) product in response to a user’s request." [1] |  
 |On-Demand Processing Interface Delivery Point| ODPRIP | accepts workflow query requests and production orders, provides information about production order status |  
 |Orbit| | "The path in space described by a satellite revolving around the Earth." [1] Am orbit is identified by its start and stop times (e. g. the "spacecraft midnight" events of the Sentinel-5P satellite). Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds spread evenly over the last 1000 seconds of the day) and to a microsecond precision. |  
