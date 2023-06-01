@@ -1,5 +1,67 @@
 # News
 
+### 16/03/2023 A new version (0.9.4) of prosEO has been released.
+
+This version has the following changes:
+- GUI Usability:
+  - Order of menu items in order menu changed,
+  - Grafana dashboards added for monitoring (at endpoint ".../proseo/grafana", requires separate authentication for now),
+- Performance and technical improvements:
+  - Database model updated (entity naming improved, Github #134),
+  - Order cleanup split in separate transactions per order (Github #183),
+  - HTTP connection timeout in BaseWrapper implemented (Github #153),
+  - Production Planner offers choice between synchronous and asynchronous planning,
+  - Separate database transactions for facility information in Production Planner,
+  - Performance in order closing improved in Production Planner,
+- Functionality:
+  - New implementation for Storage Manager,
+  - More checks for mandatory fields and "null" values for lists in REST APIs (Github #129, #174),
+  - GeoFootprint field added to PRIP API (PRIP ICD issue 1.9),
+- Bug fixes:
+  - Mission deletion function corrected,
+  - Publication time truncated to milliseconds in Ingestor (PDGSANOM-9794),
+  - Fixed error in GUI, which led to the suppression of selection rules valid for all configured processors
+  - Ingestor now skips synchronization with Production Planner, if no Planner is configured,
+  - Fixed error in BaseWrapper, which led to a wrong Job Order file being handed over to the processor CFI,
+  - Some messages fixed
+- Documentation:
+  - Updates to deployment READMEs (not a functional change).
+
+A new CLI client has also been provided, which must be used with all prosEO instances using prosEO 0.9.4.
+
+### 14/11/2022 A new version (0.9.3) of prosEO has been released.
+
+This version has the following changes:
+- GUI Usability:
+  - Filter for "COMPLETED" jobs now also includes "CLOSED" jobs,
+  - Column headers for start and stop times differentiated between sensing start/stop times (at job level) and processing start/stop times (at job step level),
+  - Retrieve log files from running jobs faster by getting them directly from Kubernetes without database access,
+  - Display of selection rules by mode and configured processor,
+- Performance and technical improvements:
+  - Performance improvements in Production Planner by using native queries with scalar results instead of retrieving complete objects,
+  - Performance improvement in Production Planner (expected) when closing processing orders,
+  - Use of AWS S3 Transfer Manager (V1 API) for multi-threaded product download in Storage Manager,
+  - Logging unified with centralized repository for messages,
+- Functionality:
+  - Value type for product attributes corrected in PRIP API,
+- Bug fixes:
+  - Synchronize product metadata updates in Ingestor with Production Planner (addresses concurrent database update issue in VDAFOP wrapper),
+- Documentation:
+  - Updates to deployment READMEs (not a functional change).
+
+A new CLI client has also been provided (unchanged w.r.t. CLI version 0.9.2 except for the logging, but should be used if on CLI version 0.9.1 or earlier).
+
+### 08/09/2022 A new version (0.9.2) of prosEO has been released.
+
+- GUI Usability:
+  - Job state selection changed to menu style,
+- Performance improvements:
+  - Keep the dispatch cycle in the Production Planner from checking job steps while the finishing of job steps runs,
+- Bug fixes:
+  - Bug in jump from dashboard to job step in order fixed in GUI,
+  - Behaviour for order closing corrected in CLI.
+
+
 ### 01/09/2022 A new version (0.9.1) of prosEO has been released.
 
 This version has mostly fixes for bugs and performance in the backend services and a few functional changes. The most notable are:

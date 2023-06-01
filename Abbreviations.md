@@ -25,6 +25,8 @@ For further information, please consult the [Glossary](Glossary).
 |L0| Level-0 data|  
 |L1| Level-1 data|  
 |L2| Level-2 data|  
+|L3| Level-3 data|  
+|L4| Level-4 data|  
 |LTA| Long Term Archive|  
 |MPC| Mission Performance Cluster|  
 |NRT| Near Real Time|  
