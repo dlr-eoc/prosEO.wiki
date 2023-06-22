@@ -5,14 +5,12 @@ This page presents some alternative approaches for deploying the prosEO Control 
 
 ## Single-node Deployment
 
-TODO
-
+A guide for the single-node deployment is provided here: [Single-node Deployment Guide](Deployment-Guide_Single-Node)
 
 ## Cluster Deployment
 
-TODO
-
+A guide for the cluster deployment is provided here: [Cluster Deployment Guide](Deployment-Guide_Cluster)
 
 ## Release Upgrade
 
-TODO
+A guide for providing release upgrades is provided here: [Release Upgrade Guide](Deployment-Guide_Release_Upgrade)
