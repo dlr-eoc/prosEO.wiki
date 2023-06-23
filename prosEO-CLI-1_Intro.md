@@ -35,11 +35,11 @@ prosEO (no mission)>
 
 ## General Commands
 
-- The `exit` command terminates the CLI.
-- The `help` command can be used to retrieve general information and displays the CLI syntax.
-- The `clear` command clears the terminal screen, but not the scrollback buffer.
-- The command `login` is used in order to login as a specific user to a specific mission. The user is prompted to enter a username and password. The command is granting the users access to a series of commands that are not available when logged out. The commands that can be used without login are: exit, help, clear, login, mission show. All the other commands require login. The system is not allowing the user to notice that the password is being typed/entered.
-- The `logout` command is  needed to log out. No commands except exit, help, clear, login, and mission show will be accepted after logout.
+- The `exit` command terminates the CLI. [More details.](prosEO-CLI-5_Clear-And-Exit)
+- The `help` command can be used to retrieve general information and displays the CLI syntax. [More details.](prosEO-CLI-4_Help)
+- The `clear` command clears the terminal screen, but not the scrollback buffer. [More details.](prosEO-CLI-5_Clear-And-Exit)
+- The command `login` is used in order to login as a specific user to a specific mission. The user is prompted to enter a username and password. The command is granting the users access to a series of commands that are not available when logged out. The commands that can be used without login are: exit, help, clear, login, mission show. All the other commands require login. The system is not allowing the user to notice that the password is being typed/entered. [More details.](prosEO-CLI-2_Login)
+- The `logout` command is  needed to log out. No commands except exit, help, clear, login, and mission show will be accepted after logout. [More details.](prosEO-CLI-3_Logout)
 
 ## Specific Commands
 
