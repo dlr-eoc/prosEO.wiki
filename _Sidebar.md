@@ -8,7 +8,7 @@
 - [Deployment Guide](Deployment-Guide)
   - [Cluster Deployment](Deployment-Guide_Cluster)
   - [Single-Node Deployment](Deployment-Guide_Single-Node)
-  - [Release Upgrades](Deployment-Guide_-Release-Upgrade)
+  - [Release Upgrades](Deployment-Guide_Release-Upgrade)
   - [FAQ](Deployment-Guide_FAQ)
 - [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](prosEO-CLI-1_Intro)
