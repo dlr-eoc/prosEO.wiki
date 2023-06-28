@@ -52,4 +52,4 @@ Ensure the successful deployment by conducting appropriate tests. A minimum reco
 - Where appropiate, PRIP and ODIP tests eg. via Postman
 
 ### Troubleshooting and Support
-For any issues encountered during the deployment, refer to the deployment [FAQ](Deployment-Guide_FAQ.md). For further technical support, contact [tangobravo62](mailto:thomas.bassler@drbassler.de).
+For any issues encountered during the deployment, refer to the deployment [FAQ](Deployment-Guide_FAQ.md). For further technical support, contact [prosEO-support@drbassler.de](mailto:prosEO-support@drbassler.de).
