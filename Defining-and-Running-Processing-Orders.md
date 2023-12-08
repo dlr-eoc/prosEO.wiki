@@ -5,7 +5,7 @@ This page presents methods to define and run processing orders for either System
 
 ## Processing Orders and prosEO Production Planning Strategies
 
-TODO
+[Processing Orders and prosEO Production Planning Strategies](https://github.com/dlr-eoc/prosEO/wiki/Processing-Orders-and-prosEO-Production-Planning-Strategies)
 
 
 ## Creating Orders Automatically (Systematic Processing)
