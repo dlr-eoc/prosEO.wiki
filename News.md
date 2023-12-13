@@ -1,5 +1,48 @@
 # News
 
+### A new version (0.9.5) of prosEO has been released.
+
+This version includes the following changes:
+- New functionality:
+  - ODIP Service added for On-demand processing API
+  - AIP Client Service added for data retrieval from Long-term Archives
+  - Archive Manager added for LTA endpoints
+  - Workflow Manager added for new Workflow entity
+  - Notification Service added for alerting
+  - CADIP Monitor: Endpoint status check added, download efficiency improved
+  - Selection policies: LargestOverlap and LargestOverlap85 implemented
+
+- Data model changes:
+  - Product: File class optional
+  - Workflow entity added
+  - ProductArchive entity added
+
+- Security fixes:
+  - ClamAV cron job updated in bastion host deployments
+  - Prevent rkhunter warning for missing SSH protocol entry
+  - Unsafe JPQL generation fixed in Group Manager
+  - Hide passwords in facility commands in CLI
+
+- Performance:
+  - Remove semaphores from Production Planner
+  - Retries added for DB transactions failing due to isolation Repeatable Read
+  - Handling of database transactions reworked
+
+- Minor fixes:
+  - Missing error codes corrected
+  - Documentation corrected and updated
+  - Log and help messages improved
+  - General code cleanup and in-code documentation update
+  - Increase of database connection limit in PostgreSQL image
+  - Selection policies: ClosestStart/StopValidity corrected
+  - ProductQueryService: Unwanted query updated fixed
+  - GUI: Retrieval of order state fixed
+  - PRIP API: GeoFootprint as LineString for invalid polygons
+  - AUXIP Monitor: Change HTTP client library
+  - Storage Manager: AWS SDK dependencies updated, code of first implementation disabled
+
+A new CLI client has also been provided, which must be used with all prosEO instances using prosEO 0.9.5.
+
 ### 16/03/2023 A new version (0.9.4) of prosEO has been released.
 
 This version has the following changes:
