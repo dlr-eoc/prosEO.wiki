@@ -558,8 +558,58 @@ IPF Interface Specification, a processor must contain at least one executable ta
 required attributes is:
 - `processorVersion`: An arbitrary string denoting the processor version (though it is recommended to name subsequent versions in a
   way that allows for alphanumeric sorting); this version will go in the `Version` element of the Job Order file
-- `dockerImage`: The name of the docker image to run for this processor version
+- `dockerImage`: The name of the docker image to run for this processor version (must contain a prosEO wrapper for the processor
+  as entry point, see (Writing and Integrating Data Processors)[Writing-and-Integrating-Data-Processors])
 - `tasks`: An array of tasks consisting at least of:
-  - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file)
+  - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file), which may or may not be the same as the
+    processor version
   - `taskVersion`: The version of this task (`Task_Version` in the Job Order file)
-Additional settings e. g. regarding resource requirements are possible as shown in the [Data Model Reference](Data-Model-Reference#processor-classes-versions-and-configurations).
+
+Additional settings e. g. regarding resource requirements are possible as shown in the [Data Model Reference](Data-Model-Reference#processor-classes-versions-and-configurations). Including the required key attributes for mission and processor class
+and the list attributes (which must be present, even if empty) we get a minimum JSON configuration file like so:
+```
+{
+    "missionCode": "PTM",
+    "processorName": "PTML1B",
+    "processorVersion": "0.1.0",
+    "configuredProcessors": [],
+    "tasks": [
+        {
+            "taskName": "ptm_l01b",
+            "taskVersion": "0.1.0",
+            "breakpointFileNames": []
+        }
+    ],
+    "dockerImage": "localhost:5000/proseo-sample-wrapper:0.9.5"
+}
+```
+
+In the CLI the processor class and processor objects are created as follows (assuming a file name `PTML1B.json` for the processor
+class and `PTML1B_0.1.0.json` for the processor):
+```
+processor class create --file=PTML1b.json
+processor create --file=PTML1B_0.1.0.json
+```
+
+Usually processors require some amount of configuration, and even our sample processors are no exception to this rule. The main
+elements of a configuration are:
+- `configurationVersion`: An arbitrary string denoting the configuration version (though it is recommended to name subsequent versions in a
+  way that allows for alphanumeric sorting)
+- `dynProcParameters`: A list of dynamic processing parameters to appear in the `Dynamic_Processing_Parameters` element of the
+  Job Order file, each of them specified by:
+  - `key`: The parameter name (or "key"),
+  - `parameterType`: The data type of the parameter (one of `STRING`, `INTEGER`, `BOOLEAN`, `DOUBLE` or `INSTANT`),
+  - `parameterValue`: The default value of the parameter (which may be overridden for a specific run of the processor)
+- `configurationFiles`: A list of static configuration files (Job Order element `Config_Files`) specified by:
+  - `fileVersion`: An arbitrary version string for the configuration file (only for documentary purposes)
+  - `fileName`: The file path of the configuration file (absolute or relative to the processor working directory)
+- `staticInputFiles`: A list of input files, which will always be added to the Job Order element `List_of_Inputs` for any task of
+  the associated processor, specified by:
+  - `fileType`: File type according to processor-specific ICD or `LOG` (often the product type of some input product class)
+  - `fileNameType`: Type of the file name (one of `Physical`, `Logical`, `Stem`, `Regexp` or `Directory`; usually either `Physical`
+    for a specific input product or `Directory` for a directory containing several input products)
+
+In addition to the above there is the `mode` attribute, which restricts the processing modes, for which the configuration is valid.
+Some data processors are able to run in different modes, e. g. using a faster algorithm for near-realtime processing and a more
+precise algorithm for non-time critical processing. The mode must be one of the modes defined for the mission and will be respected,
+when the Production Planner looks for a suitable processor configuration (see [Processing Orders and prosEO Production Planning Strategies](Processing-Orders-and-prosEO-Production-Planning-Strategies)).
