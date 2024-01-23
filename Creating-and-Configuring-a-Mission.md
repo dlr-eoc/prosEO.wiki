@@ -6,7 +6,7 @@ sequence of steps is recommended:
 - [Create the mission](#create-a-mission)
 - [Setup users and user groups](#setup-users-and-user-groups)
 - [Configure product classes and selection rules](#configure-product-classes-and-selection-rules)
-- [Configure processor classes, versions and configurations](#configure-producessor-classes,-versions-and-configurations)
+- [Configure processor classes, versions and configurations](#configure-processor-classes-versions-and-configurations)
 
 The documentation below is based on a configuration using the prosEO Command Line Interface (CLI). At the time of this writing
 this is the only way to configure prosEO missions. A future version of prosEO may have configuration functionality in the
