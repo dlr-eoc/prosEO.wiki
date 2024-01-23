@@ -516,4 +516,50 @@ at the same time, thereby avoiding a separate update step later.
 
 ## Configure Processor Classes, Versions and Configurations
 
-TODO
+Now that we know the input and output product classes and their dependencies, we need to provide the necessary data processors
+to transform the input into the output. For this we create processor classes with the capability to produce certain output product
+classes, and we populate these with concrete processor versions. For illustration, think of "prosEO" as the concept of a processing
+system – a processor class – and "prosEO 1.0.0" as the concrete processor version (next to other versions, say "prosEO 0.9.5" and
+"prosEO 1.0.1").
+
+Our prosEO Test Mission PTM has product classes on processing levels L0, L1, L2 and L3, so we will have one processor class to process
+L0 input data to L1(B) output data (`PTML1B`), another to process from L1 to L2 (`PTML2`), and a third one to process from L2 to L3 (`PTML3`). However, processor classes are not restricted to processing satellite data from one level to the next one – they can produce
+whatever output is desired, it need not even be an earth observation data product. The only requirement for a data processor suitable
+for integration with prosEO is adherence to ESA's Generic IPF Interface Specification (MMFI-GSEG-EOPG-TN-07-0003 or its variant GMES-GSEG-EOPG-TN-09-0016).
+
+A processor class has just two attributes:
+- `name`: The name of the processor class (will be used in the `Processor_Name` element of the generated Job Order file)
+- `productClasses`: A set of product classes a processor of this class can generate
+
+Given that we need to identify the mission the processor class belongs to, a JSON file to configure a processor class might look
+just like this:
+```
+{
+  "missionCode": "PTM",
+  "processorName": "PTML1B",
+  "productClasses": [ "PTM_L1B" ]
+}
+```
+Note that although the product class "PTM_L1B" we defined above has two component classes "PTM_L1B_P1" and "PTM_L1B_P2", we only need
+to specify the enclosing product class, since the processor will create products of both component classes in one run.
+
+For processing level L2 PTM has two different product classes `PTM_L2A` and `PTM_L2B`, but the processor class `PTML2` is capable
+of creating each of them (albeit in separate runs):
+```
+{
+  "missionCode": "PTM",
+  "processorName": "PTML2",
+  "productClasses": [ "PTM_L2A", "PTM_L2B" ]
+}
+```
+
+Our sample dataset also contains a concrete processor version for each of these classes. According to the requirements of the Generic
+IPF Interface Specification, a processor must contain at least one executable task with a task version. So the minimum set of
+required attributes is:
+- `processorVersion`: An arbitrary string denoting the processor version (though it is recommended to name subsequent versions in a
+  way that allows for alphanumeric sorting); this version will go in the `Version` element of the Job Order file
+- `dockerImage`: The name of the docker image to run for this processor version
+- `tasks`: An array of tasks consisting at least of:
+  - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file)
+  - `taskVersion`: The version of this task (`Task_Version` in the Job Order file)
+Additional settings e. g. regarding resource requirements are possible as shown in the [Data Model Reference](Data-Model-Reference#processor-classes-versions-and-configurations).
