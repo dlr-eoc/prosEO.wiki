@@ -608,6 +608,8 @@ elements of a configuration are:
   - `fileType`: File type according to processor-specific ICD or `LOG` (often the product type of some input product class)
   - `fileNameType`: Type of the file name (one of `Physical`, `Logical`, `Stem`, `Regexp` or `Directory`; usually either `Physical`
     for a specific input product or `Directory` for a directory containing several input products)
+  - `fileNames`: A list of file paths to all input products of the given `fileType` (most processors do not accept multiple
+    input entries for the same `fileType`!)
 
 In addition to the above there is the `mode` attribute, which restricts the processing modes, for which the configuration is valid.
 Some data processors are able to run in different modes, e. g. using a faster algorithm for near-realtime processing and a more
