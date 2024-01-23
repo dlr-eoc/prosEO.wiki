@@ -611,5 +611,59 @@ elements of a configuration are:
 
 In addition to the above there is the `mode` attribute, which restricts the processing modes, for which the configuration is valid.
 Some data processors are able to run in different modes, e. g. using a faster algorithm for near-realtime processing and a more
-precise algorithm for non-time critical processing. The mode must be one of the modes defined for the mission and will be respected,
-when the Production Planner looks for a suitable processor configuration (see [Processing Orders and prosEO Production Planning Strategies](Processing-Orders-and-prosEO-Production-Planning-Strategies)).
+precise algorithm for non-time critical processing, which may even have an effect on the applicable input product selection rules.
+The mode must be one of the modes defined for the mission and will be respected, when the Production Planner looks for a suitable
+processor configuration
+(see [Processing Orders and prosEO Production Planning Strategies](Processing-Orders-and-prosEO-Production-Planning-Strategies)).
+
+For our sample L2 processor we might create a configuration with this JSON file:
+```
+{
+    "missionCode": "PTM",
+    "processorName": "PTML2",
+    "configurationVersion": "OPER_2020-03-25",
+    "mode": "OPER",
+    "productQuality": "TEST",
+    "dynProcParameters": [
+        {
+            "key": "logging.root",
+            "parameterType": "STRING",
+            "parameterValue": "notice"
+        },
+        {
+            "key": "Threads",
+            "parameterType": "INTEGER",
+            "parameterValue": "10"
+        },
+        {
+            "key": "Processing_Mode",
+            "parameterType": "STRING",
+            "parameterValue": "OPER"
+        }
+    ],
+    "configurationFiles": [
+        {
+            "fileVersion": "1.0",
+            "fileName": "/usr/share/sample-processor/conf/ptm_l2_config.xml"
+        }
+    ],
+    "staticInputFiles": [],
+    "configuredProcessors": []
+}
+```
+
+Finally, to obtain a runnable processor we need to couple a specific processor (version) with a specific configuration,
+which gives us a so-called Configured Processor. Since a Configured Processor does not have attributes of its own
+(apart from an identifier, which again should be a sortable string for subsequent processor version and configuration
+combinations), we can create it directly from the command line.
+
+Again assuming a file name `PTML2_conf_OPER_2020-03-25.json` for the JSON file, the configuration and the configured
+processor can be created like this:
+```
+configuration create --file=PTML2_conf_OPER_2020-03-25.json
+processor configuration create PTML2_0.1.0_OPER_2020-03-25 PTML2 0.1.0 OPER_2020-03-25
+```
+
+This completes the static configuration of our prosEO Test Mission. The next steps are:
+- [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
+- [Defining and Running Processing Orders](Defining-and-Running-Processing-Orders)
