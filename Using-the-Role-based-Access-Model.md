@@ -84,6 +84,7 @@ quota: null
 We see that although the user is created as `ptmoper`, the confirmation message and the user detail view report the user name as stored in the database, namely `PTM-ptmoper` including the mission prefix. Of course, the password is masked out before the user detail information is shown.
 
 While it is possible to grant privileges to users individually, as [stated above](#role-based-access-control) the recommended approach is for users to become members of one or more appropriate *groups* (representing roles in the RBAC model). Groups may be defined along typical task assignments in an Earth observation mission, for example:
+
 − _Production Operator:_ Monitor real-time production status, create, plan and release orders (but not “approve”, that is left for the Moderator), analyse job step logs, resume failed job steps and so on;
 − _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
 − _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
