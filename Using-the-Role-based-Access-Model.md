@@ -149,4 +149,4 @@ Since the underlying [Spring Security](https://docs.spring.io/spring-security/re
 - The mission prefixes from the database show up, when usernames are displayed in the CLI, but they are not used, when entering user-related commands (the mission context is clear from the mission, to which the user manager is logged in). 
 - Any authentication must be against a mission (except for users with `ROOT` privileges in order to be able to create a new mission, especially the first one after installation of prosEO, or to delete a mission). Depending on the interface there are different methods for choosing the intended mission (see [Authentication Methods](#authentication-methods) above).
 - User passwords are mission-specific. If an alignment between the mission is desired, it is up to the user to ensure this.
-- Group memberships and individual privilege assignements are mission-specific. The (apparently) same user may have different privileges depending on the mission.
+- Group memberships and individual privilege assignments are mission-specific. The (apparently) same user may have different privileges depending on the mission.
