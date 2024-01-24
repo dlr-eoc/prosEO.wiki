@@ -133,10 +133,10 @@ The methods of authentication for prosEO differ depending on the type of interfa
     prosEO (PTM)>
     ```
 - _Core Application Programming Interface (Core API):_  All requests to the core API (everything outside the ESA-defined APIs) must authenticate using Basic Authentication, where the username is given with the mission prefix (e. g. `PTM-ptmoper`). A command-line request to a prosEO API with the example credentials above might therefore read:
-```
-$ curl --user 'PTM-ptmoper:ptm123.OPER' 'https://localhost:8080/proseo/order-mgr/v1/orders'
-```
-where the mission to log in to would be inferred from the mission prefix of the user name.
+  ```
+  $ curl --user 'PTM-ptmoper:ptm123.OPER' 'https://localhost:8080/proseo/order-mgr/v1/orders'
+  ```
+  where the mission to log in to would be inferred from the mission prefix of the user name.
 - _ESA-defined Application Programming Interface (ESA API):_ Requests to the ESA API (currently only the ODPRIP API) should use OAuth2 authentication as per the applicable ICD (e. g. the ODPRIP ICD, ESA-EOPG-EOPGC-IF-3) and its mission-specific applicable tailoring. However for testing purposes Basic Authentication is also available, where the username is given with the mission prefix, but separated by a backslash ("\") character (e. g. `PTM\ptmoper`).
 
 For any user to authenticate at the GUI, the CLI or the ESA API the respective privileges need to be assigned (`GUI_USER`, `CLI_USER` or `PRIP_USER`). No special privileges are required to access the Core API, but of course the domain-specific privileges applicable for the specific request must be assigned.
