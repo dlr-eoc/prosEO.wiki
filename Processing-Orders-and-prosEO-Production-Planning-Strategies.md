@@ -28,10 +28,27 @@ Next the job steps of each job are created:
 * Create one job step for each requested product class and additional job steps for missing but produceable input products (until stop list of input product classes).
 * If an output product already exists, the job step is not created.
 * Set all necessary attributes of the job step.
+* [Find the applicable configured processor to create the output product](https://github.com/dlr-eoc/prosEO/wiki/Processing-Orders-and-prosEO-Production-Planning-Strategies#find-the-applicable-configured-processor-to-create-an-output-product).
 * Finally set the state to PLANNED.
 
 If a job has no job steps cause all output products already exist it is removed from the production order. Otherwise its state is set to PLANNED.
 Last the order state is set to PLANNED and the plan thread finishs.
+
+##### Find the applicable configured processor to create an output product
+
+Products are are splitted into two types, producible and non producible.
+Non producible products are normally L0 and most of auxilliary products. Their product class doesn't reference a processor and have to exist in the product repository.
+All other products reference a processor class via their product class which is used to generate them. Additionaly the selection rules used to select input products can be divided by configured processors. This is sufficent to find a configured processor for product generation.
+
+Secondary it is possible to define requested configured processors in a processing order. This garantees the usage of a specific version of processor and its configuration.
+
+Here are the different decisions to find the configured processor to use:
+* Look in the product class of output product for the processor class and fill the list of possible configured processors (referencing this processor class).
+* If the order defines [requested configured processors](https://github.com/dlr-eoc/prosEO/wiki/Defining-and-Running-Processing-Orders#creating-orders-manually-reprocessing), reduce the possible selection list to them.
+* If the order defines a processing mode, find the configured processors defining this mode. Otherwise search for configured processors without using the processing mode.
+* Last select the "newest" configured processor out of the resulting list. The comparison to find the newest one is based on the version of the configurations.
+
+
 
 ### Release
 
