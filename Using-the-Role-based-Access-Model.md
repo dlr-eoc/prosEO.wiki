@@ -129,7 +129,7 @@ The methods of authentication for prosEO differ depending on the type of interfa
     `login` command:
     ```
     prosEO (no mission)> login -iptmoper.cred PTM
-    (I6094) User usermgr logged in
+    (I6094) User ptmoper logged in
     prosEO (PTM)>
     ```
 - _Core Application Programming Interface (Core API):_  All requests to the core API (everything outside the ESA-defined APIs) must authenticate using Basic Authentication, where the username is given with the mission prefix (e. g. `PTM-ptmoper`). A command-line request to a prosEO API with the example credentials above might therefore read:
