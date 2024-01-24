@@ -12,10 +12,7 @@ This page presents methods to define and run processing orders for either System
 TODO
 
 
-## Creating Orders Manually (Reprocessing)
-
-TODO
-
+## [Creating Orders Manually (Reprocessing)](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Manually-(Reprocessing))
 
 ## Running and Monitoring Processing Orders
 
