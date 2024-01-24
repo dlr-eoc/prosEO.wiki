@@ -99,13 +99,54 @@ group grant operator ROLE_ORDER_MGR
 group add operator ptmoper
 ```
 
-Note that although in the [data model](Data-Model-Reference#user-management) the role is given as `ORDER_MGR`, the `grant` command must prefix all privileges with `ROLE_` resulting in a grant of `ROLE_ORDER_MGR` (this again is due to the implementation being based on [Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html)).
+Note that although in the [data model](Data-Model-Reference#user-management) the role is given as `ORDER_MGR`, the `grant` command must prefix all privileges with `ROLE_` resulting in a grant of `ROLE_ORDER_MGR` (this again is due to the implementation being based on [Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html)). A more extended example of privilege assignments to groups can be found in the Mission Configuration tutorial in the section [Setup Users and User Groups](Creating-and-Configuring-a-Mission#setup-users-and-user-groups).
 
 ## Authentication Methods
 
-TODO
+The methods of authentication for prosEO differ depending on the type of interface used:
+- _Graphical User Interface (GUI):_ A login prompt is presented, where the username (without a mission prefix) and the password must be entered, and the mission to log in to must be selected.
+- _Command Line Interface (CLI):_ Authentication is always by username, password and mission code (users with `ROOT` privilege can omit the mission code), but there are two ways of authenticating to the CLI (and a third, which is a combination of both):
+  - Authentication with a credential file at CLI startup: This requires the creation of a two-line credential file containing the username
+    in the first and the password in the second line, like so:
+    ```
+    ptmoper
+    ptm123.OPER 
+    ```
+    Note that on Unix-like systems the credentials file must be readable for the file owner only. With a credential file name of
+    `ptmoper.cred` the command line on the terminal shell would be something like
+    ```
+    $ java -jar proseo-ui-cli.jar -iptmoper.cred -mPTM
+    ```
+  - Interactive authentication: The `login` command within the CLI allows for interactive entering of username and password:
+    ```
+    prosEO (no mission)> login PTM
+    Username (empty field cancels): ptmoper
+    Password for user ptmoper: 
+    (I6094) User ptmoper logged in
+    prosEO (PTM)> 
+    ```
+  - Interactive authentication with credential file: A combination of the two approaches above using the `-i` option for the
+    `login` command:
+    ```
+    prosEO (no mission)> login -iptmoper.cred PTM
+    (I6094) User usermgr logged in
+    prosEO (PTM)>
+    ```
+- _Core Application Programming Interface (Core API):_  All requests to the core API (everything outside the ESA-defined APIs) must authenticate using Basic Authentication, where the username is given with the mission prefix (e. g. `PTM-ptmoper`). A command-line request to a prosEO API with the example credentials above might therefore read:
+```
+$ curl --user 'PTM-ptmoper:ptm123.OPER' 'https://localhost:8080/proseo/order-mgr/v1/orders'
+```
+where the mission to log in to would be inferred from the mission prefix of the user name.
+- _ESA-defined Application Programming Interface (ESA API):_ Requests to the ESA API (currently only the ODPRIP API) should use OAuth2 authentication as per the applicable ICD (e. g. the ODPRIP ICD, ESA-EOPG-EOPGC-IF-3) and its mission-specific applicable tailoring. However for testing purposes Basic Authentication is also available, where the username is given with the mission prefix, but separated by a backslash ("\") character (e. g. `PTM\ptmoper`).
+
+For any user to authenticate at the GUI, the CLI or the ESA API the respective privileges need to be assigned (`GUI_USER`, `CLI_USER` or `PRIP_USER`). No special privileges are required to access the Core API, but of course the domain-specific privileges applicable for the specific request must be assigned.
 
 
 ## Multi-mission Considerations
 
-TODO
+Since the underlying [Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html) framework has no concept of tenancy (or "multi-mission usage" in prosEO terms), implementation of a strict mission separation in prosEO has not been straightforward. Below is a summary of the multi-mission aspects of prosEO's role-based access model:
+- At database level users must be differentiated between missions, that is, the same database entry `ptmoper` could not be used for multiple missions. Therefore the username at database (and at Spring Security) level is prefixed with the mission code, e. g. `PTM-ptmoper` or `S5P-proseo` or the like.
+- The mission prefixes from the database show up, when usernames are displayed in the CLI, but they are not used, when entering user-related commands (the mission context is clear from the mission, to which the user manager is logged in). 
+- Any authentication must be against a mission (except for users with `ROOT` privileges in order to be able to create a new mission, especially the first one after installation of prosEO, or to delete a mission). Depending on the interface there are different methods for choosing the intended mission (see [Authentication Methods](#authentication-methods) above).
+- User passwords are mission-specific. If an alignment between the mission is desired, it is up to the user to ensure this.
+- Group memberships and individual privilege assignements are mission-specific. The (apparently) same user may have different privileges depending on the mission.
