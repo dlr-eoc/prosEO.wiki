@@ -88,7 +88,7 @@ While it is possible to grant privileges to users individually, as [stated above
 - _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
 - _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
 - _Service Manager:_ Monitor real-time production status, query event history, monitor KPIs;
-- _Moderator:_ Approve orders (during Reprocessing campaign; this could be an external entity, e. g. the customer);
+- _Moderator:_ Approve orders (this could be an external entity, e. g. the customer during a Reprocessing campaign);
 - _External Entity:_ Product query, product download (only via PRIP, no GUI or CLI access);
 - _User Manager:_ Manage user, groups and privileges.
 
