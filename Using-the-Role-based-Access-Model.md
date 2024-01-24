@@ -29,6 +29,8 @@ prosEO has a large number of [low-level functional privilege levels](Data-Model-
 - Privileges granting create, update and delete access to some part of the data model ("manager" privileges),
 - Privileges granting monitoring access to some part of the system.
 
+Functional privileges are not overlapping. So having "manager" privileges does not entail having "reader" privileges on the same object.
+
 The granularity of these privileges corresponds roughly to the divers microservices, which in turn each cover a specific part of the data model. Thus, privileges exist for the following parts of the data model:
 - Mission data (including spacecrafts, payloads and orbits),
 - Processing orders (including jobs, job steps and product queries),
@@ -38,15 +40,46 @@ The granularity of these privileges corresponds roughly to the divers microservi
 - Configurations and configured processors,
 - Workflows,
 - Product archives,
-- Processing facilities.
+- Processing facilities,
+- Users and groups.
 
- 
+Apart from these there is a special bootstrap privilege `ROOT`, which is intended for mission creation/deletion and for creating the first user of a mission. In a newly installed prosEO system, this (and only this) privilege is assigned to a pre-configured user (called `sysadm` having the same as password, unless username and/or password are overridden in the `application.yml` configuration file of the User Manager service).
 
 
 ## Users and Groups
 
-TODO
+*Users* in prosEO are always created per mission. So the same username in a different mission technically speaking is a different user in prosEO. This implies that the passwords will be different, unless the users themselves keep them synchronized, and that privileges granted for one mission do not apply to any other mission. It also entails the need to authenticate for a specific mission (see [Authentication Methods](#authentication-methods) below), no matter whether the CLI, the GUI or any of the APIs is used.
 
+A general decision should be taken beforehand on whether personalized users shall be used, or functional user names. While the former is recommended from an information security perspective, the latter is often done to avoid problems regarding the storage and processing of personalized user data (with all its implications due to the EU's General Data Protection Regulation [GDPR] and similar legal requirements), since user activities are logged to some extent in prosEO.
+
+The data stored per user is kept to the minimum possible:
+- `username`: The (unique) user name, consisting of the mission code, a hyphen ("-") and the actual user name (which can thus be used across missions); only the part after the hyphen is used for authentication
+- `password`: The user's password (BCrypt encoded)
+- `enabled`: A flag indicating whether the user account is enabled
+- `expirationDate`: The expiration date for the user account
+- `passwordExpirationDate`: The expiration date of the password
+- `quota`: Data download quota for this user (if not set, no quota applies), consisting of:
+  - `assigned`: Monthly data volume allowance in bytes
+  - `used`: Data volume in Bytes used in the last recorded calendar month
+  - `lastAccessDate`: Date of last recorded download (determines calendar month, for which the `used` volume count is valid)
+
+Although it is possible to grant privileges to users individually, as [stated above](#role-based-access-control) the recommended approach is for users to become members of one or more appropriate *groups* (representing roles in the RBAC model). Groups may be defined along typical task assignments in an Earth observation mission, for example:
+− _Production Operator:_ Monitor real-time production status, create, plan and release orders (but not “approve”, that is left for the Moderator), analyse job step logs, resume failed job steps and so on;
+− _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
+− _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
+− _Service Manager:_ Monitor real-time production status, query event history, monitor KPIs;
+− _Moderator:_ Approve orders (during Reprocessing campaign; this could be an external entity, e. g. the customer);
+− _External Entity:_ Product query, product download (only via PRIP, no GUI or CLI access);
+− _User Manager:_ Manage user, groups and privileges.
+
+The sequence of commands below would create a group named `operator`, assign manager privileges on processing orders to it, and add the user `ptmoper` to this group:
+```
+group create operator
+group grant operator ROLE_ORDER_MGR
+group add operator ptmoper
+```
+
+Note that although in the [data model](Data-Model-Reference#user-management) the role is given as `ORDER_MGR`, the `grant` command must prefix all privileges with `ROLE_` resulting in a grant of `ROLE_ORDER_MGR` (this again is due to the implementation being based on Spring).
 
 ## Authentication Methods
 
