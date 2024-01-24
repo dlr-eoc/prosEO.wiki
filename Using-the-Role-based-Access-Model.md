@@ -63,7 +63,27 @@ The data stored per user is kept to the minimum possible:
   - `used`: Data volume in Bytes used in the last recorded calendar month
   - `lastAccessDate`: Date of last recorded download (determines calendar month, for which the `used` volume count is valid)
 
-Although it is possible to grant privileges to users individually, as [stated above](#role-based-access-control) the recommended approach is for users to become members of one or more appropriate *groups* (representing roles in the RBAC model). Groups may be defined along typical task assignments in an Earth observation mission, for example:
+Users can be created directly in the prosEO CLI, entering the password interactively and leaving the remaining fields to their default values:
+```
+prosEO (PTM)> user create ptmoper
+Checking for missing mandatory attributes ...
+Password (unencrypted; empty field cancels): 
+Repeat Password: 
+(I6246) User account PTM-ptmoper created
+
+prosEO (PTM)> user show ptmoper
+---
+username: "PTM-ptmoper"
+password: null
+enabled: true
+authorities: []
+expirationDate: "2123-12-31"
+passwordExpirationDate: "2123-12-31"
+quota: null
+```
+We see that although the user is created as `ptmoper`, the confirmation message and the user detail view report the user name as stored in the database, namely `PTM-ptmoper` including the mission prefix. Of course, the password is masked out before the user detail information is shown.
+
+While it is possible to grant privileges to users individually, as [stated above](#role-based-access-control) the recommended approach is for users to become members of one or more appropriate *groups* (representing roles in the RBAC model). Groups may be defined along typical task assignments in an Earth observation mission, for example:
 − _Production Operator:_ Monitor real-time production status, create, plan and release orders (but not “approve”, that is left for the Moderator), analyse job step logs, resume failed job steps and so on;
 − _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
 − _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
@@ -79,7 +99,7 @@ group grant operator ROLE_ORDER_MGR
 group add operator ptmoper
 ```
 
-Note that although in the [data model](Data-Model-Reference#user-management) the role is given as `ORDER_MGR`, the `grant` command must prefix all privileges with `ROLE_` resulting in a grant of `ROLE_ORDER_MGR` (this again is due to the implementation being based on Spring).
+Note that although in the [data model](Data-Model-Reference#user-management) the role is given as `ORDER_MGR`, the `grant` command must prefix all privileges with `ROLE_` resulting in a grant of `ROLE_ORDER_MGR` (this again is due to the implementation being based on [Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html)).
 
 ## Authentication Methods
 
