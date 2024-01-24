@@ -84,14 +84,13 @@ quota: null
 We see that although the user is created as `ptmoper`, the confirmation message and the user detail view report the user name as stored in the database, namely `PTM-ptmoper` including the mission prefix. Of course, the password is masked out before the user detail information is shown.
 
 While it is possible to grant privileges to users individually, as [stated above](#role-based-access-control) the recommended approach is for users to become members of one or more appropriate *groups* (representing roles in the RBAC model). Groups may be defined along typical task assignments in an Earth observation mission, for example:
-
-− _Production Operator:_ Monitor real-time production status, create, plan and release orders (but not “approve”, that is left for the Moderator), analyse job step logs, resume failed job steps and so on;
-− _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
-− _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
-− _Service Manager:_ Monitor real-time production status, query event history, monitor KPIs;
-− _Moderator:_ Approve orders (during Reprocessing campaign; this could be an external entity, e. g. the customer);
-− _External Entity:_ Product query, product download (only via PRIP, no GUI or CLI access);
-− _User Manager:_ Manage user, groups and privileges.
+- _Production Operator:_ Monitor real-time production status, create, plan and release orders (but not “approve”, that is left for the Moderator), analyse job step logs, resume failed job steps and so on;
+- _Archive Operator:_ Monitor archive usage, ingest products, delete product files from processing facility, delete product metadata;
+- _Engineer:_ Configure missions, product classes, selection rules, processor classes, versions and configurations, processing facilities etc., low-level failure analysis (e. g. access to system logs);
+- _Service Manager:_ Monitor real-time production status, query event history, monitor KPIs;
+- _Moderator:_ Approve orders (during Reprocessing campaign; this could be an external entity, e. g. the customer);
+- _External Entity:_ Product query, product download (only via PRIP, no GUI or CLI access);
+- _User Manager:_ Manage user, groups and privileges.
 
 The sequence of commands below would create a group named `operator`, assign manager privileges on processing orders to it, and add the user `ptmoper` to this group:
 ```
