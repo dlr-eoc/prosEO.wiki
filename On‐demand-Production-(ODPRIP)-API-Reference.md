@@ -1,9 +1,15 @@
 # On-demand Production (ODPRIP) API Reference
 
+For a full description of the On-demand Production Interface Delivery Point (ODPRIP) API see the ESA document "Production Interface Delivery Point Specification" (ESA-EOPG-EOPGC-IF-3). The sections below provide an abridged summary of this document.
+
+- [Introduction](#introduction)
+- [Entity Description](#entity-description)
+- [Workflow and Processing Order Request Examples](#workflow-and-processing-order-request-examples)
+  - [Workflow Query](#workflow-query)
+  - [Processing Order Submission](#processing-order-submission)
+  - [Processing Order Retrieval](#processing-order-retrieval)
 
 ## Introduction
-
-For a full description of the On-demand Production Interface Delivery Point (ODPRIP) API see the ESA document "Production Interface Delivery Point Specification" (ESA-EOPG-EOPGC-IF-3). The sections below provide an abridged summary of this document.
 
 ODPRIPs allow clients to trigger the generation of a higher level user product (typically Level 1
 or 2) from an archived lower level product (typically Level-0), for those higher level products not available
@@ -109,7 +115,7 @@ All times are in UTC in the format `YYYY-MM-DDThh:mm:ss.sssZ`.
 
 ## Workflow and Processing Order Request Examples
 
-### Step 1 – Workflow Query
+### Workflow Query
 
 _Example Request_
 
@@ -148,7 +154,7 @@ In this example response, a single workflow containing a single option is return
 }
 ```
 
-### Step 2 – Processing Order Submission
+### Processing Order Submission
 
 _Example Request_
 
