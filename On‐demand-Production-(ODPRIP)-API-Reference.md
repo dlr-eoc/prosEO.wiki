@@ -74,7 +74,7 @@ The `Workflow` ODPRIP entity contains the following properties:
   - `Default`: Default value of the option if available
   - `Value`: An array of all possible values for this option, if it is an enumeration
 
-The `ProductionOrder`ODPRIP entity contains the following properties:
+The `ProductionOrder` ODPRIP entity contains the following properties:
 - `Id`: A locally unique identifier for the processing order within the ODPRIP
 - `Status`: The order status (one of `queued`, `in_progress`, `completed`, `failed`, `cancelled`)
 - `StatusMessage`: Text message providing additional information on the returned status
@@ -89,6 +89,190 @@ The `ProductionOrder`ODPRIP entity contains the following properties:
   - `ContentDate`: The sensing range period, consisting of
     - `Start`: Sensing start time
     - `Stop`: Sensing stop time
+- `WorkflowId`: Unique identifier for the workflow to be applied to the processing order
+- `WorkflowName`: Short name of the workflow
+- `WorkflowOptions`: A (possibly empty) list of applicable options from the workflow, each given as:
+  - `Name`: Name of the workflow option
+  - `Value`: Requested value for the option
+- `NotificationEndpoint`: URI used by the ODPRIP for product download readiness notifications, should these be required (optional)
+- `NotificationEpUsername`: The username associated with the endpoint URI provided; mandatory if endpoint requires authentication
+- `NotificationEpPassword`: The password associated with the endpoint URI provided; mandatory if endpoint requires authentication
+
+The output product notification contains the following properties:
+- `ProductId`: The unique identifier of the product being notified
+- `ProductName`: The data file name of the product being notified
+- `ProductionOrderId`: The unique identifier of the `ProductionOrder` entity being notified
+- `NotificationDate`: Date and time at which the notification was generated
 
 All times are in UTC in the format `YYYY-MM-DDThh:mm:ss.sssZ`.
- 
+
+
+## Workflow and Processing Order Request Examples
+
+### Step 1 – Workflow Query
+
+_Example Request_
+
+The following query shows the request for, as an example, the list of processing services (Workflows)
+supported for a given type of parent (input) product, in this case Sentinel-2 ‘S2MSI1C’ products. It ‘expands’
+the result to show the WorkflowOptions.
+```
+GET http://<service-root-uri>/odata/v1/Workflows?filter=InputProductType eq 'S2MSI1C'&expand=WorkflowOptions
+```
+
+_Example Response_
+
+In this example response, a single workflow containing a single option is returned:
+```
+{
+  "@odata.context": "$metadata#Workflows/$entity",
+  "value": [
+    {
+      "Id": "2b17b57d-fff4-4645-b539-91f305c83z91",
+      "Name": "S2_L1C_L2A",
+      "Description": "Product processing from Sentinel-2 L1C to L2A. Processor V2.3.6",
+      "InputProductType": "S2MSILC",
+      "OutputProductType": "S2MSI2A",
+      "WorkflowVersion": "1.2",
+      "WorkflowOptions": [
+        {
+          "Name": "ImageFormat",
+          "Description": "Image Format option for the production output: GEOTIFF, JPG",
+          "Type": "String",
+          "Default": "GEOTIFF",
+          "Value": [ "GEOTIFF", "JPG" ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Step 2 – Processing Order Submission
+
+_Example Request_
+
+The following example request shows the Client requesting creation of a ProductionOrder via the
+OData.CSC.Order method. The mandatory InputProductReference is supplied, as well as the WorkflowId,
+WorkflowName and WorkflowOptions and Priority fields (default values are used if the latter two fields are
+not supplied).
+```
+POST "http://<service-root-uri>/odata/v1/ProductionOrder/OData.CSC.Order"
+{
+  "InputProductReference":
+    {
+      "Reference": "S2B_MSIL1C_20191025T085939_N0208_R007_T37VCC_20191025T112031.zip",
+      "ContentDate":
+        {
+          "Start": "2016-01-17T10:34:51.922Z",
+          "End": "2016-01-17T10:35:18:872Z"
+        }
+    }
+  "Priority": 50,
+  "WorkflowId": "6c18b57d-fgk4-1236-b539-12h305c26z89",
+  "WorkflowName": "S2_L1C_L2A",
+  "WorkflowOptions": [
+    {
+      "Name": "ImageFormat",
+      "Value": "JPG"
+    }
+  ],
+  "NotificationEndpoint": "https://myservice/notification",
+  "NotificationEpUsername": "myserviceuser",
+  "NotificationEpPassword": "mypassword"
+}
+```
+
+_Example Response_
+
+The following response is an example of what would be sent in the case that the ProductionOrder
+request in ii-i is successfully accepted. The response describes the newly created ProductionOrder:
+```
+{
+  "@odata.context": "$metadata#OData.CSC.Order",
+  "value": [
+    {
+      "Id": "2b17b57d-fff4-4645-b539-91f305c26x53",
+      "Status": "queued",
+      "StatusMessage": "request is queued for processing",
+      "SubmissionDate": "2019-03-27T13:55:12.390Z",
+      "EstimatedDate": "2019-03-27T14:02:51.390Z",
+      "Priority": 50,
+      "InputProductReference":
+        {
+          "Reference": "S2B_MSIL1C_20191025T085939_N0208_R007_T37VCC_20191025T112031.zip",
+          "ContentDate":
+            {
+              "Start": "2016-01-17T10:34:51.922Z",
+              "End": "2016-01-17T10:35:18:872Z"
+            }
+        },
+      "WorkflowId": "6c18b57d-fgk4-1236-b539-12h305c26z89",
+      "WorkflowName": "S2_L1C_L2A",
+      "WorkflowOptions": [
+        {
+          "Name": "ImageFormat",
+          "Value": "JPG"
+        }
+      ]
+      "NotificationEndpoint": "https://myservice/notification"
+    }
+  ]
+}
+```
+
+### Processing Order Retrieval
+
+_Example Requests_
+
+This request retrieves a particular ProductionOrder by its Id. The response is a single
+ProductionOrder.
+```
+GET https://<service-root-uri>/odata/v1/ProductionOrders('Id')
+```
+This request retrieves all current processing orders whose status is `completed`. This request can be
+used to identify output products ready for download.
+```
+GET https://<service-root-uri>/odata/v1/ProductionOrders?$filter=Status eq OData.CSC.JobStatus'completed'
+```
+
+_Example Response_
+
+The following shows the ProductionOrder response returned for a status `completed`:
+```
+{
+  "@odata.context": "$metadata#ProductionOrder/$entity",
+  "value": [
+    {
+      "Id": "2b17b57d-fff4-4645-b539-91f305c26x53",
+      "Status": "completed",
+      "StatusMessage": "requested output product is available",
+      "OrderOutputSize": 23444841,
+      "SubmissionDate": "2019-03-27T13:55:12.390Z",
+      "EstimatedDate": "2019-03-27T14:02:51.390Z",
+      "CompletedDate": "2019-03-27T14:12:12.400Z",
+      "EvictionDate": "2019-04-01T14:12:12.400Z",
+      "Priority": 50,
+      "InputProductReference":
+        {
+          "Reference": "S2B_MSIL1C_20191025T085939_N0208_R007_T37VCC_20191025T112031.zip",
+          "ContentDate":
+            {
+              "Start": "2016-01-17T10:34:51.922Z",
+              "End": "2016-01-17T10:35:18:872Z"
+            }
+        },
+      "WorkflowId": "6c18b57d-fgk4-1236-b539-12h305c26z89",
+      "WorkflowName": "S2_L1C_L2A",
+      "WorkflowOptions": [
+        {
+          "Name": "ImageFormat",
+          "Value": "JPG"
+        }
+      ],
+      "NotificationEndpoint": "https://myservice/notification"
+    }
+  ]
+}
+```
+
