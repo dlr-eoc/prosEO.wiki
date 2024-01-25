@@ -31,5 +31,6 @@ The following guides provide detailed reference material on prosEO:
 - [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
 - [Command Line Interface (CLI) Guide](prosEO-CLI-1_Intro)
 - [Product Query and Download Guide (PRIP API Reference)](TODO)
+- [On-demand Production (ODIP) API Reference](On-demand-Production-(ODIP)-API-Reference)
 - [Native API Reference Guide and Javadocs](https://dlr-eoc.github.io/prosEO/index.html)
 - [Data Model Reference](Data-Model-Reference)
