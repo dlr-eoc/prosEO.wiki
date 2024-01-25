@@ -8,6 +8,8 @@ For a full description of the On-demand Production Interface Delivery Point (ODP
   - [Workflow Query](#workflow-query)
   - [Processing Order Submission](#processing-order-submission)
   - [Processing Order Retrieval](#processing-order-retrieval)
+  - [Processing Order Output Product Notification](#processing-order-output-product-notification)
+  - [Product Download](#product-download)
 
 ## Introduction
 
@@ -282,3 +284,11 @@ The following shows the ProductionOrder response returned for a status `complete
 }
 ```
 
+### Processing Order Output Product Notification
+
+TODO
+
+
+### Product Download
+
+TODO
