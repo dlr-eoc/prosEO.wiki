@@ -45,4 +45,4 @@ prosEO (no mission)> login -iPTMuser.cred PTM
 prosEO (PTM)>
 ```
 
-If a user has administrator priviledges, the mission code may be omitted.
+If a user has `ROOT` privileges, the mission code may be omitted.
