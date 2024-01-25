@@ -8,6 +8,7 @@ The example as JSON representation:
 
 ```
 {
+  "missionCode": "PTM",
   "identifier" : "L2_orbits_3003-3003",
   "evictionTime" : null,
   "startTime" : "2019-11-04T14:03:30.500000",
