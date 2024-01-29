@@ -17,7 +17,8 @@
   - [Help](prosEO-CLI-4_Help)
   - [Clear and Exit](prosEO-CLI-5_Clear-And-Exit)
   - [FAQ](proseo-CLI-6_FAQ)
-- [Product Query and Download Guide (PRIP API Reference)](TODO)
+- [Product Query and Download Guide (PRIP API Reference)](Product-Query-and-Download-Guide-(PRIP-API-Reference))
+- [On-demand Production (ODIP) API Reference](On‐demand-Production-(ODPRIP)-API-Reference)
 - [Native API Reference Guide and Javadocs](https://dlr-eoc.github.io/prosEO/index.html)
 - [Data Model Reference](Data-Model-Reference)
 
