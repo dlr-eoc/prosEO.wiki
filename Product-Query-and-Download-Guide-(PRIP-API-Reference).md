@@ -12,7 +12,25 @@ This page introduces the Production Interface Delivery Point (PRIP) API and show
 
 ## Introduction
 
-TODO
+PRIPs are the first point of retrieval for newly published Sentinel data products and, as such, they are co-located
+with the production service. They make new products available in the agreed packaged unit, with the products only being published
+once the product package is fully available. The API and standard use scenario allow authorised users to discover, with a simple set of filters, the list of products which need to be retrieved in batches, for example since the last check, and then to perform the
+downloads.
+
+The nominal use scenario for discovery and download of products from a PRIP consists of the following steps:
+- In the first step, the PRIP user uses the API to request a list of products currently available for download
+  from the PRIP by sending a _GET Products List Query._ As PRIP users are in general systematic
+  downloaders of all or a subset of Sentinel data products, these requests are sent regularly to ensure that
+  a complete picture of all relevant published products is maintained at user-level. The query can include
+  a filter by the content of the product name, and by publication time.
+- In response, the PRIP uses the GET Products List Response to provide the user with the requested list
+  of products. For each product on the list, a limited set of product property metadata is provided.
+- Following receipt of the _GET Products List Response,_ the PRIP user can optionally check if any of the
+  products reported in the list have already been retrieved. Then, Product Download Requests are sent
+  to the PRIP via the API for the required products. Products will be downloaded in the pre-defined
+  packages for the particular mission and product type.
+Please note that requests may be limited by a quota mechanism, e.g. limiting the user a maximum number of connections
+in parallel or a maximum download volume per time unit (not yet implemented in prosEO).
 
 
 ## Entity Description
