@@ -15,6 +15,6 @@ Pressing the `Show Orders` button activates the selection.
 
 The selection of `+` in ![order-plus](https://github.com/dlr-eoc/prosEO/assets/49555742/5cf570f9-3637-48ac-89da-7be1c609dcec) opens the [order editor](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Manually-(Reprocessing)#creating-orders-manually-reprocessing) on a new empty order.
 
-Now the orders are listed in a table. It is possible to select the sort direction for one of the columns 'ID', 'Name' or 'State'. Clicking on a column head active/toggle sorting.
+Now the orders are listed in a table. It is possible to select the sort direction for one of the columns 'ID', 'Name' or 'State'. Clicking on a column head activate/toggle sorting.
 
-The ID and Name of a production order links opens the detailed view of this order. The Product links opens the product class definition of selected output product.
+Clicking the ID or Name of a production order opens the [detailed view of this order](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Details#order-details). The Product links reference and open the [product class](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Class#product-class) definition of selected output product.
