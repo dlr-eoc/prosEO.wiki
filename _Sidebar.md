@@ -20,6 +20,7 @@
 - [Product Query and Download Guide (PRIP API Reference)](Product-Query-and-Download-Guide-(PRIP-API-Reference))
 - [On-demand Production (ODIP) API Reference](On‐demand-Production-(ODPRIP)-API-Reference)
 - [Native API Reference Guide and Javadocs](https://dlr-eoc.github.io/prosEO/index.html)
+  - [prosEO Messages](https://dlr-eoc.github.io/prosEO/proseo-logging/logging.html)
 - [Data Model Reference](Data-Model-Reference)
 
 ## Tutorials
