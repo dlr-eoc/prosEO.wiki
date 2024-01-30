@@ -14,6 +14,8 @@ First a short view on basic action elements:
   * `i` e.g. `2` opens the page number '2'.
   * `>` opens the next page.
   * `>>` opens the last page.
+* Ascending sort ![asc](https://github.com/dlr-eoc/prosEO/assets/49555742/25f9e74b-dd91-4ba7-a472-358c202b6aeb): Selection of ascending sort direction in a table column.
+* Descending sort ![desc](https://github.com/dlr-eoc/prosEO/assets/49555742/90aa2e6a-8b83-4c15-807a-e51803b88eb3): Selection of descending sort direction in a table column.
 
 Now enter the HTTP address of proseEO to start the GUI. Then the login page is opened. More details of the further GUI pages are characterised in these sub chapters.
 
