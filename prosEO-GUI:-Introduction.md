@@ -23,3 +23,13 @@ Now enter the HTTP address of proseEO to start the GUI. Then the login page is o
 #### [Workflow]()
 #### [Mission]()
 #### [Facility]()
+
+After login on each page is it possible to
+
+* Log Out or see the Roles of current user
+
+![logout](https://github.com/dlr-eoc/prosEO/assets/49555742/fafe5a5a-5742-4731-8368-1147f05c3e13)
+* To select the GUI language
+
+![language](https://github.com/dlr-eoc/prosEO/assets/49555742/bebbc675-65f0-48f6-b064-4cb3a4d0781b)
+
