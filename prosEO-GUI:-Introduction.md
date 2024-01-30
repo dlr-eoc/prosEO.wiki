@@ -5,13 +5,13 @@ This describes the basic functionality of the prosEO graphical user interface (G
 First a short view on basic action elements:
 * Link ![link](https://github.com/dlr-eoc/prosEO/assets/49555742/f24d4edc-485a-4704-b2dd-f8a363dc93b9): References toanother page and open it after left mouse click.
 * Selection List ![select](https://github.com/dlr-eoc/prosEO/assets/49555742/355e6a74-96e7-49b9-b721-90a113a26743): Open a (multiple) selection list for choice of object(s).
-* Plus ![plus](https://github.com/dlr-eoc/prosEO/assets/49555742/f58585b2-1bcc-4137-afdf-e03552b03c1f): The plus has two possible functions, first open a more declared view of an object, second create a new object.
+* Plus ![plus](https://github.com/dlr-eoc/prosEO/assets/49555742/f58585b2-1bcc-4137-afdf-e03552b03c1f): The plus has two possible functions, first open a more detailed view of an object, second create a new object.
 * Remove ![remove](https://github.com/dlr-eoc/prosEO/assets/49555742/b0260e90-b797-49af-a2c9-a9743e8391c6): Remove an object.
 * Object Menu ![menu](https://github.com/dlr-eoc/prosEO/assets/49555742/46693357-4ce7-42cb-9a7a-fa93fe27e0ef): Open an object specific menu.
 * Page selection ![page-select](https://github.com/dlr-eoc/prosEO/assets/49555742/d26ab650-a628-4530-8f3d-527c75ed228f). Pages with potentially large content lists are divided into pages to avoid the slow loading. The possible action selections are in blue, the others are greyed.
   * `<<` opens the first page.
   * `<` opens the previous page.
-  * `i` e.g. `2` opens the page number '2'.
+  * `n` e.g. `2` opens the page number '2'.
   * `>` opens the next page.
   * `>>` opens the last page.
 * Ascending sort ![asc](https://github.com/dlr-eoc/prosEO/assets/49555742/25f9e74b-dd91-4ba7-a472-358c202b6aeb): Selection of ascending sort direction in a table column.
@@ -19,10 +19,10 @@ First a short view on basic action elements:
 
 Now enter the HTTP address of proseEO to start the GUI. Then the login page is opened. More details of the further GUI pages are characterised in these sub chapters.
 
-#### [Login](https://github.com/dlr-eoc/prosEO/wiki/Gui-Login#login)
-#### [Dashboard](https://github.com/dlr-eoc/prosEO/wiki/Gui-Dashboard#dashboard)
+#### [Login](https://github.com/dlr-eoc/prosEO/wiki/GUI-Login#login)
+#### [Dashboard](https://github.com/dlr-eoc/prosEO/wiki/GUI-Dashboard#dashboard)
 #### [Order](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order#order)
-#### [Product]()
+#### [Product](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product#product)
 #### [Product Class]()
 #### [Processor]()
 #### [Processor Class]()
@@ -34,7 +34,7 @@ Now enter the HTTP address of proseEO to start the GUI. Then the login page is o
 
 After login on each page is it possible to
 
-* Log Out or see the Roles of current user
+* Logout or see the Roles of current user
 
 ![logout](https://github.com/dlr-eoc/prosEO/assets/49555742/fafe5a5a-5742-4731-8368-1147f05c3e13)
 * To select the GUI language
