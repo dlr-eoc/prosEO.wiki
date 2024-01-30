@@ -14,3 +14,7 @@ There are some possibilities to select a subset of orders:
 Pressing the `Show Orders` button activates the selection.
 
 The selection of `+` in ![order-plus](https://github.com/dlr-eoc/prosEO/assets/49555742/5cf570f9-3637-48ac-89da-7be1c609dcec) opens the [order editor](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Manually-(Reprocessing)#creating-orders-manually-reprocessing) on a new empty order.
+
+Now the orders are listed in a table. It is possible to select the sort direction for one of the columns 'ID', 'Name' or 'State'. Clicking on a column head active/toggle sorting.
+
+The ID and Name of a production order links opens the detailed view of this order. The Product links opens the product class definition of selected output product.
