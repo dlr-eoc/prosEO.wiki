@@ -1,1 +1,25 @@
-tbd
+# prosEO GUI: Introduction
+
+This describes the basic functionality of the prosEO graphical user interface (GUI) on the basis of prosEO test mission (PTM).
+
+First a short view on basic action elements:
+* Link ![link](https://github.com/dlr-eoc/prosEO/assets/49555742/f24d4edc-485a-4704-b2dd-f8a363dc93b9): References toanother page and open it after left mouse click.
+* Selection List ![select](https://github.com/dlr-eoc/prosEO/assets/49555742/355e6a74-96e7-49b9-b721-90a113a26743): Open a (multiple) selection list for choice of object(s).
+* Plus ![plus](https://github.com/dlr-eoc/prosEO/assets/49555742/f58585b2-1bcc-4137-afdf-e03552b03c1f): The plus has two possible functions, first open a more declared view of an object, second create a new object.
+* Remove ![remove](https://github.com/dlr-eoc/prosEO/assets/49555742/b0260e90-b797-49af-a2c9-a9743e8391c6): Remove an object.
+* Object Menu ![menu](https://github.com/dlr-eoc/prosEO/assets/49555742/46693357-4ce7-42cb-9a7a-fa93fe27e0ef): Open an object specific menu.
+
+Now enter the HTTP address of proseEO to start the GUI. Then the login page is opened. More details of the further GUI pages are characterised in these sub chapters.
+
+#### [Login]()
+#### [Dashboard]()
+#### [Order]()
+#### [Product]()
+#### [Product Class]()
+#### [Processor]()
+#### [Processor Class]()
+#### [Configuration]()
+#### [Configured Processor]()
+#### [Workflow]()
+#### [Mission]()
+#### [Facility]()
