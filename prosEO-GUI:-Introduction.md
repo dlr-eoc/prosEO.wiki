@@ -11,7 +11,7 @@ First a short view on basic action elements:
 
 Now enter the HTTP address of proseEO to start the GUI. Then the login page is opened. More details of the further GUI pages are characterised in these sub chapters.
 
-#### [Login](https://github.com/dlr-eoc/prosEO/wiki/Gui-Dashboard#gui-login)
+#### [Login](https://github.com/dlr-eoc/prosEO/wiki/Gui-Login#gui-login)
 #### [Dashboard](https://github.com/dlr-eoc/prosEO/wiki/Gui-Dashboard#gui-dashboard)
 #### [Order]()
 #### [Product]()
