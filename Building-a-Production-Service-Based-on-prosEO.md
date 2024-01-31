@@ -112,7 +112,7 @@ This process can be fully automated and does not require operator intervention e
 process a continuous stream of auxiliary data is ingested from the configured Auxiliary Data providers [REQ-040].
 
 
-### On-demand Production (Planned)
+### On-demand Production
 
 On-demand Production is defined as allowing the generation of higher level of data (typically Level-1/2) from archived lower level
 of data (typically Level-0) available in a Long Term Archive (LTA), as per user requests coming from some ordering service for a
@@ -138,7 +138,7 @@ The production process in prosEO is as follows:
 5. If a notification endpoint is given in the production order, the client will be notified of the order completion actively,
    otherwise it may poll the ODPRIP for the order state. This step is optional.
 6. The output product can be retrieved from the PRIP either by searching for it or by the download link given in the order
-   completion message [REQ-064].
+   completion message.
    
 This process can be fully automated and does not require operator intervention except in case of anomalies.
 
