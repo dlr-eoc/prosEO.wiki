@@ -21,6 +21,6 @@ Clicking the ID or Name of a production order opens the [detailed view of this o
 The Product links reference and open the [product class](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Class#product-class) definition of selected output product.
 'Job Step States' and 'Finished Job Steps' monitor the job step states for running and finished orders (see [Running and Monitoring Processing Orders](https://github.com/dlr-eoc/prosEO/wiki/Running-and-Monitoring-Processing-Orders#running-and-monitoring-processing-orders) for details). 
 
-![menu](https://github.com/dlr-eoc/prosEO/assets/49555742/46693357-4ce7-42cb-9a7a-fa93fe27e0ef) opens the order menu. At the moment not possible menu entries are greyed. More details about entry actions are described in [Direct actions to manipulate a processing order](https://github.com/dlr-eoc/prosEO/wiki/Processing-Orders-and-prosEO-Production-Planning-Strategies#direct-actions-to-manipulate-a-processing-order).
+![menu](https://github.com/dlr-eoc/prosEO/assets/49555742/46693357-4ce7-42cb-9a7a-fa93fe27e0ef) Open the order menu. Only the possible menu entries are active, the others are greyed. More details about entry actions are described in [Direct actions to manipulate a processing order](https://github.com/dlr-eoc/prosEO/wiki/Processing-Orders-and-prosEO-Production-Planning-Strategies#direct-actions-to-manipulate-a-processing-order).
 
 ![order-menu](https://github.com/dlr-eoc/prosEO/assets/49555742/6b52375b-11d3-480c-b468-447a5ac68a76)
