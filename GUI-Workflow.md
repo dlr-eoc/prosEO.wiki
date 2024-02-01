@@ -8,7 +8,7 @@ List of workflows useable for on demand processing.
 
 In addition there are:
 
-**ID**: List of product ids. The '+' sign open the workflow details, '-' close it.
+**ID**: List of workflow ids. The '+' sign open the workflow details, '-' close it.
 
 **Input product class**: Reference to the mandatory input product class.
 
