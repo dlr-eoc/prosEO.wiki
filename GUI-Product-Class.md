@@ -20,3 +20,5 @@ Pressing the `Show Product Class` button activates the selection.
 **Enclosing Class**: Link to the enclosing product class if this is a component of it.
 
 **Component Classes**: Links to the component product classes.
+
+**Selection Rules**: The selection rules to find input products. They are grouped by mode and configured processor. 
