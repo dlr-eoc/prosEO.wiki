@@ -22,4 +22,4 @@ Pressing the `Show Orbits` button activates the selection.
 
 **Spacecraft**: The code of the spacecraft creating orbit.
 
-Further details are described in part 'orbit' of [Mission Configuration](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#mission-configuration).
+Further details are described in part 'Orbit' of [Mission Configuration](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#mission-configuration).
