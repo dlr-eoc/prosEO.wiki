@@ -1,6 +1,6 @@
 ## Mission
 
-Show the mission details for the user is logged in.
+Show the mission details the user is logged in for.
 
 ![mission](https://github.com/dlr-eoc/prosEO/assets/49555742/29f19ac9-a830-4113-8066-4319a234f0db)
 
