@@ -24,3 +24,9 @@ The product list columns are described in [Product Classes, Selection Rules and 
 **ID**: List of product ids. The '+' sign open the product details, '-' close it.
 
 After opening the detailed view of a product all metadata is shown and also the product file if it exists.
+
+In addition there are these informations:
+
+**Enclosing Product ID**: Link to the enclosing product if this is a component of it.
+
+**Component Product IDs**: Links to the component products.
