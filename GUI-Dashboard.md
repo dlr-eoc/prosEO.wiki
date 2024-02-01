@@ -8,11 +8,11 @@ The lists are sorted by completion time in descendant order and contain 10 entri
 
 The columns are:
 
-**ID**: The id referneces and opens the job step in the processing order.
+**ID**: The id references and opens the job step in the detailed view of processing order.
 
 **State**: Show the state (COMPLETED or FAILED) of the job step.
 
-**Order**: This links to the production order containing the job step.
+**Order**: This links to the detailed view of processing order containing the job step.
 
 **Processing Mode**: The processing mode of the job step.
 
