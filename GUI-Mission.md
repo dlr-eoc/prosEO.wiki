@@ -4,7 +4,7 @@ Show the mission details the user is logged in for.
 
 ![mission](https://github.com/dlr-eoc/prosEO/assets/49555742/29f19ac9-a830-4113-8066-4319a234f0db)
 
-See mission, spacecraft and payload in [Mission Configuration](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#mission-configuration) for attribute details.
+See 'Mission', 'Spacecraft' and 'Payload' in [Mission Configuration](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#mission-configuration) for attribute details.
 
 **Spacecrafts**: Show the list of spacecrafts of this mission. **Code** and **Name** links to the list of orbits of this spacecraft.
 
