@@ -19,7 +19,7 @@ Now the orders are listed in a table. It is possible to select the sort directio
 
 Clicking the ID or Name of a production order opens the [detailed view of this order](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Details#order-details).
 
-The Product links reference and open the [product class](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Class#product-class) definition of selected output product.
+The Product links reference and open the ['ProductClass'](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Class#product-class) definition of selected output product.
 
 **Job Step States** and **Finished Job Steps** monitor the job step states for running and finished orders (see [Running and Monitoring Processing Orders](https://github.com/dlr-eoc/prosEO/wiki/Running-and-Monitoring-Processing-Orders#running-and-monitoring-processing-orders) for details). 
 
