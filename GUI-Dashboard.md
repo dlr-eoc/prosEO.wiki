@@ -1,6 +1,6 @@
 ## Dashboard
 
-The dashboard shows the last failed and the last successful completed job steps.
+The dashboard shows the last failed and the last successful completed job steps. If the dashboard is visible the contents are refreshed automatically every 30 seconds.
 
 ![dashboard](https://github.com/dlr-eoc/prosEO/assets/49555742/9e9aa4d2-4844-4a7b-abd2-5d5e87422c75)
 
