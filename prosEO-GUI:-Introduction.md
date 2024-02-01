@@ -3,7 +3,11 @@
 This describes the basic functionality of the prosEO graphical user interface (GUI) on the basis of prosEO test mission (PTM).
 
 First a short view on basic action elements:
-* Link ![link](https://github.com/dlr-eoc/prosEO/assets/49555742/f24d4edc-485a-4704-b2dd-f8a363dc93b9): References toanother page and open it after left mouse click.
+* Bookmarks: In the left window column are the bookmark links to open the base element descriptions of prosEO:
+
+![bookmarks](https://github.com/dlr-eoc/prosEO/assets/49555742/b59e3464-25a0-4ce3-bcf7-5d5140d9c553)
+
+* Link ![link](https://github.com/dlr-eoc/prosEO/assets/49555742/f24d4edc-485a-4704-b2dd-f8a363dc93b9): References to another page and open it after left mouse click.
 * Selection List ![select](https://github.com/dlr-eoc/prosEO/assets/49555742/355e6a74-96e7-49b9-b721-90a113a26743): Open a (multiple) selection list for choice of object(s).
 * Plus ![plus](https://github.com/dlr-eoc/prosEO/assets/49555742/f58585b2-1bcc-4137-afdf-e03552b03c1f): The plus has two possible functions, first open a more detailed view of an object, second create a new object.
 * Remove ![remove](https://github.com/dlr-eoc/prosEO/assets/49555742/b0260e90-b797-49af-a2c9-a9743e8391c6): Remove an object.
