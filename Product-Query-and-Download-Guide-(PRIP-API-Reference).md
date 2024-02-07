@@ -55,7 +55,14 @@ The PRIP `Product` entity contains the following properties:
 - `ContentDate`: The sensing range period, consisting of:
   - `Start`: Sensing start time
   - `End`: Sensing stop time
-- `ProductionType` 
+- `ProductionType`: Type of production, which produced the product,
+  one of `systematic_production`, `on-demand default` or `on-demand non-default`
+- `Footprint` (deprecated): Geographical product footprint as OData LineString or Polygon in string format
+- `GeoFootprint`: Geographical product footprint as structured object
+- `Attributes`: Additional product attributes (including all prosEO product parameters), each consisting of:
+  - `Name`: Name of the attribute
+  - `ValueType`: Attribute data type
+  - `Value`: Attribute value
 
 ## PRIP Request Examples
 
