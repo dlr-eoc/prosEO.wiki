@@ -12,7 +12,7 @@ TODO: Add text to sequence diagrams.
 
 ## Product Processing
 
-![Product Processing](<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductProcessing.png" title="Product Processing" />)
+![Product Processing](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductProcessing.png)
 
 
 ## Product Download
