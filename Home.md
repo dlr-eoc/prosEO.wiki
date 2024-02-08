@@ -20,6 +20,7 @@ provide some tutorials to support your first steps with prosEO:
 - [Creating and Configuring a Mission](Creating-and-Configuring-a-Mission)
 - [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
 - [Defining and Running Processing Orders](Defining-and-Running-Processing-Orders)
+- [Handling Input and Output Products](Handling-Input-and-Output-Products)
 - [Using the Role-based Access Model](Using-the-Role-based-Access-Model)
 
 
