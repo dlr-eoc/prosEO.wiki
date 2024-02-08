@@ -7,7 +7,7 @@ TODO: Add text to sequence diagrams.
 
 ## Product Ingestion
 
-![Product Ingestion](<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductIngestion.png" title="Product Ingestion" />)
+![Product Ingestion](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductIngestion.png)
 
 
 ## Product Processing
@@ -19,9 +19,9 @@ TODO: Add text to sequence diagrams.
 
 ### Download via Native API
 
-![Product Download via Native API](<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadNative.png" title="Product Download via Native API" />)
+![Product Download via Native API](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadNative.png)
 
 
 ### Download via PRIP API
 
-![Product Download via PRIP](<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadPRIP.png" title="Product Download via PRIP" />)
+![Product Download via PRIP](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadPRIP.png)
