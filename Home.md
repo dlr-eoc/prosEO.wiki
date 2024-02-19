@@ -35,3 +35,4 @@ The following guides provide detailed reference material on prosEO:
 - [On-demand Production (ODIP) API Reference](On‐demand-Production-(ODPRIP)-API-Reference)
 - [Native API Reference Guide and Javadocs](https://dlr-eoc.github.io/prosEO/index.html)
 - [Data Model Reference](Data-Model-Reference)
+- [Informational and error message list](https://dlr-eoc.github.io/prosEO/proseo-logging/logging.html)
