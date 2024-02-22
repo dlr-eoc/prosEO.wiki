@@ -561,9 +561,9 @@ required attributes is:
 - `dockerImage`: The name of the docker image to run for this processor version (must contain a prosEO wrapper for the processor
   as entry point, see [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
 - `tasks`: An array of tasks consisting at least of:
-  - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file), which may or may not be the same as the
+  - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file)
+  - `taskVersion`: The version of this task (`Task_Version` in the Job Order file), which may or may not be the same as the
     processor version
-  - `taskVersion`: The version of this task (`Task_Version` in the Job Order file)
 
 Additional settings e. g. regarding resource requirements are possible as shown in the [Data Model Reference](Data-Model-Reference#processor-classes-versions-and-configurations). Including the required key attributes for mission and processor class
 and the list attributes (which must be present, even if empty) we get a minimum JSON configuration file like so:
