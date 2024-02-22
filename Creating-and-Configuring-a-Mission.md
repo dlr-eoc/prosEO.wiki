@@ -559,7 +559,7 @@ required attributes is:
 - `processorVersion`: An arbitrary string denoting the processor version (though it is recommended to name subsequent versions in a
   way that allows for alphanumeric sorting); this version will go in the `Version` element of the Job Order file
 - `dockerImage`: The name of the docker image to run for this processor version (must contain a prosEO wrapper for the processor
-  as entry point, see (Writing and Integrating Data Processors)[Writing-and-Integrating-Data-Processors])
+  as entry point, see [Writing and Integrating Data Processors](Writing-and-Integrating-Data-Processors)
 - `tasks`: An array of tasks consisting at least of:
   - `taskName`: The name of the task (will appear as `Task_Name` in the Job Order file), which may or may not be the same as the
     processor version
