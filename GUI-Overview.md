@@ -24,6 +24,7 @@ First a short view on basic action elements:
 
 After login on each page is it possible to
 
+* See the mission and the path to the current page. ![mission-path](https://github.com/dlr-eoc/prosEO/assets/49555742/dccd6f70-36b0-4063-912c-662ca3d49c55)
 * Logout or see the [Roles](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#user-management) of current user
 
 ![logout](https://github.com/dlr-eoc/prosEO/assets/49555742/fafe5a5a-5742-4731-8368-1147f05c3e13)
