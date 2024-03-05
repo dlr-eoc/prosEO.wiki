@@ -1,8 +1,10 @@
 # prosEO GUI
 
+![gui](https://github.com/dlr-eoc/prosEO/assets/49555742/4fb9d7b0-4cb5-4225-8166-64d17d2fa11e)
+
 ## [Overview](https://github.com/dlr-eoc/prosEO/wiki/GUI-Overview#overview)
 
-Shows the general elements of the prosEO GUI.
+Describes the general elements of the prosEO GUI.
 
 ## Pages
 
