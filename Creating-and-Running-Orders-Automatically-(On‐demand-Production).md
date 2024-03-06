@@ -77,8 +77,7 @@ These are the most relevant order parameters, which can be set during order crea
   - `productClass`: The output product class to apply the parameters to,
   - `outputParameters`: Set of parameters to apply to the generated products (may be empty), each specified as above,
 - `configuredProcessors`: List of identifiers of the configured processors to use (if empty, prosEO will [select a suitable
-  configured processor automatically]
-  (Processing-Orders-and-prosEO-Production-Planning-Strategies#find-the-applicable-configured-processor-to-create-an-output-product))
+  configured processor automatically](Processing-Orders-and-prosEO-Production-Planning-Strategies#find-the-applicable-configured-processor-to-create-an-output-product))
 - `requestedProductClasses`: List of product types (as configured in prosEO) requested as output from the order (at least one is required),
 - `inputProductClasses`: List of internal product types provided as input to the order (no job steps will be generated for 
   missing input products of these classes; may be empty)
@@ -87,7 +86,7 @@ These are the most relevant order parameters, which can be set during order crea
 - `notificationEndpoint`: The endpoint to send order completion notifications to, consisting of:
   - `uri`: The URI used to notify the ProcessingOrder originator of the order completion (`http(s)` and `mailto` protocols allowed),
   - `username`: The username to authenticate with (using Basic Authentication; optional)
-  - `password`: The password to authenticate with ((!) clear text; mandatory if username is given)
+  - `password`: The password to authenticate with (CAUTION: clear text; mandatory if username is given)
 
 TODO
 
