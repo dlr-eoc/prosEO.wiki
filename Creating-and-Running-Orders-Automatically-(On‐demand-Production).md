@@ -99,10 +99,6 @@ As long as the processing order is in state initial, it can be changed by sendin
 PATCH https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
 ```
 
-Note that all requests to the Order Manager require Basic Authentication with a valid mission code, user name and password
-(e. g. for the `proseo` user in the `PTM` mission the Base64-encoded string `PTM-proseo:passwd456`).
-
-
 ## Approve, Plan and Release a Processing Order
 
 Processing orders submitted via the Order Manager API are subject to the same [order life cycle operations](Processing-Orders-and-prosEO-Production-Planning-Strategies#direct-actions-to-manipulate-a-processing-order) as orders entered manually from the GUI or the CLI.
@@ -129,14 +125,39 @@ Adding the query parameter `wait` as `true` will again run the request synchrono
 
 ## Check the Processing Order Status
 
-TODO
+A list of the processing orders currently stored in prosEO can be retrieved from the Order Manager:
+```
+GET https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders[?<query parameters>]
+```
+The list can be filtered by applying any of the following query parameters:
+- `mission`: The mission code (actually redundant, because the mission is already identified by the Basic Authentication credentials),
+- `identifier`: The unique identifier of the processing order,
+- `productClasses`: Restrict result set to orders requesting any of the given output product classes,
+- `startTimeFrom`/`startTimeTo`: Return only orders with a processing time interval start in the given range,
+- `executionTimeFrom`/`executionTimeTo`: Return only orders with a requested (earliest) executiont time in the given range.
+
+At any time the state of a specific processing order (and other details) can be be checked via the Order Manager:
+```
+GET https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
+```
 
 
 ## Close a Completed or Failed Processing Order
 
-TODO
-
+Processing orders created as on-demand orders (any order with a production type different from `SYSTEMATIC`) need to be closed
+explicitly once processing has terminated (by either setting the order to `COMPLETED` or to `FAILED` state):
+```
+PATCH https://<proseEO brain host>:<Production Planner port>/proseo/planner/v1/orders/close/<order database ID>
+```
 
 ## Delete a Processing Order
 
-TODO
+Processing orders can be deleted from prosEO, if they are in `INITIAL` or `CLOSED` state. This can be done by calling the Order Manager at:
+```
+DELETE https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
+```
+
+Please note that requests to any of the prosEO services require Basic Authentication with a valid mission code, user name and password
+(e. g. for the `proseo` user in the `PTM` mission the Base64-encoded string `PTM-proseo:passwd456`).
+
+For further details please see the REST API documentation for the [Order Manager](https://dlr-eoc.github.io/prosEO/proseo-order-mgr/proseo-order-mgr.html) and [Production Planner](https://dlr-eoc.github.io/prosEO/proseo-planner/proseo-planner.html).
