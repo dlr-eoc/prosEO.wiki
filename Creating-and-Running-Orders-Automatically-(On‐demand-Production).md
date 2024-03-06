@@ -157,7 +157,7 @@ Processing orders can be deleted from prosEO, if they are in `INITIAL` or `CLOSE
 DELETE https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
 ```
 
-Please note that requests to any of the prosEO services require Basic Authentication with a valid mission code, user name and password
-(e. g. for the `proseo` user in the `PTM` mission the Base64-encoded string `PTM-proseo:passwd456`).
+Please note that any requests to the native API of the prosEO core services require Basic Authentication with a valid mission code,
+user name and password (e. g. for the `proseo` user in the `PTM` mission the Base64-encoded string `PTM-proseo:passwd456`).
 
 For further details please see the REST API documentation for the [Order Manager](https://dlr-eoc.github.io/prosEO/proseo-order-mgr/proseo-order-mgr.html) and [Production Planner](https://dlr-eoc.github.io/prosEO/proseo-planner/proseo-planner.html).
