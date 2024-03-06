@@ -74,12 +74,48 @@ look like this:
 ]
 ```
 
+The diagram below shows the sequence of events during an ingestion process:
+
 ![Product Ingestion](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductIngestion.png)
+
+The process steps (excluding responses) are:
+- `1`: Send the ingestion request to the prosEO Ingestor component with a body as shown above to
+  ```
+  POST https://<proseEO brain host>:<Ingestor port>/proseo/ingestor/v1/ingest/<processing facility name>
+  ```
+- `1.1`: Ingestor prepares the product metadata,
+- `1.3`: Ingestor instructs the Storage Manager to copy the products from the input file path to the file cache and then to the
+  backend storage,
+- `1.5`: Ingestor updates the product metadata with the actual paths to the product files in the backend storage,
+- `1.7`: Ingestor returns the metadata of the ingested products with addition of the product files created during the process.
+
+If the initial request contains the query parameter `copyFiles=false`, step 1.3 is omitted and the input file paths are taken as the backend file paths. It is in the caller's responsibility to ensure that the product files stay at the given location as long as a metadata entry points to them.
 
 
 ## Product Processing
 
+During the processing of new output products a rather complex interaction between Production Planner, Processor Wrapper, Storage Manager, Ingestor and the storage components unfolds as shown below.
+
 ![Product Processing](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductProcessing.png)
+
+The main process steps are:
+- `1`: The Production Planner creates "empty shells" for the expected output products to determine their future database ID,
+- `2`: The Production Planner sends the Job Order file to the Storage Manager, which stores it in the backend storage (not shown),
+- `3`: The Production Planner starts the Processor Wrapper via the Kubernetes scheduler,
+- `3.1`: The Processor Wrapper retrieves the Job Order file from the Storage Manager,
+- `3.3`: The Processor Wrapper loops through all input files in the Job Order file and requests a product download from the Storage Manager,
+  who provides them in a storage component accessible for the Processor Wrapper (the file cache),
+- `3.5`/`3.7`: The Processor Wrapper reads the input files (`3.5`) from the file cache (which is read-only for the Wrapper),
+  computes the output products and stores them (`3.7`) in a storage component accessible for the Storage Manager (the Wrapper Storage).
+- `3.9`/`3.11`: As some or all of the output products may need updates to their metadata for information only known (immediately) after
+  processing, the Processor Wrapper requests the original data from the Ingestor (`3.9`) and updates them with the current information
+  (`3.11`). Additionally the Processor Wrapper may need to ingest output files not planned in the Job Order file to the Ingestor 
+  as shown [above](#Product-Ingestion) (not shown here),
+- `3.13`: The Processor Wrapper loops through all output files in the Job Order file and requests a product upload to the Storage Manager,
+  who copies them to the file cache and then to the backend storage and returns the file paths in the backend storage to the Wrapper,
+- `3.15`: The Processor Wrapper updates the file paths for all output products in the metadata database via the Ingestor,
+- `3.17`: The Processor Wrapper reports success or failure back to the Production Planner,
+- `3.19`: The Processor Wrapper cleans up the Wrapper Storage.
 
 
 ## Product Download
