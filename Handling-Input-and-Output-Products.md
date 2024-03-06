@@ -120,11 +120,31 @@ The main process steps are:
 
 ## Product Download
 
+The product download process comes in two flavours, either via prosEO's native API or via the ESA-defined PRIP API. The basic event sequence for both process variants however are the same.
+
 ### Download via Native API
 
+The diagram below shows the sequence of events for a product download via the native API.
+
 ![Product Download via Native API](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadNative.png)
+
+The download process consists of the following steps:
+- `1`: The external download client uses the product database ID to request a download from the Ingestor. The Ingestor determines the
+  product file location and computes an authorisation token for the Storage Manager (which does not have database access and hence no
+  means to check the user credentials). It then redirects the client to the Storage Manager.
+- `2`: The download client follows the redirect link to the Storage Manager and authenticates itself by the token embedded in the link.
+  The Storage Manager then provides the requested data file either from the file cache or from the backend storage.
 
 
 ### Download via PRIP API
 
+The diagram below shows the sequence of events for a product download via the ESA-defined PRIP API.
+
 ![Product Download via PRIP](https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ProductDownloadPRIP.png)
+
+The download process consists of the following steps:
+- `1`: The external download client uses the product UUID to request a download from the PRIP service. The PRIP service determines the
+  product file location and requests an authorisation token for the Storage Manager from the Ingestor. It then redirects the client to
+  the Storage Manager.
+- `2`: The download client follows the redirect link to the Storage Manager and authenticates itself by the token embedded in the link.
+  The Storage Manager then provides the requested data file either from the file cache or from the backend storage.
