@@ -99,10 +99,32 @@ As long as the processing order is in state initial, it can be changed by sendin
 PATCH https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
 ```
 
+Note that all requests to the Order Manager require Basic Authentication with a valid mission code, user name and password
+(e. g. for the `proseo` user in the `PTM` mission the Base64-encoded string `PTM-proseo:passwd456`).
+
 
 ## Approve, Plan and Release a Processing Order
 
-TODO
+Processing orders submitted via the Order Manager API are subject to the same [order life cycle operations](Processing-Orders-and-prosEO-Production-Planning-Strategies#direct-actions-to-manipulate-a-processing-order) as orders entered manually from the GUI or the CLI.
+
+Therefore a new processing order must be approved at the endpoint
+```
+PATCH https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
+```
+by passing the order data with the new state `APPROVED`.
+
+It can then be planned for execution at a specific processing facility using the Production Planner endpoint at
+```
+PUT https://<proseEO brain host>:<Production Planner port>/proseo/planner/v1/orders/plan/<order database ID>?facility=<facility name>
+```
+If the additional query parameter `wait` is set to `true`, the execution will by synchronously (i. e. the Production Planner will only return once the planning process is completed and the order is in state `PLANNED`), otherwise the Production Planner will return immediately, setting the processing order to state `PLANNING`.
+
+After the completion of the planning process (and possibly visual inspection of the planning result) the processing order can be
+released for execution:
+```
+PATCH https://<proseEO brain host>:<Production Planner port>/proseo/planner/v1/orders/release/<order database ID>
+```
+Adding the query parameter `wait` as `true` will again run the request synchronously, and the Production Planner will return once the order has reached the `RELEASED` state. Otherwise the Production Planner returns immediately and sets the order to state `RELEASING`.
 
 
 ## Check the Processing Order Status
