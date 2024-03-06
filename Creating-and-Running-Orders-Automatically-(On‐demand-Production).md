@@ -88,8 +88,16 @@ These are the most relevant order parameters, which can be set during order crea
   - `username`: The username to authenticate with (using Basic Authentication; optional)
   - `password`: The password to authenticate with (CAUTION: clear text; mandatory if username is given)
 
-TODO
+To create the processing order the JSON-formatted order data is sent to the Order Manager endpoint at
+```
+POST https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders
+```
+This will return the order data as received, but with addition of an order database ID, an object version and an order UUID.
 
+As long as the processing order is in state initial, it can be changed by sending the updated order data to
+```
+PATCH https://<proseEO brain host>:<Order Manager port>/proseo/order-mgr/v1/orders/<order database ID>
+```
 
 
 ## Approve, Plan and Release a Processing Order
