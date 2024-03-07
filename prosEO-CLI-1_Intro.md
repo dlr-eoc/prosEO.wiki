@@ -14,7 +14,7 @@ When connecting to the CLI, the user is shown a welcome page (versions might dif
                             |   /---/ |  /-\  |
                             |   \---\ |  | |  |   prosEO - The Processing System for Earth Observation Data
 /----\ /----\ /----\ /----\ |       | |  | |  |
-|    | |    | |    | | ---+ |   /---/ |  | |  |   Command Line Interface  (v0.5.1)
+|    | |    | |    | | ---+ |   /---/ |  | |  |   Command Line Interface  (v1.0.0)
 | {} | |  /-/ | {} | \    \ |   \---\ |  \-/  |
 |    | |  |   |    | +--- | |       | |       |   :: Spring Boot ::       (v2.1.6.RELEASE)
 |  /-/ \--/   \----/ \----/ \-------/ \-------/
