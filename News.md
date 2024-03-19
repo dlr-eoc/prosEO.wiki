@@ -1,5 +1,44 @@
 # News
 
+### We finally made it to prosEO 1.0.0, the first official release!
+
+This version includes the following changes (compared to the previous version 0.9.5):
+ 
+- New functionality:
+  - Production Planner: The ordering strategy for job steps is configurable (either by sensing start time or by order submission time, Github issue #210)
+  - AIP Client: The number of parallel product download orders is now configurable
+
+- Data model changes:
+  - No changes
+
+- Security fixes:
+  - No changes
+
+- Performance:
+  - No changes
+ 
+- Minor fixes:
+  - ODIP: UUID now mandatory for order creation (Github issues #205, #206)
+  - ODIP: When retrieving workflows the "enabled" flag is now respected (Github issue #209)
+  - Ingestor: Ingestion now works for existing products without product file
+  - Ingestor: Transaction handling for Planner notifications fixed
+  - GUI: URLs for core services are now properly escaped (Github issue #159)
+  - Logging: Line breaks in prosEO messages now replaced by blanks (Github issue #200)
+  - Order Manager: Deletion of a mission now works even if spacecrafts and orbits exist
+  - AIP Client: Failure notification through Notification service fixed
+  - AIP Client: "Download all by time" method fixed (now checks delta between locally and remotely available files and downloads missing files)
+  - AIP Client: Now leaves generation of product UUIDs to Ingestor to avoid duplicates
+  - Several log messages corrected
+
+- Documentation:
+  - [prosEO Wiki in Github](https://github.com/dlr-eoc/prosEO/wiki) completed
+  - Several improvements/corrections in internal documentation and README files
+  - Test data generation updated
+  - Copyright notice in GUI updated for 2024
+
+A new CLI client has also been provided, which should be used with all prosEO instances using prosEO 0.9.5 or prosEO 1.0.0. It can be found at the [prosEO artifact repository](https://proseo-registry.eoc.dlr.de/artifactory/prosEO/proseo-ui-cli-1.0.0.jar).
+
+
 ### A new version (0.9.5) of prosEO has been released.
 
 This version includes the following changes:
