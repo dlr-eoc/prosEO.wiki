@@ -2,7 +2,7 @@
 - [Building a Production Service Based on prosEO](Building-a-Production-Service-Based-on-prosEO)
 - [Abbreviations](Abbreviations) 
 - [Glossary](Glossary)
-- [News](News)
+- [News / Release Notes](News)
 
 ## Reference Information
 - [Deployment Guide](Deployment-Guide)
