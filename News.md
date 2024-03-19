@@ -1,5 +1,36 @@
 # News
 
+### A new version (1.0.1) of prosEO has been released.
+
+This release includes changes to the Storage Manager not yet tested in a full load scenario, therefore it is considered intermediary and may not be fully ready for production use. A full load test is scheduled for late April/early May 2024.
+
+This version includes the following changes (compared to the previous version 1.0.0):
+
+- New functionality:
+  - No changes
+
+- Data model changes:
+  - No changes
+
+- Security fixes:
+  - No changes
+
+- Performance:
+  - Storage Manager: Improved cache handling for uploads and downloads to external clients
+
+- Minor fixes:
+  - ODIP: Retrieval of workflows without workflow options fixed (Github issue #203)
+  - Storage Manager: Concurrency issue on cached files fixed
+  - Ingestor, Production Planner: Obsolete code for semaphore handling removed
+  - All services: Superfluous property "module.version" removed from all pom.xml's
+  - Product Planner: Unit tests added
+
+- Documentation:
+  - No changes
+
+No new CLI client has been provided, the client for prosEO 1.0.0 is still current. 
+
+
 ### We finally made it to prosEO 1.0.0, the first official release!
 
 This version includes the following changes (compared to the previous version 0.9.5):
