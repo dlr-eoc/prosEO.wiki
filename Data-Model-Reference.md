@@ -13,7 +13,7 @@ Table of Content
 5. [Order Entry and Job Generation](#order-entry-and-job-generation)
 6. [User Management](#user-management)
 
-Last updated: 2024-01-10 (document version 1.6, valid for prosEO V0.9.5, V1.0.0)
+Last updated: 2025-01-28 (document version 1.7, valid for prosEO V1.1.0)
 
 
 Data Model Overview
@@ -87,23 +87,26 @@ Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds
 </tr>
 <tr class="odd">
 <td>Product</td>
-<td>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.<br />
+<td><p>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.</p>
+<p>Products are considered equal if either of the following alternatives holds:</p>
+<ul>
+<li><p>The database IDs are equal (inherited from PersistentObject)</p></li>
+<li><p>The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)</p></li>
+<li><p>All of the following attributes are equal:</p>
+<ul>
+<li><p>Product class</p></li>
+<li><p>Configured processor</p></li>
+<li><p>Sensing start/stop times</p></li>
+<li><p>Processing mode</p></li>
+<li><p>File class</p></li>
+<li><p>Product quality</p></li>
+<li><p>Production type</p></li>
+</ul></li>
+<li><p>All product parameters present in both products (additional parameters on either product will be ignored)</p></li>
+</ul>
+<p>Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
 <br />
-Products are considered equal if either of the following alternatives holds:<br />
-The database IDs are equal (inherited from PersistentObject)<br />
-The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)<br />
-All of the following attributes are equal:<br />
-Product class<br />
-Configured processor<br />
-Sensing start/stop times<br />
-Processing mode<br />
-File class<br />
-Product quality<br />
-Production type<br />
-All product parameters present in both products (additional parameters on either product will be ignored)<br />
-Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
-<br />
-If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</td>
+If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</p></td>
 </tr>
 <tr class="even">
 <td>ProductClass</td>
@@ -135,7 +138,7 @@ This class must not be confused with the generic concept of a "workflow" in the 
 </tbody>
 </table>
 
-<span id="_Toc31304603" class="anchor"></span>Table ‎2‑1: Metadata
+<span id="_Toc188982045" class="anchor"></span>Table ‎2‑1: Metadata
 database classes
 
 The processing system is capable to serve multiple missions. Therefore,
@@ -144,7 +147,7 @@ individual missions operating one or more spacecrafts each:
 
 <img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ConfigurationData.png" title="Configuration Data" style="width:6.44444in;height:5.46296in" />
 
-<span id="_Toc31304595" class="anchor"></span>Figure ‎2‑2: Data model
+<span id="_Toc188982037" class="anchor"></span>Figure ‎2‑2: Data model
 extension for multi-mission configuration
 
 The table below details the classes for the multi-mission configuration
@@ -199,7 +202,7 @@ Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds
 </tbody>
 </table>
 
-<span id="_Toc31304604" class="anchor"></span>Table ‎2‑2: Multi-mission
+<span id="_Toc188982046" class="anchor"></span>Table ‎2‑2: Multi-mission
 configuration classes
 
 Data Model Aspects
@@ -210,22 +213,22 @@ following diagrams.
 
 <img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProduct.png" title="Detailed Design Product" style="width:6.44444in;height:4.73148in" />
 
-<span id="_Toc31304596" class="anchor"></span>Figure ‎2‑3: Data model
+<span id="_Toc188982038" class="anchor"></span>Figure ‎2‑3: Data model
 for product classes and products
 
 <img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProcessor.png" title="Detailed Design Processor" style="width:6.4537in;height:5.85185in" />
 
-<span id="_Toc31304597" class="anchor"></span>Figure ‎2‑4: Data model
+<span id="_Toc188982039" class="anchor"></span>Figure ‎2‑4: Data model
 for processor classes, processors and configurations
 
 <img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignOrder.png" title="Detailed Design Order" style="width:6.44444in;height:4.65741in" />
 
-<span id="_Toc31304598" class="anchor"></span>Figure ‎2‑5: Data model
+<span id="_Toc188982040" class="anchor"></span>Figure ‎2‑5: Data model
 for order entry and job generation
 
 <img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignUserMgmt.png" title="Detailed Design User Mgmt" style="width:5.77778in;height:4.44444in" />
 
-<span id="_Toc31304599" class="anchor"></span>Figure ‎2‑6: Data model
+<span id="_Toc188982041" class="anchor"></span>Figure ‎2‑6: Data model
 for user management
 
 Class Descriptions
@@ -407,7 +410,7 @@ SUBS: “slice” orders, that is, orders dedicated to extract a sub- portion fr
 <tr class="odd">
 <td>productFileTemplate</td>
 <td>String</td>
-<td>Template for the generation of product files, indicating variable parts using Spring Expression Language. May be overriden at ProductClass level.</td>
+<td>Template for the generation of product files, indicating variable parts using Spring Expression Language, e. g. "<em>S5P_${fileClass}_${productClass.missionType}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStartTime)}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStopTime)}_${(new java.text.DecimalFormat(\"00000\")).format(orbit.orbitNumber)}_${parameters.get(\"copernicusCollection\").getParameterValue()}_${configuredProcessor.processor.processorVersion.replaceAll(\"\\.\", \"\")}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(generationTime)}.nc</em>" (based on the Sentinel-5P file naming convention). May be overriden at ProductClass level.</td>
 </tr>
 <tr class="even">
 <td>productRetentionPeriod</td>
@@ -613,7 +616,7 @@ CAUTION: This approach may not work for all missions, esp. if the product type i
 </tbody>
 </table>
 
-<span id="_Toc31304605" class="anchor"></span>Table ‎3‑1: Mission
+<span id="_Toc188982047" class="anchor"></span>Table ‎3‑1: Mission
 configuration class detail
 
 Product Classes, Selection Rules and Products
@@ -883,13 +886,15 @@ Note: For Sentinel-5P only the policies LatestValCover, LatestValIntersect, ValI
 </tr>
 <tr class="even">
 <td>LargestOverlap</td>
-<td>This mode gets the file (only one) that satisfies both the following conditions:<br />
-covers entirely time interval interval [t0- dt0 , t1 + dt1]<br />
-has got the largest overlap.<br />
-Basically the outcomes of this mode is the same as the following sequence is applied:<br />
+<td><p>This mode gets the file (only one) that satisfies both the following conditions:</p>
+<ul>
+<li><p>covers entirely time interval interval [t0- dt0 , t1 + dt1]</p></li>
+<li><p>has got the largest overlap.</p></li>
+</ul>
+<p>Basically the outcomes of this mode is the same as the following sequence is applied:<br />
 Get files with “ValCover” mode<br />
 Among the returned files select the one with the largest overlap.<br />
-If there are several products with the same overlap (e.g. full coverage), the product with the start time that is closest to t0 - dt0 is chosen. Note that in the full coverage case the result is identical to "ValCoverClosest".</td>
+If there are several products with the same overlap (e.g. full coverage), the product with the start time that is closest to t0 - dt0 is chosen. Note that in the full coverage case the result is identical to "ValCoverClosest".</p></td>
 </tr>
 <tr class="odd">
 <td>LargestOverlap85</td>
@@ -913,12 +918,14 @@ If there are several products with the same overlap (e.g. full coverage), the pr
 </tr>
 <tr class="even">
 <td>LatestValCoverClosest</td>
-<td>This mode gets the file that:<br />
-covers entirely time interval interval [t0 - dt0 , t1 + dt1] and<br />
-has got the start time closest to t0-dt0.<br />
-Basically the outcomes of this mode is the same as the following sequence is applied:<br />
+<td><p>This mode gets the file that:</p>
+<ul>
+<li><p>covers entirely time interval interval [t0 - dt0 , t1 + dt1] and</p></li>
+<li><p>has got the start time closest to t0-dt0.</p></li>
+</ul>
+<p>Basically the outcomes of this mode is the same as the following sequence is applied:<br />
 Get files with “ValCover” mode<br />
-Among the returned files select the one with start time closest to t0-dt0.</td>
+Among the returned files select the one with start time closest to t0-dt0.</p></td>
 </tr>
 <tr class="odd">
 <td>LatestValCoverNewestValidity</td>
@@ -955,19 +962,23 @@ Among the returned files select the one with start time closest to t0-dt0.</td>
 <td>Product</td>
 <td><p>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.<br />
 <br />
-Products are considered equal if either of the following alternatives holds:<br />
-The database IDs are equal (inherited from PersistentObject)<br />
-The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)<br />
-All of the following attributes are equal:<br />
-Product class<br />
-Configured processor<br />
-Sensing start/stop times<br />
-Processing mode<br />
-File class<br />
-Product quality<br />
-Production type<br />
-All product parameters present in both products (additional parameters on either product will be ignored)<br />
-Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
+Products are considered equal if either of the following alternatives holds:</p>
+<ul>
+<li><p>The database IDs are equal (inherited from PersistentObject)</p></li>
+<li><p>The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)</p></li>
+<li><p>All of the following attributes are equal:</p>
+<ul>
+<li><p>Product class</p></li>
+<li><p>Configured processor</p></li>
+<li><p>Sensing start/stop times</p></li>
+<li><p>Processing mode</p></li>
+<li><p>File class</p></li>
+<li><p>Product quality</p></li>
+<li><p>Production type</p></li>
+</ul></li>
+<li><p>All product parameters present in both products (additional parameters on either product will be ignored)</p></li>
+</ul>
+<p>Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
 <br />
 If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</p>
 <table>
@@ -1145,8 +1156,7 @@ If a product is associated to an orbit, its validity period may still differ fro
 </tr>
 <tr class="even">
 <td>ProductFile</td>
-<td><p>The data file and pertinent auxiliary files for a product at a given processing facility. Each product has at most one<br />
-* data file representation at each of the processing facilities.</p>
+<td><p>The data file and pertinent auxiliary files for a product at a given processing facility. Each product has at most one data file representation at each of the processing facilities.</p>
 <table>
 <thead>
 <tr class="header">
@@ -1226,18 +1236,14 @@ If a product is associated to an orbit, its validity period may still differ fro
 </thead>
 <tbody>
 <tr class="odd">
-<td>ALLUXIO</td>
-<td>Alluxio storage meta-engine (NOT USED)</td>
-</tr>
-<tr class="even">
 <td>OTHER</td>
 <td>Other, undefined storage type</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>POSIX</td>
 <td>Plain file system storage conforming to the POSIX standard</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>S3</td>
 <td>Storage conforming to Amazon Web Services S3 protocol</td>
 </tr>
@@ -1247,8 +1253,8 @@ If a product is associated to an orbit, its validity period may still differ fro
 </tbody>
 </table>
 
-<span id="_Toc31304606" class="anchor"></span>Table ‎3‑2: Product class,
-selection rule and product class detail
+<span id="_Toc188982048" class="anchor"></span>Table ‎3‑2: Product
+class, selection rule and product class detail
 
 Processor Classes, Versions and Configurations
 ----------------------------------------------
@@ -1457,7 +1463,7 @@ Note that this does not make the "Processing_Mode" dynamic parameter obsolete: S
 <tr class="odd">
 <td>fileName</td>
 <td>String</td>
-<td>The POSIX file path for the configuration file (TBD: absolute according to IPF Spec or relative to some TBD mount point?; level 3 "File_Name" from Generic IPF Interface Specifications, sec. 4.1.3)</td>
+<td>The POSIX file path for the configuration file (absolute according to the interface specification or relative to the processor working directory; level 3 "File_Name" from Generic IPF Interface Specifications, sec. 4.1.3)</td>
 </tr>
 <tr class="even">
 <td>fileVersion</td>
@@ -1668,7 +1674,7 @@ This class must not be confused with the generic concept of a "workflow" in the 
 </tbody>
 </table>
 
-<span id="_Toc31304607" class="anchor"></span>Table ‎3‑3: Processor
+<span id="_Toc188982049" class="anchor"></span>Table ‎3‑3: Processor
 class, version and configuration class detail (for InputFIlter and
 ClassOutputParameter see sec. ‎3.5)
 
@@ -1703,12 +1709,14 @@ Order Entry and Job Generation
 <tr class="even">
 <td>dynamicProcessingParameters</td>
 <td>Parameter</td>
-<td>Processing option settings (for on-demand processing called "WorkflowOptions" in the ICD); these options will be passed to the data processors in the "Dynamic Processing Parameter" section of the Job Order file.<br />
+<td><p>Processing option settings (for on-demand processing called "WorkflowOptions" in the ICD); these options will be passed to the data processors in the "Dynamic Processing Parameter" section of the Job Order file.<br />
 <br />
-If derived from a WorkflowOptions object, then the "Type" value given in that object will be mapped to parameterType as follows (this mapping will be reversed when creating the Job Order file):<br />
-"string" --&gt; "STRING"<br />
-"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"<br />
-"datenumber" --&gt; "INTEGER"</td>
+If derived from a WorkflowOptions object, then the "Type" value given in that object will be mapped to parameterType as follows (this mapping will be reversed when creating the Job Order file):</p>
+<ul>
+<li><p>"string" --&gt; "STRING"</p></li>
+<li><p>"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"</p></li>
+<li><p>"datenumber" --&gt; "INTEGER"</p></li>
+</ul></td>
 </tr>
 <tr class="odd">
 <td>estimatedCompletionTime</td>
@@ -1931,19 +1939,20 @@ At least either the input file name or the sensing time interval must be specifi
 </tr>
 <tr class="even">
 <td>OrderState</td>
-<td><p>Possible states for a processing order; recommended state transitions:<br />
-<br />
-INITIAL -&gt; APPROVED: Customer approved order parameters and/or committed budget<br />
-APPROVED -&gt; PLANNED: Jobs for the processing order have been generated<br />
-APPROVED/PLANNED -&gt; INITIAL: Reset order to initial state, deleting all existing jobs and job steps<br />
-PLANNED -&gt; RELEASED: The order is released for running as planned<br />
-RELEASED -&gt; RUNNING: The first jobs have started, further jobs can be started<br />
-RUNNING -&gt; SUSPENDING: Order execution halted, no further jobs will be started (started jobs will be completed, if they are not halted themselves)<br />
-SUSPENDING -&gt; PLANNED: All jobs for the order are either completed or halted (after suspending the order)<br />
-RUNNING -&gt; COMPLETED: All jobs have been completed successfully<br />
-RUNNING -&gt; FAILED: All jobs have been completed, but at least one of them failed<br />
-PLANNED -&gt; FAILED: The order was cancelled by the operator<br />
-COMPLETED/FAILED -&gt;; CLOSED: Delivery/failure has been acknowledged by customer and/or order fee has been paid</p>
+<td><p>Possible states for a processing order; recommended state transitions:</p>
+<ul>
+<li><p>INITIAL -&gt; APPROVED: Customer approved order parameters and/or committed budget</p></li>
+<li><p>APPROVED -&gt; PLANNED: Jobs for the processing order have been generated</p></li>
+<li><p>APPROVED/PLANNED -&gt; INITIAL: Reset order to initial state, deleting all existing jobs and job steps</p></li>
+<li><p>PLANNED -&gt; RELEASED: The order is released for running as planned</p></li>
+<li><p>RELEASED -&gt; RUNNING: The first jobs have started, further jobs can be started</p></li>
+<li><p>RUNNING -&gt; SUSPENDING: Order execution halted, no further jobs will be started (started jobs will be completed, if they are not halted themselves)</p></li>
+<li><p>SUSPENDING -&gt; PLANNED: All jobs for the order are either completed or halted (after suspending the order)</p></li>
+<li><p>RUNNING -&gt; COMPLETED: All jobs have been completed successfully</p></li>
+<li><p>RUNNING -&gt; FAILED: All jobs have been completed, but at least one of them failed</p></li>
+<li><p>PLANNED -&gt; FAILED: The order was cancelled by the operator</p></li>
+<li><p>COMPLETED/FAILED -&gt;; CLOSED: Delivery/failure has been acknowledged by customer and/or order fee has been paid</p></li>
+</ul>
 <table>
 <thead>
 <tr class="header">
@@ -2375,13 +2384,15 @@ Note: As a future extension a selection by geographical area in addition to or i
 </tr>
 <tr class="odd">
 <td>FacilityState</td>
-<td><p>For the user as well as for planning and product access purposes it is important to know, whether a processing facility is operational or not. To this end the enumeration FacilityState provides the following values:<br />
-DISABLED<br />
-STOPPED<br />
-STARTING<br />
-RUNNING<br />
-STOPPING<br />
-Allowed state transitions are DISABLED &lt;--&gt; STOPPED --&gt; STARTING --&gt; RUNNING --&gt; STOPPING --&gt; STOPPED.<br />
+<td><p>For the user as well as for planning and product access purposes it is important to know, whether a processing facility is operational or not. To this end the enumeration FacilityState provides the following values:</p>
+<ul>
+<li><p>DISABLED</p></li>
+<li><p>STOPPED</p></li>
+<li><p>STARTING</p></li>
+<li><p>RUNNING</p></li>
+<li><p>STOPPING</p></li>
+</ul>
+<p>Allowed state transitions are DISABLED &lt;--&gt; STOPPED --&gt; STARTING --&gt; RUNNING --&gt; STOPPING --&gt; STOPPED.<br />
 Justification: Processing facilities may be taken down for maintenance, and processing facilities may be defined before they actually become available in the Cloud. Introducing a facility state prevents failing requests to unavailable facilities and creates transparency for the user.</p>
 <table>
 <thead>
@@ -2421,7 +2432,7 @@ Justification: Processing facilities may be taken down for maintenance, and proc
 </tbody>
 </table>
 
-<span id="_Toc31304608" class="anchor"></span>Table ‎3‑4: Order entry
+<span id="_Toc188982050" class="anchor"></span>Table ‎3‑4: Order entry
 and job generation class detail
 
 User Management
@@ -2701,7 +2712,7 @@ In Spring Security, the user role values are prefixed with "ROLE_" to create aut
 <tr class="even">
 <td>lastAccessDate</td>
 <td>Date</td>
-<td>Date of last recorded access (determines calendar month, for which the "used" volume count is valid)</td>
+<td>Date of last recorded download (determines calendar month, for which the "used" volume count is valid)</td>
 </tr>
 <tr class="odd">
 <td>used</td>
@@ -2714,6 +2725,5 @@ In Spring Security, the user role values are prefixed with "ROLE_" to create aut
 </tbody>
 </table>
 
-<span id="_Toc31304609" class="anchor"></span>Table ‎3‑5: User
+<span id="_Toc188982051" class="anchor"></span>Table ‎3‑5: User
 management class detail
-
