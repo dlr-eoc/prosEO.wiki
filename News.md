@@ -1,6 +1,79 @@
 # News
 
-### A new version (1.0.1) of prosEO has been released.
+## 2025-01-29: prosEO version 1.1.0 released
+
+This release brings a lot of small improvements in functionality and bug fixes, but the main change is under the hood with an
+update of the base libraries to Spring Boot 2.7.18 (from 2.1.6).
+
+Changes relative to version 1.0.1 are:
+
+### New functionality
+- GUI:
+  - Processing Order list now remembers sort, page and selection properties after actions
+  - Display function for Product Archives added
+- Production Planner:
+  - Product queries of orders with deferred execution time are re-evaluated before start (issue #229)
+- Storage Manager:
+  - Now forcing path style access to objects when using the AWS V2 SDK client to support simpler object storage implementations
+  - Backend storage re-organized based on upload date and time
+- AUXIP Monitor:
+  - Lenient parsing of time stamps to handle product metadata not compliant with AIP/PRIP/AUXIP ICDs
+- AIP Client:
+  - Lenient parsing of time stamps to handle product metadata not compliant with AIP/PRIP/AUXIP ICDs
+  - Product attribute completeness check relaxed
+  - Extendable JAR and extension hooks for mission-specific extensions added (and mission-specific code for Sentinel-1 removed)
+  - Ignore (sometimes scrambled) sensing stop times in product metadata from archive when checking local files for duplicates
+- Order Manager and Production Planner:
+  - Log Processing Order history
+- ODIP:
+  - Production metrics added
+
+### Library updates
+- Spring Boot dependency updated from version 2.1.6 to 2.7.18 including dependency updates for Hibernate and other libraries
+- Replaced RestEasy by Apache HTTP Client 5 in BaseWrapper
+
+### Data model changes
+- Processing Order History added
+- API Metrics for collection of production metrics added
+
+### Performance
+- Obsolete use of semaphores between Ingestor and Production Planner removed (issue #208)
+- AIP Client:
+  - Skip order generation and wait if product is online
+- GUI:
+  - Use Order Manager instead of Production Planner to delete orders
+
+### Bug fixes
+- GUI:
+  - Several fixes in Processing Order detail view
+  - Disabled processing facilities not shown in order planning menu (issues #196, #218)
+  - Dashboard also shows closed job steps as completed
+  - Processing Order deletion fixed
+  - Fixed some cases where lookup of objects by database ID would not work
+- AUXIP Monitor:
+  - Basic authentication fixed
+- CLI:
+  - Fixed handling of Workflow attributes (issue #202)
+- Logging:
+  - Several typos corrected and messages clarified
+  - Banner added to Monitor log
+- Deployment:
+  - application.yml files updated
+  - Test orders in single-node deployment corrected
+- ODIP:
+  - Input product selection by product class and time range fixed
+- Production Planner:
+  - Transaction handling fixed in several places
+- Storage Manager:
+  - Handling of parallel access to cache files fixed
+
+### Documentation
+- Data model description updated (new document version 1.7)
+- Java and REST API reference updated
+- Clarifications and corrections in CLI syntax documentation/help text (issues #219, #226)
+- Java API docs for Processing Order History added
+
+## 2024-03-18: A new version (1.0.1) of prosEO has been released
 
 This release includes changes to the Storage Manager not yet tested in a full load scenario, therefore it is considered intermediary and may not be fully ready for production use. A full load test is scheduled for late April/early May 2024.
 
@@ -31,7 +104,7 @@ This version includes the following changes (compared to the previous version 1.
 No new CLI client has been provided, the client for prosEO 1.0.0 is still current. 
 
 
-### We finally made it to prosEO 1.0.0, the first official release!
+## 2024-03-07: We finally made it to prosEO 1.0.0, the first official release!
 
 This version includes the following changes (compared to the previous version 0.9.5):
  
@@ -70,7 +143,7 @@ This version includes the following changes (compared to the previous version 0.
 A new CLI client has also been provided, which should be used with all prosEO instances using prosEO 0.9.5 or prosEO 1.0.0. It can be found at the [prosEO artifact repository](https://proseo-registry.eoc.dlr.de/artifactory/prosEO/proseo-ui-cli-1.0.0.jar).
 
 
-### A new version (0.9.5) of prosEO has been released.
+## 2023-12-12: A new version (0.9.5) of prosEO has been released.
 
 This version includes the following changes:
 - New functionality:
@@ -113,7 +186,7 @@ This version includes the following changes:
 
 A new CLI client has also been provided, which must be used with all prosEO instances using prosEO 0.9.5.
 
-### 16/03/2023 A new version (0.9.4) of prosEO has been released.
+## 2023-03-16: A new version (0.9.4) of prosEO has been released.
 
 This version has the following changes:
 - GUI Usability:
@@ -142,7 +215,7 @@ This version has the following changes:
 
 A new CLI client has also been provided, which must be used with all prosEO instances using prosEO 0.9.4.
 
-### 14/11/2022 A new version (0.9.3) of prosEO has been released.
+## 2022-11-14: A new version (0.9.3) of prosEO has been released.
 
 This version has the following changes:
 - GUI Usability:
@@ -164,7 +237,7 @@ This version has the following changes:
 
 A new CLI client has also been provided (unchanged w.r.t. CLI version 0.9.2 except for the logging, but should be used if on CLI version 0.9.1 or earlier).
 
-### 08/09/2022 A new version (0.9.2) of prosEO has been released.
+## 2022-09-08: A new version (0.9.2) of prosEO has been released.
 
 - GUI Usability:
   - Job state selection changed to menu style,
@@ -175,7 +248,7 @@ A new CLI client has also been provided (unchanged w.r.t. CLI version 0.9.2 exce
   - Behaviour for order closing corrected in CLI.
 
 
-### 01/09/2022 A new version (0.9.1) of prosEO has been released.
+## 2022-09-01: A new version (0.9.1) of prosEO has been released.
 
 This version has mostly fixes for bugs and performance in the backend services and a few functional changes. The most notable are:
 - Functionality:
@@ -193,7 +266,7 @@ This version has mostly fixes for bugs and performance in the backend services a
   - Improved handling of semaphores in Production Planner.
   - Cache clean-up now relies on cached file sizes instead of (inaccurate) current operating system info in Storage Manager.
 
-### 27/07/2022: A new version (0.9.0) of prosEO has been released.
+## 2022-07-27: A new version (0.9.0) of prosEO has been released.
 
 This version has some functional enhancements and some bug fixes in the backend services. The most notable are:
 - Functionality:
