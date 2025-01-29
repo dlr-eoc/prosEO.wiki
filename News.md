@@ -2,8 +2,8 @@
 
 ## 2025-01-29: prosEO version 1.1.0 released
 
-This release brings a lot of small improvements in functionality and bug fixes, but the main change is under the hood with an
-update of the base libraries to Spring Boot 2.7.18 (from 2.1.6).
+The new prosEO release 1.1.0 brings a lot of small improvements in functionality and many bug fixes, but the main change is under the hood
+with an update of the base libraries to Spring Boot 2.7.18 (from 2.1.6).
 
 Changes relative to version 1.0.1 are:
 
