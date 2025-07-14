@@ -8,7 +8,12 @@ The properties of a product archive are:
 
 * Code: Short code for the archive (unique key)
 * Name: Descriptive name for the archive
-* Archive Type: Interface protocol for this archive
+* Archive Type: Interface protocol for this archive. The defined protocols are:
+* AIP: Archive Interface Point (see "CSC – Long Term Archive Interface Control Document", ESA-EOPG-EOPGC-IF-2)
+  * AUXIP: Auxiliary Data Interface Point (see "CSC – Auxiliary Data Interface Delivery Point Specification", ESA-EOPG-EOPGC-IF-10)
+  * PODIP: Precise Orbit Determination Interface Delivery Point (see AUXIP for reference)
+  * PRIP: Production Service Interface Point (see "CSC – Production Interface Delivery Point Specification", ESA-EOPG-EOPGC-IF-3)
+  * SIMPLEAIP: Simple (attributes are not indexed in database) Archive Interface Point (see "CSC – Long Term Archive Interface Control Document", ESA-EOPG-EOPGC-IF-2) 
 * Base URI: Base URI to access the archive (of the form "http[s]://<hostname>[:<port>]", no trailing slash)
 * Context: The context path of the archive service endpoint (excluding "odata/v1" where applicable, no leading or trailing slashes)
 * Token required: Flag indicating whether token-based authentication shall be used
