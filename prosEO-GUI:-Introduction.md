@@ -22,3 +22,4 @@ More details of the GUI pages are characterised in these chapters.
 ### [Workflow](https://github.com/dlr-eoc/prosEO/wiki/GUI-Workflow#workflow)
 ### [Mission](https://github.com/dlr-eoc/prosEO/wiki/GUI-Mission#mission)
 ### [Facility](https://github.com/dlr-eoc/prosEO/wiki/GUI-Facility#facility)
+### [Product Archive](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Archive#product-archive)
