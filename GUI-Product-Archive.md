@@ -4,3 +4,18 @@ List of product archive used to retrieve missing input files by aip client durin
 
 ![workflow](https://github.com/dlr-eoc/prosEO/assets/49555742/d1bcf231-2462-47be-8b57-1cb5e37020df)
 
+The properties of a product archive are:
+
+* Code: Short code for the archive (unique key)
+* Name: Descriptive name for the archive
+* Archive Type: Interface protocol for this archive
+* Base URI: Base URI to access the archive (of the form "http[s]://<hostname>[:<port>]", no trailing slash)
+* Context: The context path of the archive service endpoint (excluding "odata/v1" where applicable, no leading or trailing slashes)
+* Token required: Flag indicating whether token-based authentication shall be used
+* Token URI: The full URI for token requests (may be routed to a different host from the archive service itself)
+* Username: The username for Basic Authentication (either for a token request or for a service request, if token-based authentication is not used)
+* Password: Password for Basic Authentication (CAUTION: Clear text)
+* Client ID: Client-ID for OpenID-based token requests
+* Client Secret: Client secret for OpenID-based token requests
+* Send Auth in Body: Flag indicating whether credentials for OpenID-based token requests shall be sent in request body
+* Available Product Classes: List of product classes retrievable from this archive
