@@ -1,5 +1,93 @@
 # News
 
+## 2025-08-07 prosEO version 1.2.0 released
+
+This version introduces significant improvements to the GUI, including enhanced paging, sorting, filtering, and usability features such as mouse-over help and persistent view parameters.
+
+### New / Changed Functionality in the GUI
+- Disabled processing facilities are no longer shown when planning an order.
+- Paging in lists reworked:
+  - Page number is remembered.
+  - Element count is displayed.
+- Selection fields now:
+  - Remember content.
+  - Start from the first page after a new selection (since the list size may change).
+- Paging improvements applied to all views except the Mission and Facility views.
+- References to a single object (e.g., Product, Product Class, etc.) now open a view showing only that object.
+- Page and selection parameters are preserved in the URI to support page refreshes and proper use of previous/next page.
+- Empty result handling: An empty list is returned with a total count of 0 elements if no matches are found.
+- User role explanations are now shown as mouse-over tooltips.
+- Search in Workflow/Product Archive by name now:
+  - Uses the `*` pattern.
+  - Is case-insensitive.
+
+#### Sorting Enhancements in List Views
+Sorting buttons have been added to column headers where appropriate. Standard sort columns or selectable sort columns are provided as follows:
+- Dashboard: Job step completion time, descending (no change)
+- Orders: ID, Name, State (default: ID ascending, no change)
+- Order Detail (Jobs, Job Steps): ID ascending (same order as sensing start time; no change)
+- Product: ID, Product Class Name, Sensing Start Time, Generation Time
+- Product Class: Fixed by Product Type
+- Processor: Fixed by Processor Name and Version
+- Processor Class: Fixed by Processor Class Name
+- Configuration: Fixed by Processor Class and Version
+- Configured Processor: Name, Processor Name, Processor Version, Configuration, Activity State
+- Workflow: Name, Version, Input Product Class, Output Product Class
+- Mission: No sorting (only one mission shown due to login context)
+- Facility: Fixed by Name
+- Product Archive: Fixed by Code
+
+#### Ordering Improvements
+- Order product types alphabetically by name:
+  - In the output product class list
+  - In the input product class stop list
+  - In the input product class filter
+  - In the output product class parameters
+- Configured Processors: Ordered by identifier
+- Parameter lists: Parameters ordered by key (unless impractical due to dynamic additions)
+
+#### Changes to Product List View
+- Column order changed: Sensing times now appear before generation time
+
+#### Selection Fields per View
+- Dashboard: None
+- Orders: No change
+- Order Detail: No change
+- Product: Existing filters + “Only show products with product files”
+- Processor: ID, Name, Version
+- Processor Class: ID, Name, Product Class(es) (filtered by selected items)
+- Configuration: ID, Processor Class, Configuration Version, Processing Mode, Product Quality
+- Configured Processor: ID, Name, Processor Name, Processor Version, Configuration, Enabled
+- Workflow: No change
+- Product Archive: No change
+- Mission & Facility: No selection options (no change)
+
+#### Order Detail View Enhancements
+- Input products now color-coded by status:
+  - Black: Optional input product does not exist
+  - Green: Optional input product exists
+  - Red: Mandatory input product does not exist
+  - Blue: Mandatory input product exists
+- Only existing input products are linked.
+
+#### Help / Info Additions
+- Mouse-overs added for action icons and order menu entries
+- Help button (question mark) added to top-right corner of each page, linking to the appropriate Wiki entry
+
+#### Additional Features
+- Grafana Dashboard link added (target is defined in `application.yml` of the GUI)
+- Facility selection for order planning is now possible directly via the menu (e.g., 'Plan on facilityA', 'Plan on facilityB', ...)
+
+### Minor Fixes
+- Storage Manager: Improved exception handling when retrieving a file
+
+### Documentation Updates
+- New Wiki page describing the Product Archive GUI page
+
+### CLI Client
+- No new CLI client provided; the client for prosEO 1.1.0 remains current.
+
+
 ## 2025-01-29: prosEO version 1.1.0 released
 
 The new prosEO release 1.1.0 brings a lot of small improvements in functionality and many bug fixes, but the main change is under the hood
