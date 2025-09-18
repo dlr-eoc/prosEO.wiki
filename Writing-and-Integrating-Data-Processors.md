@@ -185,4 +185,97 @@ Not adhering to these recommendations will complicate the processor integration.
 
 ## Creating a prosEO Wrapper for Integration
 
-TODO
+For any data processor to be run in prosEO, a wrapper component is required, which provides the link between the (processor-agnostic) prosEO framework and the (prosEO-agnostic) externally developed data processor. (It would of course be possible to develop a processor in such a way that it would integrate seamlessly with prosEO without the need for a separate wrapper, but then the processor could not be run in other environments any more.)
+
+The diagram below shows how the wrapper links the data processor (termed the "Instrument Processing Facility" or IPF by ESA) to the Production Planner on one side and to the Storage Manager on the other:
+
+![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/prosEOFacilityDetail.png)
+
+The IPF Wrapper fulfils the role of the "Management Layer" in ESA's "Generic IPF Specifications" (MMFI-GSEG-EOPG-TN-07-0003). In contrast to the other prosEO components it is highly mission- and processor-specific. Its main task is to communicate with the Storage Manager component to fetch the required input files (and the Job Order File itself) from the backend storage (which typically is not a POSIX file system, but some S3 object storage) and to push the output files to that backend storage. It also communicates with the Ingestor component to update the output product metadata and with the Production Planner to notify it of its completion (successful or otherwise).
+
+One mandatory task of the wrapper is to translate the JOF as received from the Production Planner into a JOF recognizable by the data processor, because the Production Planner sends a somewhat enhanced version of the JOF to the wrapper. For the example described above, the input and output file lists as received from the Production Planner might look like this:
+```
+      <List_of_Inputs count="1">
+        <Input>
+          <File_Type>PTM_L1B_P1</File_Type>
+          <File_Name_Type>Physical</File_Name_Type>
+          <List_of_File_Names count="1">
+            <File_Name FS_Type="S3">s3://backend/2025/8/28/16/54/PTM_TEST_PTM_L1B_P1_20191104T090000_20191104T104110_03000_2_2.0.0-SNAPSHOT_20250828T165438.nc</File_Name>
+          </List_of_File_Names>
+        </Input>
+      </List_of_Inputs>
+      <List_of_Outputs count="1">
+        <Output Product_ID="56">
+          <File_Type>PTM_L2_B</File_Type>
+          <File_Name_Type>Physical</File_Name_Type>
+          <File_Name FS_Type="POSIX">PTM_TEST_PTM_L2_B_20191104T090000_20191104T104110_03000_99_2.0.0-SNAPSHOT_20250828T165452.nc</File_Name>
+        </Output>
+      </List_of_Outputs>
+```
+You will notice that:
+* The `File_Name` element of the input file has an additional `FS_Type` attribute with the value `S3`, and the file path is not a valid POSIX file path, but an S3 URL. This URL is sent to the Storage Manager to retrieve the input product, and in the final JOF the string is replaced by the actual file path in a POSIX file system, where the product has been downloaded to. The (as per the JOF schema invalid) `FS_Type` attribute is removed.
+* The `Output` element has a `Product_ID` attribute, which is stored locally by the wrapper and used to find the correct product metadata record to update, when processing is completed. In the final JOF, the attribute is removed.
+* The `Output/File_Name` element only contains a file name, but not a directory path. The absolute path is determined by the wrapper and will be added, when the final JOF is generated.
+
+Since the communication with Storage Manager, Ingestor and Production Planner and the modifications for the final JOF are standardized, a convenience class is provided, which handles all that: The `BaseWrapper` class. Any concrete wrapper for a specific data processor will extend this base class and will fill in the three extension points provided by it as required.
+
+The flow of control of the BaseWrapper (and hence any wrapper) is as follows (see [BaseWrapper.java](https://github.com/dlr-eoc/prosEO/blob/master/base-wrapper/src/main/java/de/dlr/proseo/basewrap/BaseWrapper.java)):
+1. Check environment variables (acting as invocation parameters),
+2. Fetch the Job Order File from the Storage Manager,
+3. Create a Job Order document from the Job Order File,
+4. _Extension hook (optional):_ Modify Job Order document for processor operation,
+5. Fetch input files and remap file names in Job Order,
+6. _Extension hook (optional):_ Modify fetched data and Job Order document for processor,
+7. Create Job Order File in file system for container context,
+8. Execute data processor,
+9. _Extension hook (optional):_ Perform processor-specific updates to the Job Order document,
+10. Push Processing Results to prosEO Storage,
+11. Register pushed products with prosEO Ingestor,
+12. Cleanup temporary files/directories,
+13. Report success or failure to Production Planner.
+
+In the case of a "well-behaved" data processor (i. e. one conforming to all rules set out above), no further implementation in the processor-specific wrapper is required. Alas, this is very rarely the case, therefore a typical wrapper will need to do some adaptations in one or more of the extension hooks (steps 4, 6 and 9 above). The basic structure of a processor-specific IPF Wrapper is this:
+```
+package de.dlr.proseo.samplewrap;
+
+import java.io.ByteArrayOutputStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import de.dlr.proseo.basewrap.BaseWrapper;
+import de.dlr.proseo.model.enums.JobOrderVersion;
+import de.dlr.proseo.model.joborder.JobOrder;
+
+public class SampleWrapper extends BaseWrapper {
+
+    private static Logger logger = LoggerFactory.getLogger(SampleWrapper.class);
+
+    @Override
+    protected void preFetchInputHook(JobOrder jobOrderDoc) throws WrapperException {
+        ...
+    }
+
+    @Override
+    protected void postFetchInputHook(JobOrder jobOrderDoc) throws WrapperException {
+        ...
+
+        // Save the final JOF in the log for post-mortem analysis
+        ByteArrayOutputStream jof = new ByteArrayOutputStream();
+        jobOrderDoc.writeXMLToStream(jof, false, JobOrderVersion.valueOf(ENV_JOBORDER_VERSION));
+
+        logger.info(MSG_UPDATED_JOB_ORDER_FILE + jof.toString());
+    }
+
+    @Override
+    protected void postProcessingHook(JobOrder joWork) throws WrapperException {
+        ...
+    }
+}
+```
+While not strictly necessary it is recommended practice to log the final Job Order File before invocation of the processor for error diagnosis.
+
+Things to do in these methods (and actually observed in the wild) include:
+* For `preFetchInputHook`:
+  * xx
+  * yy
+* For `postFetchInputHook`:
+* For `postProcessingHook`:
