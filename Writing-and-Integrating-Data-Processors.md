@@ -139,6 +139,34 @@ Basically a Job Order File consists of a configuration section and a list of one
 </tbody>
 </table>
 
+As mentioned above, ESA has two documents specifiying the format of Job Order Files with the following differences to the tag names:
+
+<table>
+<thead>
+<tr>
+  <td>MMFI-GSEG-EOPG-TN-07-0003, issue 1.8</td><td>GMES-GSEG-EOPG-TN-09-0016, issue 1.1</td>
+</tr>
+</thead>
+
+<tbody>
+<tr class="odd">
+  <td>Config_Files</td><td>List_of_Config_Files</td>
+</tr>
+<tr class="even">
+  <td>Conf_File_Name</td><td>Config_File</td>
+</tr>
+<tr class="odd">
+  <td>Dynamic_Processing_Parameters</td><td>List_of_Dyn_Processing_Parameters</td>
+</tr>
+<tr class="even">
+  <td>Processing_Parameter</td><td>Dyn_Processing_Parameter</td>
+</tr>
+</tbody>
+
+The JOF structure is the same for both variants. The applicable variant can be set in the `jobOrderVersion` attribute of the Processor object.
+
+There is a newer "Generic Processor ICD" by ESA (ESA-EOPG-EEGS-ID-0083, issue 1.3), but its specifications have not yet been implemented in prosEO.
+
 
 ## Processor Design Considerations
 
