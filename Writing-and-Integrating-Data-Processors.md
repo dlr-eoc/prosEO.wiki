@@ -264,7 +264,7 @@ public class SampleWrapper extends BaseWrapper {
         ByteArrayOutputStream jof = new ByteArrayOutputStream();
         jobOrderDoc.writeXMLToStream(jof, false, JobOrderVersion.valueOf(ENV_JOBORDER_VERSION));
 
-        logger.info(MSG_UPDATED_JOB_ORDER_FILE + jof.toString());
+        logger.info("Updated Job Order file:\n" + jof.toString());
     }
 
     @Override
