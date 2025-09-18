@@ -275,7 +275,51 @@ While not strictly necessary it is recommended practice to log the final Job Ord
 
 Things to do in these methods (and actually observed in the wild) include:
 * For `preFetchInputHook`:
-  * xx
-  * yy
+  * Check availability of all required input,
+  * Remove unnecessary input (e. g. a selection rule may return several input products of a specific product type, or several selection rules may provide products of alternative product types, and only one of them must be fed to the processor);
 * For `postFetchInputHook`:
+  * Change the `File_Type` values in the Job Order document (some processors have their own ideas about how the product types are named),
+  * Add more output products (remember that prosEO only knows about one, the "primary" output product; everything else is considered "windfall output"),
+  * Replace `Sensing_Time/Start` and `Sensing_Time/Stop` by `0000000_000000000000000` and `999999_999999999999999`, respectively (yes, there are processors which need that),
+  * Any other modification of the contents of the Job Order document the processor might require;
 * For `postProcessingHook`:
+  * Retrieve the actual output files (because they are not named as prescribed in the JOF),
+  * Ingest any "windfall output" (it is not handled by the BaseWrapper code),
+  * Extract additional metadata from the output product file(s) and update the product metadata accordingly,
+  * If a single output file is required: Create a zipped archive of all the output files,
+  * Transfer some output files directly to an external pickup point, where they need to be provided as soon as practicable,
+  * Generate processing orders for further processing of the output files (this should become obsolete once proper functionality for automatic order generation is added to prosEO).
+
+Of course this list is by no means complete, and much more complicate integrations have been required over time. But you get the gist ...
+
+To support some of the more common tasks listed above, the BaseWrapper class provides some convenience methods for its subclasses (see [BaseWrapper Javadocs](https://dlr-eoc.github.io/prosEO/proseo-base-wrapper/apidocs/de/dlr/proseo/basewrap/BaseWrapper.html)):
+* protected RestProduct retrieveProductMetadata(InputOutput output) throws WrapperException
+* protected void updateProductMetadata(InputOutput output, RestProduct productMetadata) throws WrapperException
+* protected IngestorProduct createIngestorProduct(Path outputFilePath)
+* protected void ingestProduct(IngestorProduct product)
+* protected String extractProseoMessage(HttpResponseInfo responseInfo)
+
+In addition, some of the BaseWrapper's environment variables are accessible for the processor-specific wrappers:
+* ENV_JOBORDER_VERSION: The Job Order File format version to be used
+* ENV_LOCAL_FS_MOUNT: Mount point of shared local file system
+* wrapperDataDirectory: Directory for temporary/output files created by the wrapper
+* ENV_PROSEO_USER: User name for prosEO Control Instance
+* ENV_PROSEO_PW: Password for prosEO Control Instance
+* ENV_PROCESSING_FACILITY_NAME: Name of the Processing Facility the wrapper is running in
+* ENV_INGESTOR_ENDPOINT: HTTP endpoint for Ingestor callback
+* ENV_PROCESSOR_SHELL_COMMAND: Shell command to run the processor (with path to Job Order File as sole parameter)
+
+The IPF Wrapper container image is built from the container image of the data processor (IPF) like so (note that in our sample environment the data processor is a Java program, too, which is unusual):
+```
+FROM localhost:5000/proseo-sample-processor:1.2.0
+WORKDIR /usr/share/proseo-sample-wrapper
+
+ADD target/proseo-sample-wrapper-jar-with-dependencies.jar proseo-sample-wrapper.jar
+
+# Timeout if other prosEO services do not respond within 10 min
+ENV HTTP_TIMEOUT=600
+
+ENV PROCESSOR_SHELL_COMMAND="java -jar /usr/share/sample-processor/proseo-sample-processor.jar"
+
+ENTRYPOINT ["java", "-jar", "/usr/share/proseo-sample-wrapper/proseo-sample-wrapper.jar", "de.dlr.proseo.samplewrap.SampleWrapper"]
+```
