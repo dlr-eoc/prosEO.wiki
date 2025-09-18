@@ -162,6 +162,7 @@ As mentioned above, ESA has two documents specifiying the format of Job Order Fi
   <td>Processing_Parameter</td><td>Dyn_Processing_Parameter</td>
 </tr>
 </tbody>
+</table>
 
 The JOF structure is the same for both variants. The applicable variant can be selected by setting the `jobOrderVersion` attribute of the Processor object to either `MMFI_1_8` or `GMES_1_1`.
 
