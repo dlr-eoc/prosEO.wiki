@@ -144,7 +144,7 @@ As mentioned above, ESA has two documents specifiying the format of Job Order Fi
 <table>
 <thead>
 <tr>
-  <td>MMFI-GSEG-EOPG-TN-07-0003, issue 1.8</td><td>GMES-GSEG-EOPG-TN-09-0016, issue 1.1</td>
+  <td><strong>MMFI-GSEG-EOPG-TN-07-0003, issue 1.8</strong></td><td><strong>GMES-GSEG-EOPG-TN-09-0016, issue 1.1</strong></td>
 </tr>
 </thead>
 
