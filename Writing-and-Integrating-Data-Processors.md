@@ -13,7 +13,7 @@ The application examples presented below are based on the `Sample Processor` and
 
 The main link between the prosEO Production Planner and any data processor being run by prosEO is the Job Order File. Any processor to be run within the prosEO framework is required to adhere to ESA's Generic IPF Interface Specification (MMFI-GSEG-EOPG-TN-07-0003 or its variant GMES-GSEG-EOPG-TN-09-0016; see [Configure Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Creating-and-Configuring-a-Mission#configure-processor-classes-versions-and-configurations)). The two reference documents present slightly different versions of the XML structure of a Job Order File, which will be detailed below.
 
-First let's have a look at a simple Job Order File:
+First let's have a look at a simple Job Order File, as it would be fed into the `Sample Processor`:
 ```
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <Ipf_Job_Order>
@@ -104,7 +104,37 @@ Basically a Job Order File consists of a configuration section and a list of one
   <td>Config_Files</td><td>Configuration/configurationFiles/fileName</td><td>List of file paths for configuration files</td>
 </tr>
 <tr class="even">
-  <td>Sensing_Time/Start<br>Sensing_Time/Stop</td><td>Product/sensingStartTime<br>Product/sensingStopTime</td><td>Start and stop time for the output product(s)</td>
+  <td>Sensing_Time/Start<br>Sensing_Time/Stop</td><td>ProcessingOrder/startTime<br>ProcessingOrder/stopTime</td><td>Start and stop time for the output product(s)</td>
+</tr>
+<tr class="odd">
+  <td>Dynamic_Processing_Parameters</td><td>Configuration/dynProcParameters and/or<br>ProcessingOrder/dynamicProcessingParameters</td><td>A list of key/value pairs with processing parameters</td>
+</tr>
+<tr class="even">
+  <td>Task_Name</td><td>Task/taskName</td><td>The name of the processing task</td>
+</tr>
+<tr class="odd">
+  <td>Task_Version</td><td>Task/taskVersion</td><td>The task version string</td>
+</tr>
+<tr class="even">
+  <td>Input</td><td>N/A</td><td>Description of one or more input files of the same `File_Type` (derived from Configuration/staticInputFiles and/or determined dynamically through [selection rules](https://github.com/dlr-eoc/prosEO/wiki/Creating-and-Configuring-a-Mission#configure-product-classes-and-selection-rules))</td>
+</tr>
+<tr class="odd">
+  <td>Input/File_Type</td><td>ProductClass/productType</td><td>The product class name of the input product ("product type" in ESA terminology)</td>
+</tr>
+<tr class="even">
+  <td>Input/File_Name_Type</td><td>Configuration/staticConfigurationFiles/fileNameType<br>or fixed value `Physical`</td><td>Type of the file path given: typically either a physical file (`Physical`) or a directory (`Directory`)</td>
+</tr>
+<tr class="odd">
+  <td>Input/List_of_File_Names</td><td>Configuration/staticConfigurationFiles/fileNameType<br>or determined dynamically</td><td>A list of file paths to input files (either defined in the configuration or determined through selection rules)</td>
+</tr>
+<tr class="even">
+  <td>Output</td><td>N/A</td><td>Description of the expected output product (the prosEO Production Planner always generates exactly one `Output` element per Job Order File)</td>
+</tr>
+<tr class="odd">
+  <td>Output/File_Type<br>Output/File_Name_Type<td>ProcessingOrder/requestedProductClasses</td><td>Same as for `Input`</td>
+</tr>
+<tr class="even">
+  <td>Output/File_Name</td><td>Mission/productFileTemplate or<br>ProductClass/productFileTemplate</td><td>File path to the expected output product; the file name is determined using the [product file template](https://github.com/dlr-eoc/prosEO/wiki/Creating-and-Configuring-a-Mission#configuring-the-product-file-template) defined in either the mission or the product class</td>
 </tr>
 </tbody>
 </table>
