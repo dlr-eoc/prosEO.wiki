@@ -288,26 +288,51 @@ Things to do in these methods (and actually observed in the wild) include:
   * Extract additional metadata from the output product file(s) and update the product metadata accordingly,
   * If a single output file is required: Create a zipped archive of all the output files,
   * Transfer some output files directly to an external pickup point, where they need to be provided as soon as practicable,
-  * Generate processing orders for further processing of the output files (this should become obsolete once proper functionality for automatic order generation is added to prosEO).
+  * Generate processing orders for further processing of the output files (this should become obsolete once proper [functionality for automatic order generation](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Automatically-(Systematic-Production)) is added to prosEO).
 
-Of course this list is by no means complete, and much more complicate integrations have been required over time. But you get the gist ...
+Of course this list is by no means complete, and much more complicate integrations have been required over time. But you get the gist ... And if anything goes wrong, log an error message and throw a `WrapperException`.
 
 To support some of the more common tasks listed above, the BaseWrapper class provides some convenience methods for its subclasses (see [BaseWrapper Javadocs](https://dlr-eoc.github.io/prosEO/proseo-base-wrapper/apidocs/de/dlr/proseo/basewrap/BaseWrapper.html)):
-* protected RestProduct retrieveProductMetadata(InputOutput output) throws WrapperException
-* protected void updateProductMetadata(InputOutput output, RestProduct productMetadata) throws WrapperException
-* protected IngestorProduct createIngestorProduct(Path outputFilePath)
-* protected void ingestProduct(IngestorProduct product)
-* protected String extractProseoMessage(HttpResponseInfo responseInfo)
+* `protected RestProduct retrieveProductMetadata(InputOutput output) throws WrapperException`
+* `protected void updateProductMetadata(InputOutput output, RestProduct productMetadata) throws WrapperException`
+* `protected IngestorProduct createIngestorProduct(Path outputFilePath)`
+* `protected void ingestProduct(IngestorProduct product)`
+* `protected String extractProseoMessage(HttpResponseInfo responseInfo)`
 
 In addition, some of the BaseWrapper's environment variables are accessible for the processor-specific wrappers:
-* ENV_JOBORDER_VERSION: The Job Order File format version to be used
-* ENV_LOCAL_FS_MOUNT: Mount point of shared local file system
-* wrapperDataDirectory: Directory for temporary/output files created by the wrapper
-* ENV_PROSEO_USER: User name for prosEO Control Instance
-* ENV_PROSEO_PW: Password for prosEO Control Instance
-* ENV_PROCESSING_FACILITY_NAME: Name of the Processing Facility the wrapper is running in
-* ENV_INGESTOR_ENDPOINT: HTTP endpoint for Ingestor callback
-* ENV_PROCESSOR_SHELL_COMMAND: Shell command to run the processor (with path to Job Order File as sole parameter)
+<table>
+<thead>
+<tr>
+  <td><strong>Environment variable</strong></td><td><strong>Variable meaning</strong></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ENV_JOBORDER_VERSION</td><td>The Job Order File format version to be used</td>
+</tr>
+<tr>
+  <td>ENV_LOCAL_FS_MOUNT</td><td> Mount point of shared local file system</td>
+</tr>
+<tr>
+  <td>`wrapperDataDirectory</td><td>Directory for temporary/output files created by the wrapper</td>
+</tr>
+<tr>
+  <td>ENV_PROSEO_USER</td><td>User name for prosEO Control Instance</td>
+</tr>
+<tr>
+  <td>ENV_PROSEO_PW</td><td>Password for prosEO Control Instance</td>
+</tr>
+<tr>
+  <td>ENV_PROCESSING_FACILITY_NAME</td><td>Name of the Processing Facility the wrapper is running in</td>
+</tr>
+<tr>
+  <td>ENV_INGESTOR_ENDPOINT</td><td>HTTP endpoint for Ingestor callback</td>
+</tr>
+<tr>
+  <td>ENV_PROCESSOR_SHELL_COMMAND</td><td>Shell command to run the processor (with path to Job Order File as sole parameter)</td>
+</tr>
+</tbody>
+</table>
 
 The IPF Wrapper container image is built from the container image of the data processor (IPF) like so (note that in our sample environment the data processor is a Java program, too, which is unusual):
 ```
