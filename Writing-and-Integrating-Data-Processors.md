@@ -11,7 +11,7 @@ The application examples presented below are based on the `Sample Processor` and
 
 ## The Job Order File
 
-The main link between the prosEO Production Planner and any data processor being run by prosEO is the Job Order File. Any processor to be run within the prosEO framework is required to adhere to ESA's Generic IPF Interface Specification (MMFI-GSEG-EOPG-TN-07-0003 or its variant GMES-GSEG-EOPG-TN-09-0016; see [Configure Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Creating-and-Configuring-a-Mission#configure-processor-classes-versions-and-configurations)). The two reference documents present slightly different versions of the XML structure of a Job Order File, which will be detailed below.
+The main link between the prosEO Production Planner and any data processor being run by prosEO is the Job Order File (JOF). Any processor to be run within the prosEO framework is required to adhere to ESA's Generic IPF Interface Specification (MMFI-GSEG-EOPG-TN-07-0003 or its variant GMES-GSEG-EOPG-TN-09-0016; see [Configure Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Creating-and-Configuring-a-Mission#configure-processor-classes-versions-and-configurations)). The two reference documents present slightly different versions of the XML structure of a Job Order File, which will be detailed below.
 
 First let's have a look at a simple Job Order File, as it would be fed into the `Sample Processor`:
 ```
@@ -72,7 +72,7 @@ First let's have a look at a simple Job Order File, as it would be fed into the 
 </Ipf_Job_Order>
 
 ```
-Basically a Job Order File consists of a configuration section and a list of one or more processor declarations (the prosEO Production Planner will always generate just one processor declaration). It is important to understand, where the elements in the Job Order File come from in prosEO:
+Basically a Job Order File consists of a configuration section and a list of one or more processor declarations (depending on the number of tasks defined in the selected processor). It is important to understand, where the elements in the Job Order File come from in prosEO:
 
 <table>
 <thead>
@@ -122,10 +122,10 @@ Basically a Job Order File consists of a configuration section and a list of one
   <td>Input/File_Type</td><td>ProductClass/productType</td><td>The product class name of the input product ("product type" in ESA terminology)</td>
 </tr>
 <tr class="even">
-  <td>Input/File_Name_Type</td><td>Configuration/staticConfigurationFiles/fileNameType<br>or fixed value `Physical`</td><td>Type of the file path given: typically either a physical file (`Physical`) or a directory (`Directory`)</td>
+  <td>Input/File_Name_Type</td><td>Configuration/staticInputFiles/fileNameType<br>or fixed value `Physical`</td><td>Type of the file path given: typically either a physical file (`Physical`) or a directory (`Directory`)</td>
 </tr>
 <tr class="odd">
-  <td>Input/List_of_File_Names</td><td>Configuration/staticConfigurationFiles/fileNameType<br>or determined dynamically</td><td>A list of file paths to input files (either defined in the configuration or determined through selection rules)</td>
+  <td>Input/List_of_File_Names</td><td>Configuration/staticInputFiles/fileNameType<br>or determined dynamically</td><td>A list of file paths to input files (either defined in the configuration or determined through selection rules)</td>
 </tr>
 <tr class="even">
   <td>Output</td><td>N/A</td><td>Description of the expected output product (the prosEO Production Planner always generates exactly one `Output` element per Job Order File)</td>
@@ -142,7 +142,16 @@ Basically a Job Order File consists of a configuration section and a list of one
 
 ## Processor Design Considerations
 
-TODO
+In order to minimize the integration effort for a data processor, the following recommendations should be kept in mind when designing a processor:
+1. Use the `Output/File_Type` JOF element rather than the `Processor_Name` element to select the applicable processing algorithm. The `Processor_Name` element uniquely identifies the processor executable, not individual algorithms within it.
+2. The values for `Stdout_Log_Level`, `Stderr_Log_Level` and `Breakpoint_Enable` currently cannot be configured in prosEO, so the default values (`INFO` and `false`, respectively) shall be acceptable for the processor.
+3. Static data comes in two flavours: Configuration files and static input files. Configuration files are assumed to be comparatively small and may be included in the processor container image, they go into the `Config_Files` element. "Static input files" may be much larger (e. g. a global Digital Elevation Model), so they should be kept outside of the container image (they can be linked into the container via bind mounts on a common NFS share) and should be defined in the corresponding section of the Configuration object.
+4. Dynamically selected input files are provided as `Physical` file paths, never as directories.
+5. If multiple input files are selected for any given product type (`File_Type`), they will be combined in a single `Input` element with several file paths in the `List_of_File_Names`.
+6. A processing order requesting multiple output product classes will be split into several job steps, each with exactly one output product class. Therefore the JOF contains exactly one `Output` element per task (but if several tasks are generated, they all get the same output product specification).
+7. The processor may choose between the JOF standards given in either ESA specification (MMFI-GSEG-EOPG-TN-07-0003 or GMES-GSEG-EOPG-TN-09-0016), but the standards must not be mixed or element tags changed.
+
+Not adhering to these recommendations will complicate the processor integration. Except for recommendation (1), which can be handled by the processor configuration, all deviations have to be addressed in the processor wrapper.
 
 
 ## Creating a prosEO Wrapper for Integration
