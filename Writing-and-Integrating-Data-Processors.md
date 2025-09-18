@@ -163,7 +163,7 @@ As mentioned above, ESA has two documents specifiying the format of Job Order Fi
 </tr>
 </tbody>
 
-The JOF structure is the same for both variants. The applicable variant can be set in the `jobOrderVersion` attribute of the Processor object.
+The JOF structure is the same for both variants. The applicable variant can be selected by setting the `jobOrderVersion` attribute of the Processor object to either `MMFI_1_8` or `GMES_1_1`.
 
 There is a newer "Generic Processor ICD" by ESA (ESA-EOPG-EEGS-ID-0083, issue 1.3), but its specifications have not yet been implemented in prosEO.
 
