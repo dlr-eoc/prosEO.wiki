@@ -3,7 +3,7 @@
 This page introduces aspects to consider when creating a data processor intended for use with prosEO and when integrating existing data processors into prosEO.
 
 - [The Job Order File](#the-job-order-file)
-- [Processor Design Consideration](#processor-design-considerations)
+- [Processor Design Considerations](#processor-design-considerations)
 - [Creating a prosEO Wrapper for Integration](#creating-a-proseo-wrapper-for-integration)
 
 The application examples presented below are based on the `Sample Processor` and `Sample Wrapper` provided in the prosEO source code in the directory `<project root>/samples/sample-processor` and `<project root>/samples/sample-wrapper`, respectively.
@@ -316,7 +316,7 @@ In addition, some of the BaseWrapper's environment variables are accessible for 
   <td>ENV_LOCAL_FS_MOUNT</td><td> Mount point of shared local file system</td>
 </tr>
 <tr>
-  <td>`wrapperDataDirectory</td><td>Directory for temporary/output files created by the wrapper</td>
+  <td><code>wrapperDataDirectory</code></td><td>Directory for temporary/output files created by the wrapper</td>
 </tr>
 <tr>
   <td>ENV_PROSEO_USER</td><td>User name for prosEO Control Instance</td>
