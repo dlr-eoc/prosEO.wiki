@@ -5,7 +5,7 @@ The list of production orders is shown.
 ![order-show1](https://github.com/dlr-eoc/prosEO/assets/49555742/0f98a55c-a605-421b-8eb4-5d82f1806679)
 
 There are some possibilities to select a subset of orders:
-* _Name_: Enter the name or a simple name pattern for selection. The search is not case sensitive. In the pattern a '*' is accepted for any character list, e.g. '\*orbit\*' matches 'L2_orbits_3000-3002'.
+* _Name_: Enter the name or a simple name pattern for selection. The search is not case sensitive. In the pattern a '\*' is accepted for any character list, e.g. '\*orbit\*' matches 'L2_orbits_3000-3002'.
 * _State_: A multiple selection list to mark the desired states of orders.
 * _Product_: A multiple selection list to mark the desired (output) products of orders.
 * _Start time selection_. If only one field is entered the other is without limit.
