@@ -29,7 +29,7 @@ provide some tutorials to support your first steps with prosEO:
 The following guides provide detailed reference material on prosEO:
 
 - [Deployment Guide](Deployment-Guide)
-- [Graphical User Interface (GUI) Guide](prosEO-GUI%3A-Introduction)
+- [Graphical User Interface (GUI) Guide](prosEO-GUI-Introduction)
 - [Command Line Interface (CLI) Guide](prosEO-CLI-1_Intro)
 - [Product Query and Download Guide (PRIP API Reference)](Product-Query-and-Download-Guide-(PRIP-API-Reference))
 - [On-demand Production (ODIP) API Reference](On‐demand-Production-(ODPRIP)-API-Reference)
