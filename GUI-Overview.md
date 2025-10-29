@@ -3,7 +3,7 @@
 This describes the basic functionality of the prosEO graphical user interface (GUI) on the basis of prosEO test mission (PTM).
 
 First a short view on basic action elements:
-* Bookmarks: In the left window column are the bookmark links to open the base element descriptions of prosEO:
+* Bookmarks: In the left window column are the bookmark links to open the base element descriptions of prosEO: TODO replace graphic
 
 ![bookmarks](https://github.com/dlr-eoc/prosEO/assets/49555742/b59e3464-25a0-4ce3-bcf7-5d5140d9c553)
 
@@ -18,14 +18,16 @@ First a short view on basic action elements:
   * `n` e.g. `2` opens the page number '2'.
   * `>` opens the next page.
   * `>>` opens the last page.
-* Page size: additional in the workflow view the number of elements could be set. ![page-size](https://github.com/dlr-eoc/prosEO/assets/49555742/119a1f90-6fba-449d-9aad-8f23179b4fd2)
+* Page size: The number of elements could be set and the total number of elements is shown after TODO Replace graphic ![page-size](https://github.com/dlr-eoc/prosEO/assets/49555742/119a1f90-6fba-449d-9aad-8f23179b4fd2)
 * Ascending sort ![asc](https://github.com/dlr-eoc/prosEO/assets/49555742/25f9e74b-dd91-4ba7-a472-358c202b6aeb): Selection of ascending sort direction in a table column.
 * Descending sort ![desc](https://github.com/dlr-eoc/prosEO/assets/49555742/90aa2e6a-8b83-4c15-807a-e51803b88eb3): Selection of descending sort direction in a table column.
+* Mouse over help for selection fields and menu entries.
 
 After login on each page is it possible to
 
 * See the mission and the path to the current page. ![mission-path](https://github.com/dlr-eoc/prosEO/assets/49555742/dccd6f70-36b0-4063-912c-662ca3d49c55)
-* Logout or see the [Roles](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#user-management) of current user
+* Help Button TODO help.png to open the Wiki entry of current page.
+* Logout or see the [Roles](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#user-management) of current user TODO replace graphic
 
 ![logout](https://github.com/dlr-eoc/prosEO/assets/49555742/fafe5a5a-5742-4731-8368-1147f05c3e13)
 * To select the GUI language
