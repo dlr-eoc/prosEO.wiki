@@ -2,7 +2,7 @@
 
 The list of configured processors:
 
-![configured-processor](https://github.com/dlr-eoc/prosEO/assets/49555742/789821f2-b071-43be-9974-4d9040cac845)
+![configured-processor](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-configured-processor-2.0.0.png)
 
 'ConfiguredProcessor' in [Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#processor-classes-versions-and-configurations) describe the content.
 

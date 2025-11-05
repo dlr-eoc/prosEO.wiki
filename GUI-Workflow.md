@@ -1,8 +1,8 @@
 ## Workflow
 
-List of workflows useable for on demand processing.
+List of workflows usable for on demand processing.
 
-![workflow](https://github.com/dlr-eoc/prosEO/assets/49555742/d1bcf231-2462-47be-8b57-1cb5e37020df)
+![workflow](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-workflow-2.0.0.png)
 
 'Workflow', 'WorkflowOption' and 'WorkflowOptionType' in [Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#processor-classes-versions-and-configurations) describe most of the content.
 

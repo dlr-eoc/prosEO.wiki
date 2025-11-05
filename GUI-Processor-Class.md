@@ -1,8 +1,8 @@
 ## Processor Class
 
-List of defind processor classes:
+List of defined processor classes:
 
-![processor-class](https://github.com/dlr-eoc/prosEO/assets/49555742/20c29797-bbed-47f7-9a3a-99f03d3568fb)
+![processor-class](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-processor-class-2.0.0.png)
 
 See [Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#processor-classes-versions-and-configurations) for detailed description.
 

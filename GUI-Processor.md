@@ -2,7 +2,7 @@
 
 The list of defined processors.
 
-![processor](https://github.com/dlr-eoc/prosEO/assets/49555742/0bb67649-ec09-4366-a48e-7d4167a59308)
+![processor](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-processor-2.0.0.png)
 
 See 'Processor' and 'Task' in [Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#processor-classes-versions-and-configurations).
 

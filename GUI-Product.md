@@ -2,7 +2,7 @@
 
 The products are listed here:
 
-![product](https://github.com/dlr-eoc/prosEO/assets/49555742/5dc12bce-0dd6-4339-a973-36a9c1c2f1c9)
+![product](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-products-2.0.0.png)
 
 There are some possibilities to select a subset of products:
 * _Product Class_: A multiple selection list to mark the product classes to show.

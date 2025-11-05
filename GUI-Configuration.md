@@ -2,7 +2,7 @@
 
 The defined configuration list:
 
-![configuration](https://github.com/dlr-eoc/prosEO/assets/49555742/7f2d9a42-fcca-4b4c-a72a-c224fe01abec)
+![configuration](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-configuration-2.0.0.png)
 
 'Configuration', 'ConfigurationFile' and 'InputFile' in [Processor Classes, Versions and Configurations](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#processor-classes-versions-and-configurations) describe the configuration content.
 
