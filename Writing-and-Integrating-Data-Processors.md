@@ -190,11 +190,11 @@ For any data processor to be run in prosEO, a wrapper component is required, whi
 
 The diagram below shows how the wrapper links the data processor (termed the "Instrument Processing Facility" or IPF by ESA) to the Production Planner on one side and to the Storage Manager on the other:
 
-![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/prosEOFacilityDetail.png)
+![prosEO components](https://github.com/dlr-eoc/prosEO/raw/master/src/images/prosEOFacilityDetail.png)
 
 The IPF Wrapper fulfils the role of the "Management Layer" in ESA's "Generic IPF Specifications" (MMFI-GSEG-EOPG-TN-07-0003). In contrast to the other prosEO components it is highly mission- and processor-specific. Its main task is to communicate with the Storage Manager component to fetch the required input files (and the Job Order File itself) from the backend storage (which typically is not a POSIX file system, but some S3 object storage) and to push the output files to that backend storage. It also communicates with the Ingestor component to update the output product metadata and with the Production Planner to notify it of its completion (successful or otherwise).
 
-![prosEO components](https://github.com/dlr-eoc/prosEO/blob/master/src/images/ProductProcessing.png)
+![prosEO components](https://github.com/dlr-eoc/prosEO/raw/master/src/images/ProductProcessing.png)
 
 One mandatory task of the wrapper is to translate the JOF as received from the Production Planner into a JOF recognizable by the data processor, because the Production Planner sends a somewhat enhanced version of the JOF to the wrapper. For the example described above, the input and output file lists as received from the Production Planner might look like this:
 ```
