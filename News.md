@@ -1,5 +1,39 @@
 # News
 
+## 2025-12-17 prosEO 2.0.0 released
+
+This release brings major base library upgrades (justifying the major version number change), as well as improved usability, and enhanced documentation.
+
+Library Upgrades
+- Updated to Java 21
+- Upgraded to Spring Boot 3.5.4
+- Upgraded to Hibernate 6.6
+- Updated various Maven modules to newer versions
+- Upgraded Bootstrap to version 5.3.8
+- Migration from javax to jakarta
+- Introduction of HttpClient 5
+
+Additional Features
+- Support for microsecond-level time ranges extended to all REST API endpoints
+
+Minor Fixes
+- #251 fixed: selection rules can be updated again (CLI)
+- #253 fixed: archives now deleted correctly (CLI)
+- #254 fixed: products displayed correctly (CLI)
+- #255 fixed: PRIP more robust regarding characters in product file names
+- Bug in selection rule handling corrected
+- Several retry loops improved
+- NullPointerExceptions in the ingestor fixed
+
+Documentation Updates
+- Monitoring documentation completed
+- GUI documentation enhanced with images
+
+CLI Client
+- A new CLI client has also been provided, which should be used with all prosEO instances using prosEO 2.0.0. 
+
+
+
 ## 2025-08-07 prosEO version 1.2.0 released
 
 This version introduces significant improvements to the GUI, including enhanced paging, sorting, filtering, and usability features such as mouse-over help and persistent view parameters.
