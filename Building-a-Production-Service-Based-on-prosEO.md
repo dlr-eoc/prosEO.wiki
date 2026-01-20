@@ -278,7 +278,7 @@ The Production Service will provide/use the following interfaces (derived from E
 * Output:
   - Production Interface Delivery Point (PRIP): Querying of products available for download and download of product data.
 
-For details on the AIP, AUXIP, XBIP, EIP/EDIP and (OD)PRIP interface definitions please refer to ‎ESA's Copernicus Ground Segment
+For details on the AIP, AUXIP, CADIP, XBIP, EIP/EDIP and (OD)PRIP interface definitions please refer to ‎ESA's Copernicus Ground Segment
 Architecture and their respective ICDs, which for participants of Copernicus missions can be obtained from ESA. The Docker
 Repository may be a private Docker repository deployed in some DMZ, but it must be accessible for all control instances and
 processing facilities operated by the user.
