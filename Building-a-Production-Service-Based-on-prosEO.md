@@ -94,7 +94,7 @@ Systematic Production is defined as:
 Systematic Production in the context of a prosEO-based production service is implemented as follows (based on a production stream
 beginning with CADU to L0 processing, but any other start level would also be possible):
 
-1. A polling process scans configurable Acquisition Interface Points (XBIP, EDIP) for new satellite raw data.
+1. A polling process scans configurable Acquisition Interface Points (CADIP, EDIP) for new satellite raw data.
 2. When data is found, the prosEO Ingestor ingests it into the prosEO Storage Manager as input product(s), and an order to process
    Level-0 products and accompanying products (engineering data, HKTM) is created and immediately released. Where necessary, some
    pre-processing may be performed before data ingestion.
@@ -269,8 +269,7 @@ The Production Service will provide/use the following interfaces (derived from E
   - Auxiliary Interface Delivery Point (AUXIP): Retrieval of auxiliary data for all production modes,
   - POD Interface Point (PODIP): Retrieval of Precise Orbit Determination (POD) elements for Systematic Production and Reprocessing
     (stored as spacecraft-dependent orbit information in the prosEO Metadata Database),
-  - X-Band Interface Delivery Point (XBIP) and EDRS Interface Delivery Point (EIP/EDIP): Retrieval of satellite raw data for
-    Systematic Production,
+  - CADU Interface Delivery Point (CADIP), X-Band Interface Delivery Point (XBIP; deprecated by ESA) and EDRS Interface Delivery Point (EIP/EDIP): Retrieval of satellite raw data for Systematic Production,
   - Reference System: Retrieval of current versions for data and quality control processor CFIs,
   - Docker Repository: Retrieval of current versions for wrapped processor CFIs (see above) and for prosEO microservices.
 * Input/Output:
