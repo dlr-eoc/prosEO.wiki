@@ -1,15 +1,15 @@
 ## Order Details
 
-Show the processing order in detail with all attributes. See [Creating Orders Manually](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Manually-(Reprocessing)#creating-orders-manually-reprocessing) for detailed description of attribute, filters and parameters. 
+Show the processing order in detail with all attributes. See [Creating Orders Manually](https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Manually-(Reprocessing)#creating-orders-manually-reprocessing) for detailed description of attributes, filters and parameters. 
 
-![order-detail1](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-order-attr-2.0.0.png)
+![order-detail3](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-order-attr-2.1.0.png)
 
 **Job Step States** and **Finished Job Steps** monitor the job step states for running and finished orders (see [Running and Monitoring Processing Orders](https://github.com/dlr-eoc/prosEO/wiki/Running-and-Monitoring-Processing-Orders#running-and-monitoring-processing-orders) for details). 
 
 
 After planning of the order the jobs and job steps are listed too. Following image shows the order after releasing it. 
 
-![order-detail3](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-order-2.0.0.png)
+![order-detail3](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-order-2.1.0.png)
 
 The order (state) is now RUNNIG and the job and job step states represent the current situation. The columns contain:
 
@@ -43,7 +43,7 @@ In detailed view of a job the list of its steps is shown. The columns are:
 
 **Output Product**: The name and link to the output [product](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product#product).
 
-**Input Products**: The name(s) and link(s) to the input [product(s)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product#product) used for processing.
+**Input Products**: The name(s) and link(s) to the input [product(s)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product#product) used for processing. Colors and mouse over popup text show whether the product exists and whether it is mandatory or optional.
 
 **Processing Start and Stop Time**: The start and stop time when processing was started and finished.
 

@@ -8,7 +8,7 @@ Describes the general elements of the prosEO GUI.
 
 ## Pages
 
-More details of the GUI pages are characterised in these chapters.
+More details of the GUI pages are characterized in these chapters.
 
 ### [Login](https://github.com/dlr-eoc/prosEO/wiki/GUI-Login#login)
 ### [Dashboard](https://github.com/dlr-eoc/prosEO/wiki/GUI-Dashboard#dashboard)
@@ -23,3 +23,5 @@ More details of the GUI pages are characterised in these chapters.
 ### [Mission](https://github.com/dlr-eoc/prosEO/wiki/GUI-Mission#mission)
 ### [Facility](https://github.com/dlr-eoc/prosEO/wiki/GUI-Facility#facility)
 ### [Product Archive](https://github.com/dlr-eoc/prosEO/wiki/GUI-Product-Archive#product-archive)
+### [Order Template](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Template#product-archive)
+### [Trigger](https://github.com/dlr-eoc/prosEO/wiki/GUI-Trigger#product-archive)

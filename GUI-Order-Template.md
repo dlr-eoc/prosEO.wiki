@@ -44,10 +44,12 @@ The select ed set of configured processor(s) for processing the order (see [Find
 ## Input Data Timeout Period
 The wait period for input products. 
 After this the action is: if **Set state to FAILED after timeout** is true, the job step state is set to FAILED. otherwise it is set to READY (to try if it possible to get a product without the missing input).
-## Notification
-- URI: The address to send a notification message. This could be mailto, http and https. 
-- User: The user to authenticate.
-- Password: The password to authenticate.
+## Notfication URI
+The URI used to notify the Processing Order originator of the order completion (allowed protocols are "http:", "https:", "mailto:", "http:" only if no authentication is required).
+## User
+The username to authenticate with (using Basic Authentication).
+## Password
+The password to authenticate with (using Basic Authentication), mandatory if username is given.
 ## Input Filter
 The input filter is used to search for input products with particular parameter (attribute) values.
 The parameters are grouped by product classes. Each parameter is defined by a key, a data type and a value.

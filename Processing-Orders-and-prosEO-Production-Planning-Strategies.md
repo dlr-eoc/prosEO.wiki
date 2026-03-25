@@ -37,7 +37,7 @@ Last the order state is set to PLANNED and the plan thread finishs.
 ##### Find the applicable configured processor to create an output product
 
 Products are are splitted into two types, producible and non producible.
-Non producible products are normally L0 and most of auxilliary products. Their product class doesn't reference a processor and they have to exist in the product repository.
+Non producible products are normally L0 and most of auxiliary products. Their product class doesn't reference a processor and they have to exist in the product repository.
 All other products reference a processor class via their product class which is used to generate them. Additionaly the selection rules used to select input products can be divided by configured processors. This is sufficent to find a configured processor for product generation.
 
 Secondary it is possible to define requested configured processors in a processing order. This garantees the usage of a specific version of processor and its configuration.
