@@ -2,16 +2,16 @@
 
 Show the mission details the user is logged in for.
 
-![mission](https://github.com/dlr-eoc/prosEO/assets/49555742/29f19ac9-a830-4113-8066-4319a234f0db)
+![mission](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-mission-2.0.0.png)
 
 See 'Mission', 'Spacecraft' and 'Payload' in [Mission Configuration](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#mission-configuration) for attribute details.
 
 **Spacecrafts**: Show the list of spacecrafts of this mission. **Code** and **Name** links to the list of orbits of this spacecraft.
 
-![orbit](https://github.com/dlr-eoc/prosEO/assets/49555742/ff3a85da-7ed7-4a8c-a72e-377ad677f542)
+![orbit](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-spacecraft-2.0.0.png)
 
 There are some possibilities to select a subset of orbits:
-* _Number from_: Tthe first orbit number to select for the list.
+* _Number from_: The first orbit number to select for the list.
 * _until_: The last orbit number to select for the list.
 * _Start Time from_: The earliest start time to select for the list.
 * _until_: The latest start time to select for the list.

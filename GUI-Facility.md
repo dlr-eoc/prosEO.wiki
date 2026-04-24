@@ -2,7 +2,7 @@
 
 List of defined processing facilities:
 
-![facility](https://github.com/dlr-eoc/prosEO/assets/49555742/c82bf5ec-955f-4ca7-b7f1-07d73b927794)
+![facility](https://github.com/dlr-eoc/prosEO/raw/master/src/images/GUI-facility-2.0.0.png)
 
 The parts 'ProcessingFacility' and 'FacilityState' in [Order Entry and Job Generation](https://github.com/dlr-eoc/prosEO/wiki/Data-Model-Reference#order-entry-and-job-generation) describes the details.
 
