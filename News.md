@@ -1,5 +1,52 @@
 # News
 
+## 2026-04-27 prosEO 2.1.0 released
+
+This release introduces a new automated order generation service, alongside bulk order management, enhanced planning and monitoring capabilities and security improvements. Includes dependency upgrades, numerous bug fixes, and general stability and usability enhancements across prosEO components.
+
+Order Generator
+- An order generator service was developed, introducing capabilities for automated order generation based on different types of time- and data-driven triggers.
+- In-detail information is available in the prosEO Wiki at https://github.com/dlr-eoc/prosEO/wiki/Creating-Orders-Automatically-(Systematic-Production).
+- Changes were made to the data model, to the new service itself, to the GUI and CLI, as well as across different prosEO services.
+
+Version Updates
+- AUXIP-Monitor updated to HTTP client 5
+
+Additional Features
+- Bulk order management introduced to the GUI.
+- Planner capability introduced to detect overlapping job steps (more than one job step producing the same product).
+- Log scraping automated to deliver e-mail notifications in case of errors.
+- OWASP dependency check added for increased security.
+- #178 Paging implemented for all record types.
+- #187: Execution time shown in GUI order view.
+- #193: Command alias release for job and job step implemented.
+
+Minor Changes and Fixes
+- #182 Output product class filtering improved.
+- #184: Transaction handling of CleanupProductThread changed.
+- #185: Order execution time now honoured.
+- #230: Selection rule handling restored.
+- #231: CLI output error fixed.
+- #236: Retry added to ingestProductFile() method.
+- #250: CLI number formatting changed.
+- #257: Inconsistent setting of order status message resolved.
+- #263: Standard sort changed to newest orders first.
+- #264: CLI deletion of configured processors repaired.
+- Base Monitor: Success of follow-on action now mandatory. History entry for a product will only be written, if product transfer AND follow-on action succeed.
+- ProcessorMgr: Workflow slicing parameters now modified correctly.
+- Model: Some query condition annotations updated.
+- Some tests corrected/updated.
+- Storage Manager: Download from POSIX backend fixed.
+- Planner: Handling of dynamic processing parameters fixed.
+- GUI: Minor style improvements.
+
+Documentation Updates
+- Order generator service documented.
+- Several minor changes to README files.
+
+CLI Client
+- A new CLI client has also been provided, which should be used with all prosEO instances using prosEO 2.1.0.
+
 ## 2025-12-17 prosEO 2.0.0 released
 
 This release brings major base library upgrades (justifying the major version number change), as well as improved usability, and enhanced documentation.
