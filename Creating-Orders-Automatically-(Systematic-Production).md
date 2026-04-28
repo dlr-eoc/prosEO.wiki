@@ -8,4 +8,5 @@ There are different ways defined as  [[Trigger](https://github.com/dlr-eoc/prosE
 - **Datatake:** Trigger to create a processing order for an expected datatake (not completely implemented yet).
 - **Orbit:** Trigger for the generation of processing orders per spacecraft orbit
 - **TimeInterval:** A trigger that fires in certain time intervals.
-Find more detailed information in the description of  [[Order Template](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Template#product-archive)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Template#product-archive) and [[Trigger](https://github.com/dlr-eoc/prosEO/wiki/GUI-Trigger#product-archive)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Trigger#product-archive).
+
+Find more detailed information in the description of [[Order Template](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Template#product-archive)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Order-Template#product-archive) and [[Trigger](https://github.com/dlr-eoc/prosEO/wiki/GUI-Trigger#product-archive)](https://github.com/dlr-eoc/prosEO/wiki/GUI-Trigger#product-archive).
