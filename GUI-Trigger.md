@@ -35,25 +35,25 @@ Flag indicating whether this trigger is available for use (disabled triggers can
 **Cron Expression:** A [cron-style expression](https://javadoc.io/doc/org.quartz-scheduler/quartz/latest/org/quartz/CronExpression.html) to schedule trigger firing.
 
 ### DataDriven Trigger
-**Input Product:** The product type of the input product.
-**Input File Class:** The file class of the of the input product.
-**Input Processing Mode:** The processing mode of the input product.
-**Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.
+**Input Product:** The product type of the input product.   
+**Input File Class:** The file class of the of the input product.   
+**Input Processing Mode:** The processing mode of the input product.   
+**Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.   
 
 ### Datatake Trigger
-**Datatake Type:** Not defined yet.
-**Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).
-**Last Start Time:** Start time of the last datatake, for which a processing order was generated.
-**Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.
+**Datatake Type:** Not defined yet.   
+**Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).   
+**Last Start Time:** Start time of the last datatake, for which a processing order was generated.   
+**Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.   
 
 ### Orbit Trigger
-**Spacecraft Code:** The spacecraft whose orbit start times determine the trigger times.
-**Last Orbit:** The last orbit for which a trigger was generated.
-**Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).
+**Spacecraft Code:** The spacecraft whose orbit start times determine the trigger times.   
+**Last Orbit:** The last orbit for which a trigger was generated.   
+**Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).   
 
 ### TimeInterval Trigger
-**Next Trigger Time:** The next date and time, at which the trigger is expected to fire (default setting is trigger creation time + trigger interval).
-**Trigger Interval:** The interval between two firings of the trigger.
+**Next Trigger Time:** The next date and time, at which the trigger is expected to fire (default setting is trigger creation time + trigger interval).   
+**Trigger Interval:** The interval between two firings of the trigger.   
 
 
 
