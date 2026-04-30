@@ -32,28 +32,100 @@ Flag indicating whether this trigger is available for use (disabled triggers can
 ## Trigger Type Details
 
 ### Calendar Trigger
-**Cron Expression:** A [cron-style expression](https://javadoc.io/doc/org.quartz-scheduler/quartz/latest/org/quartz/CronExpression.html) to schedule trigger firing.
+**Cron Expression:** A [cron-style expression](https://javadoc.io/doc/org.quartz-scheduler/quartz/latest/org/quartz/CronExpression.html) to schedule trigger firing.   
+JSON example:
+```
+{   
+  "missionCode" : "PTM",
+  "name" : "CAL-L1",
+  "type" : "Calendar",
+  "orderTemplateName" : "L1-L2-Slice",
+  "executionDelay" : 0,
+  "priority" : 50,
+  "cronExpression" : "0/0 0/30 * * * ?",
+  "enabled" : false
+}
+```
 
 ### DataDriven Trigger
 **Input Product:** The product type of the input product.   
 **Input File Class:** The file class of the of the input product.   
 **Input Processing Mode:** The processing mode of the input product.   
 **Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.   
+```
+{
+  "missionCode" : "PTM",
+  "name" : "DD-L0",
+  "type" : "DataDriven",
+  "orderTemplateName" : "L0-L1",
+  "inputProductType" : "PTM_L0",
+  "inputFileClass" : "OPER",
+  "inputProcessingMode" : "OPER",
+  "executionDelay" : 0,
+  "priority" : 50,
+  "enabled" : false
+}
+```
 
 ### Datatake Trigger
 **Datatake Type:** Not defined yet.   
 **Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).   
 **Last Start Time:** Start time of the last datatake, for which a processing order was generated.   
 **Parameters to copy:** The selection of product parameters to copy the the output product(s). This is a list of parameter names or '\*' for all.   
+JSON example:
+```
+{
+  "missionCode" : "PTM",
+  "name" : "DT-L0",
+  "type" : "Datatake",
+  "orderTemplateName" : "L0-L1",
+  "executionDelay" : 0,
+  "priority" : 50,
+  "datatakeType" : "tbd",
+  "lastDatatakeStartTime" : null,
+  "deltaTime" : 10,
+  "parametersToCopy" : [ "Second", "First" ],
+  "enabled" : false
+}
+```
 
 ### Orbit Trigger
 **Spacecraft Code:** The spacecraft whose orbit start times determine the trigger times.   
 **Last Orbit:** The last orbit for which a trigger was generated.   
 **Delta Time:** Time offset for the trigger to fire, relative to the mission planning object's start time (may be negative, which means that the event fires before the start time of the object).   
+JSON example:
+```
+{
+  "missionCode" : "PTM",
+  "name" : "O-L0",
+  "type" : "Orbit",
+  "orderTemplateName" : "L0-L1-Orbit",
+  "executionDelay" : 0,
+  "priority" : 50,
+  "spacecraftCode" : "PTS",
+  "lastOrbitNumber" : 3242,
+  "deltaTime" : 0,
+  "enabled" : false
+}
+```
 
 ### TimeInterval Trigger
 **Next Trigger Time:** The next date and time, at which the trigger is expected to fire (default setting is trigger creation time + trigger interval).   
 **Trigger Interval:** The interval between two firings of the trigger.   
+JSON example:
+```
+{
+  "missionCode" : "PTM",
+  "name" : "TI-L0",
+  "type" : "TimeInterval",
+  "orderTemplateName" : "L0-L1",
+  "executionDelay" : 0,
+  "priority" : 50,
+  "nextTriggerTime" : "2026-02-26T08:01:00.722000",
+  "triggerInterval" : 600,
+  "enabled" : false
+}
+```
 
 
 
