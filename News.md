@@ -1,5 +1,18 @@
 # News
 
+## 2026-05-19 prosEO 2.1.1 released
+
+This release introduces two new features from the prosEO product backlog:
+- Github issue #266 implemented: Download of files from the GUI:
+  - Individual product files
+  - Auxiliary files for products (where stored with the product)
+  - Job Order Files for job steps (after releasing)
+- Inclusion of processor/wrapper logs in the log monitoring
+
+Furthermore, the base libraries were updated to Spring Boot 3.5.14 to address possible security vulnerabilities.
+
+No new CLI client is needed, since the new features are not available in the CLI.
+
 ## 2026-04-27 prosEO 2.1.0 released
 
 This release introduces a new automated order generation service, alongside bulk order management, enhanced planning and monitoring capabilities and security improvements. Includes dependency upgrades, numerous bug fixes, and general stability and usability enhancements across prosEO components.
