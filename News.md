@@ -1,5 +1,30 @@
 # News
 
+## 2026-08-31 prosEO 2.2.0 released
+
+The main focus of this release was "under the hood" with updating the base libraries to Spring Boot 4 and the unit tests to JUnit 6.
+
+This release incorporates the following new features from the prosEO product backlog:
+- Cleanup of product metadata for products without product files (Github #223)
+- Prevention of lower-level job step generation per processing order (Github #232)
+- Migrate vom JUnit 4 to JUnit 5/6 (Github #259)
+- Update Spring Boot to version 4.1.0 including upgrades to Jackson 3 and Hibernate 7 (Github #269)
+- Data Model: Restrict source product class in selection rules to "leaf" classes (Github #274)
+- GUI: Improve Visibility of Kubernetes Pod Errors in Processing Orders (S4L2 issue #177)
+
+Apart from these, a number of smaller enhancements and fixes is included:
+- CLI: Show help text for allowed commands only (Github #103)
+- CLI: Add option to "order show" to filter by order state (Github #104)
+- GUI/CLI: Add conspicuous indicator identifying the connected prosEO instance (Github #164)
+- Planner: clarify order status messages (Github #276)
+- GUI: Make order status message visible in order overview (Github #278)
+- Kubernetes Dashboard (discontinued) replaced by Headlamp in single-node deployment
+- GUI: Some message and field labels improved
+- Kubernetes API updated to version 27.0.0 (removing legacy dependency)
+
+While the CLI for prosEO 2.1.0 will still work, some corrections and enhancements have been provided, so it is worthwile to upgrade to prosEO CLI 2.2.0 for installations using prosEO 2.2.0.
+
+
 ## 2026-05-19 prosEO 2.1.1 released
 
 This release introduces two new features from the prosEO product backlog:
