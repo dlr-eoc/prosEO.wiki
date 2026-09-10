@@ -8,7 +8,24 @@ Table of Content
 [Class Descriptions](#class-descriptions)
 1. [General Classes](#general-classes)
 2. [Mission Configuration](#mission-configuration)
+3. [Product Classes, Selection Rules Table of Content
+----------------
+
+[Data Model Overview](#data-model-overview)
+1. [General Approach](#general-approach)
+2. [Data Model Aspects](#data-model-aspects)
+
+[Class Descriptions](#class-descriptions)
+1. [General Classes](#general-classes)
+2. [Mission Configuration](#mission-configuration)
 3. [Product Classes, Selection Rules and Products](#product-classes-selection-rules-and-products)
+4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
+5. [Order Entry and Job Generation](#order-entry-and-job-generation)
+6. [Automatic Order Generation](#automatic-order-generation)
+7. [User Management](#user-management)
+8. [Logging and History Recording](#logging-and-history-recording)
+
+Last updated: 2026-09-09 (document version 2.0, valid for prosEO V2.2.0)and Products](#product-classes-selection-rules-and-products)
 4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
 5. [Order Entry and Job Generation](#order-entry-and-job-generation)
 6. [Automatic Order Generation](#automatic-order-generation)
@@ -17,6 +34,7 @@ Table of Content
 
 Last updated: 2026-09-09 (document version 2.0, valid for prosEO V2.2.0)
 
+ 
 
 Data Model Overview
 ===================
@@ -28,7 +46,7 @@ The prosEO Metadata Database holds all knowledge about products,
 processors, processor configurations, orders and jobs in the processing
 system. An overview diagram is given in Figure ‎2‑1 below.
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/prosEOMetadataDatabase.png" title="prosEO Metadata Database" style="width:6.44444in;height:4.99074in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/prosEOMetadataDatabase.png" title="prosEO Metadata Database" style="width:6.4702in;height:5.01324in" />
 
 <span id="_Ref23231061" class="anchor"></span>Figure ‎2‑1: Product,
 processor, order and job metadata database
@@ -68,8 +86,8 @@ Note: As a future extension a selection by geographical area in addition to or i
 Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds spread evenly over the last 1000 seconds of the day) and to a microsecond precision. The public static variable orbitTimeFormatter gives a standard format for parsing and formatting orbit times.</td>
 </tr>
 <tr class="even">
-<td>OrderTimer</td>
-<td>A timer for the generation of new processing orders from OrderTemplates, e. g. for the creation of background products.</td>
+<td>OrderTrigger</td>
+<td>Base class for all order generation triggers</td>
 </tr>
 <tr class="odd">
 <td>PersistentObject</td>
@@ -89,30 +107,27 @@ Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds
 </tr>
 <tr class="odd">
 <td>Product</td>
-<td><p>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.</p>
-<p>Products are considered equal if either of the following alternatives holds:</p>
-<ul>
-<li><p>The database IDs are equal (inherited from PersistentObject)</p></li>
-<li><p>The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)</p></li>
-<li><p>All of the following attributes are equal:</p>
-<ul>
-<li><p>Product class</p></li>
-<li><p>Configured processor</p></li>
-<li><p>Sensing start/stop times</p></li>
-<li><p>Processing mode</p></li>
-<li><p>File class</p></li>
-<li><p>Product quality</p></li>
-<li><p>Production type</p></li>
-</ul></li>
-<li><p>All product parameters present in both products (additional parameters on either product will be ignored)</p></li>
-</ul>
-<p>Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
+<td>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.<br />
 <br />
-If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</p></td>
+Products are considered equal if either of the following alternatives holds:<br />
+The database IDs are equal (inherited from PersistentObject)<br />
+The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)<br />
+All of the following attributes are equal:<br />
+Product class<br />
+Configured processor<br />
+Sensing start/stop times<br />
+Processing mode<br />
+File class<br />
+Product quality<br />
+Production type<br />
+All product parameters present in both products (additional parameters on either product will be ignored)<br />
+Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
+<br />
+If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</td>
 </tr>
 <tr class="even">
 <td>ProductClass</td>
-<td>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. Alternatively a ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products).</td>
+<td>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. A ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products), unless it it used as a source product class in any selection rule.</td>
 </tr>
 <tr class="odd">
 <td>ProductQuery</td>
@@ -133,23 +148,23 @@ Note: As a future extension selection policies based on spatial coverage are env
 </tr>
 <tr class="odd">
 <td>Workflow</td>
-<td>A Workflow is a template for a processing order. For On-demand processing it allows to select a suitable ConfiguredProcessor based on a given input product type (and possibly also an output product type). For Systematic Production it supports automatic generation of processing orders based on incoming lower-level products. Within a given mission, the combination of workflow name and version must be unique.<br />
+<td>A Workflow is a template for a processing order. The class supports on-demand processing using ESA's ODPRIP interface. It allows to select a suitable ConfiguredProcessor based on a given input product type (and possibly also an output product type). Within a given mission, the combination of workflow name and version must be unique.<br />
 <br />
 This class must not be confused with the generic concept of a "workflow" in the sense of chained processing steps, since such a concept does not exist in prosEO. The class name is derived from ESA's On-Demand Production Interface Delivery Point (ODPRIP) API.</td>
 </tr>
 </tbody>
 </table>
 
-<span id="_Toc188982045" class="anchor"></span>Table ‎2‑1: Metadata
+<span id="_Toc239848966" class="anchor"></span>Table ‎2‑1: Metadata
 database classes
 
 The processing system is capable to serve multiple missions. Therefore,
 a mission metadata model has been designed for the configuration of
 individual missions operating one or more spacecrafts each:
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ConfigurationData.png" title="Configuration Data" style="width:6.44444in;height:5.46296in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/ConfigurationData.png" title="Configuration Data" style="width:5.68874in;height:4.81457in" />
 
-<span id="_Toc188982037" class="anchor"></span>Figure ‎2‑2: Data model
+<span id="_Toc239848956" class="anchor"></span>Figure ‎2‑2: Data model
 extension for multi-mission configuration
 
 The table below details the classes for the multi-mission configuration
@@ -195,7 +210,7 @@ Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds
 </tr>
 <tr class="even">
 <td>ProductClass</td>
-<td>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. Alternatively a ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products).</td>
+<td>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. A ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products), unless it it used as a source product class in any selection rule.</td>
 </tr>
 <tr class="odd">
 <td>Spacecraft</td>
@@ -204,7 +219,7 @@ Orbit times (and all derived times in prosEO) are given in UTC-STS (leap seconds
 </tbody>
 </table>
 
-<span id="_Toc188982046" class="anchor"></span>Table ‎2‑2: Multi-mission
+<span id="_Toc239848967" class="anchor"></span>Table ‎2‑2: Multi-mission
 configuration classes
 
 Data Model Aspects
@@ -213,25 +228,35 @@ Data Model Aspects
 Several aspects of the data model are shown in greater detail in the
 following diagrams.
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProduct.png" title="Detailed Design Product" style="width:6.44444in;height:4.73148in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProduct.png" title="Detailed Design Product" style="width:6.4702in;height:4.74834in" />
 
-<span id="_Toc188982038" class="anchor"></span>Figure ‎2‑3: Data model
+<span id="_Toc239848957" class="anchor"></span>Figure ‎2‑3: Data model
 for product classes and products
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProcessor.png" title="Detailed Design Processor" style="width:6.4537in;height:5.85185in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignProcessor.png" title="Detailed Design Processor" style="width:6.4702in;height:6.39735in" />
 
-<span id="_Toc188982039" class="anchor"></span>Figure ‎2‑4: Data model
+<span id="_Toc239848958" class="anchor"></span>Figure ‎2‑4: Data model
 for processor classes, processors and configurations
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignOrder.png" title="Detailed Design Order" style="width:6.44444in;height:4.65741in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignOrder.png" title="Detailed Design Order" style="width:6.4702in;height:4.66887in" />
 
-<span id="_Toc188982040" class="anchor"></span>Figure ‎2‑5: Data model
+<span id="_Toc239848959" class="anchor"></span>Figure ‎2‑5: Data model
 for order entry and job generation
 
-<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignUserMgmt.png" title="Detailed Design User Mgmt" style="width:5.77778in;height:4.44444in" />
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderGeneration.png" title="Order Generation" style="width:6.47682in;height:4.70861in" alt="Class structure for the automatic generation of processing orders in a systematic production scenario." />
 
-<span id="_Toc188982041" class="anchor"></span>Figure ‎2‑6: Data model
+<span id="_Toc239848960" class="anchor"></span>Figure ‎2‑6: Data model
+for order generation
+
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/DetailedDesignUserMgmt.png" title="Detailed Design User Mgmt" style="width:4.13245in;height:3.17881in" />
+
+<span id="_Toc239848961" class="anchor"></span>Figure ‎2‑7: Data model
 for user management
+
+<img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/LoggingAndHistoryClasses.png" title="Logging and History Classes" style="width:6.4702in;height:3.08609in" />
+
+<span id="_Toc239848962" class="anchor"></span>Figure ‎2‑8: Data model
+for logging and processing history recording
 
 Class Descriptions
 ==================
@@ -405,14 +430,14 @@ Mission Configuration
 The tag names can be chosen according to the processing operational needs and configuration. Examples of name operationally used in existing Processing Facilities are herewith provided:<br />
 <br />
 NRT: near real time orders<br />
-SYSTEMATIC: routine production orders<br />
+SYSTEMA TIC: routine production orders<br />
 REPROCESSING: Batch reprocessing (with new auxiliary files) of previously executed orders<br />
 SUBS: “slice” orders, that is, orders dedicated to extract a sub- portion from a previously generate product</td>
 </tr>
 <tr class="odd">
 <td>productFileTemplate</td>
 <td>String</td>
-<td>Template for the generation of product files, indicating variable parts using Spring Expression Language, e. g. "<em>S5P_${fileClass}_${productClass.missionType}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStartTime)}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStopTime)}_${(new java.text.DecimalFormat(\"00000\")).format(orbit.orbitNumber)}_${parameters.get(\"copernicusCollection\").getParameterValue()}_${configuredProcessor.processor.processorVersion.replaceAll(\"\\.\", \"\")}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(generationTime)}.nc</em>" (based on the Sentinel-5P file naming convention). May be overriden at ProductClass level.</td>
+<td>Template for the generation of product files, indicating variable parts using Spring Expression Language, e. g. "S5P_${fileClass}_${productClass.missionType}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStartTime)}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(sensingStopTime)}_${(new java.text.DecimalFormat(\"00000\")).format(orbit.orbitNumber)}_${parameters.get(\"copernicusCollection\").getParameterValue()}_${configuredProcessor.processor.processorVersion.replaceAll(\"\\.\", \"\")}_${T(java.time.format.DateTimeFormatter).ofPattern(\"uuuuMMdd'T'HHmmss\").withZone(T(java.time.ZoneId).of(\"UTC\")).format(generationTime)}.nc" (based on the Sentinel-5P file naming convention). May be overriden at ProductClass level.</td>
 </tr>
 <tr class="even">
 <td>productRetentionPeriod</td>
@@ -618,7 +643,7 @@ CAUTION: This approach may not work for all missions, esp. if the product type i
 </tbody>
 </table>
 
-<span id="_Toc188982047" class="anchor"></span>Table ‎3‑1: Mission
+<span id="_Toc239848968" class="anchor"></span>Table ‎3‑1: Mission
 configuration class detail
 
 Product Classes, Selection Rules and Products
@@ -634,7 +659,7 @@ Product Classes, Selection Rules and Products
 <tbody>
 <tr class="odd">
 <td>ProductClass</td>
-<td><p>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. Alternatively a ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products).</p>
+<td><p>A class of products pertaining to a specific Mission, e. g. the L2_O3 products of Sentinel-5P. A ProductClass can describe final (deliverable) products as well as intermediate products. For a ProductClass its dependency on base products can be described using SelectionRules. A ProductClass may be composed of other product classes (e. g. the S5P NPP products consist of three separate single-band NPP sub-products), unless it it used as a source product class in any selection rule.</p>
 <table>
 <thead>
 <tr class="header">
@@ -794,16 +819,21 @@ Sources:<br />
 <td>Parameter values to filter the selected products (triple of parameter key, parameter type and parameter value); checked against product parameter values by equality.</td>
 </tr>
 <tr class="even">
+<td>filteredSourceProductType</td>
+<td>String</td>
+<td>Combined filter consisting of source product class and filter conditions in the form &lt;product type&gt;[/&lt;filter key&gt;:&lt;filter value&gt;[,&lt;filter key&gt;:&lt;filter value&gt;]...]</td>
+</tr>
+<tr class="odd">
 <td>isMandatory</td>
 <td>Boolean</td>
 <td>Indicates whether the required source product is mandatory for the production of the target product (level 7 "Mandatory" from Generic IPF Interface Specifications, sec. 4.1.3)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>minimumCoverage</td>
 <td>Short</td>
 <td>Minimum percentage of coverage of the desired validity period for fulfilment of this rule (default 0)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>mode</td>
 <td>String</td>
 <td>Processing mode, for which this selection rule is valid (level 7 "Mode" from Generic IPF Interface Specifications, sec. 4.1.3); the attribute is optional, its values are restricted by the processing modes defined for the mission. If Selection Rules both without a mode and with a specific processing mode exist for a given source product class and configured processor combination, the rule for the specific processing mode prevails.</td>
@@ -888,15 +918,13 @@ Note: For Sentinel-5P only the policies LatestValCover, LatestValIntersect, ValI
 </tr>
 <tr class="even">
 <td>LargestOverlap</td>
-<td><p>This mode gets the file (only one) that satisfies both the following conditions:</p>
-<ul>
-<li><p>covers entirely time interval interval [t0- dt0 , t1 + dt1]</p></li>
-<li><p>has got the largest overlap.</p></li>
-</ul>
-<p>Basically the outcomes of this mode is the same as the following sequence is applied:<br />
+<td>This mode gets the file (only one) that satisfies both the following conditions:<br />
+covers entirely time interval interval [t0- dt0 , t1 + dt1]<br />
+has got the largest overlap.<br />
+Basically the outcomes of this mode is the same as the following sequence is applied:<br />
 Get files with “ValCover” mode<br />
 Among the returned files select the one with the largest overlap.<br />
-If there are several products with the same overlap (e.g. full coverage), the product with the start time that is closest to t0 - dt0 is chosen. Note that in the full coverage case the result is identical to "ValCoverClosest".</p></td>
+If there are several products with the same overlap (e.g. full coverage), the product with the start time that is closest to t0 - dt0 is chosen. Note that in the full coverage case the result is identical to "ValCoverClosest".</td>
 </tr>
 <tr class="odd">
 <td>LargestOverlap85</td>
@@ -920,14 +948,12 @@ If there are several products with the same overlap (e.g. full coverage), the pr
 </tr>
 <tr class="even">
 <td>LatestValCoverClosest</td>
-<td><p>This mode gets the file that:</p>
-<ul>
-<li><p>covers entirely time interval interval [t0 - dt0 , t1 + dt1] and</p></li>
-<li><p>has got the start time closest to t0-dt0.</p></li>
-</ul>
-<p>Basically the outcomes of this mode is the same as the following sequence is applied:<br />
+<td>This mode gets the file that:<br />
+covers entirely time interval interval [t0 - dt0 , t1 + dt1] and<br />
+has got the start time closest to t0-dt0.<br />
+Basically the outcomes of this mode is the same as the following sequence is applied:<br />
 Get files with “ValCover” mode<br />
-Among the returned files select the one with start time closest to t0-dt0.</p></td>
+Among the returned files select the one with start time closest to t0-dt0.</td>
 </tr>
 <tr class="odd">
 <td>LatestValCoverNewestValidity</td>
@@ -964,23 +990,19 @@ Among the returned files select the one with start time closest to t0-dt0.</p></
 <td>Product</td>
 <td><p>An instantiation of a ProductClass for a specific period of time (e. g. one orbit) and of a specific version. It is allowed to generate multiple products for the same ProductClass and time period, since equality of products is defined based on their attribute values.<br />
 <br />
-Products are considered equal if either of the following alternatives holds:</p>
-<ul>
-<li><p>The database IDs are equal (inherited from PersistentObject)</p></li>
-<li><p>The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)</p></li>
-<li><p>All of the following attributes are equal:</p>
-<ul>
-<li><p>Product class</p></li>
-<li><p>Configured processor</p></li>
-<li><p>Sensing start/stop times</p></li>
-<li><p>Processing mode</p></li>
-<li><p>File class</p></li>
-<li><p>Product quality</p></li>
-<li><p>Production type</p></li>
-</ul></li>
-<li><p>All product parameters present in both products (additional parameters on either product will be ignored)</p></li>
-</ul>
-<p>Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
+Products are considered equal if either of the following alternatives holds:<br />
+The database IDs are equal (inherited from PersistentObject)<br />
+The UUIDs are equal or at least one of the UUIDs is null (i.e. they do not have different UUIDs)<br />
+All of the following attributes are equal:<br />
+Product class<br />
+Configured processor<br />
+Sensing start/stop times<br />
+Processing mode<br />
+File class<br />
+Product quality<br />
+Production type<br />
+All product parameters present in both products (additional parameters on either product will be ignored)<br />
+Note that the generation time is not considered relevant for product equality, because two processings with the same set of attributes as listed above are expected to produce the same output.<br />
 <br />
 If a product is associated to an orbit, its validity period may still differ from the orbit times, but its validity end time must not extend further than into the following orbit (e. g. a near-realtime time slice beginning in one orbit, but also including some data from the subsequent orbit).</p>
 <table>
@@ -1255,7 +1277,7 @@ If a product is associated to an orbit, its validity period may still differ fro
 </tbody>
 </table>
 
-<span id="_Toc188982048" class="anchor"></span>Table ‎3‑2: Product
+<span id="_Toc239848969" class="anchor"></span>Table ‎3‑2: Product
 class, selection rule and product class detail
 
 Processor Classes, Versions and Configurations
@@ -1476,7 +1498,7 @@ Note that this does not make the "Processing_Mode" dynamic parameter obsolete: S
 </table></td>
 </tr>
 <tr class="even">
-<td>InputFile</td>
+<td>ConfigurationInputFile</td>
 <td><p>Input files for inclusion in generated Job Order Files; these files will be stored in the Storage Manager and provided from there, if they have the file name type "Physical".</p>
 <table>
 <thead>
@@ -1537,7 +1559,7 @@ Note that this does not make the "Processing_Mode" dynamic parameter obsolete: S
 </tr>
 <tr class="even">
 <td>Workflow</td>
-<td><p>A Workflow is a template for a processing order. For On-demand processing it allows to select a suitable ConfiguredProcessor based on a given input product type (and possibly also an output product type). For Systematic Production it supports automatic generation of processing orders based on incoming lower-level products. Within a given mission, the combination of workflow name and version must be unique.<br />
+<td><p>A Workflow is a template for a processing order. The class supports on-demand processing using ESA's ODPRIP interface. It allows to select a suitable ConfiguredProcessor based on a given input product type (and possibly also an output product type). Within a given mission, the combination of workflow name and version must be unique.<br />
 <br />
 This class must not be confused with the generic concept of a "workflow" in the sense of chained processing steps, since such a concept does not exist in prosEO. The class name is derived from ESA's On-Demand Production Interface Delivery Point (ODPRIP) API.</p>
 <table>
@@ -1555,46 +1577,6 @@ This class must not be confused with the generic concept of a "workflow" in the 
 <td>Textual description of the workflow, including details of the processor version and configuration applicable; default value is an empty string.</td>
 </tr>
 <tr class="even">
-<td>enabled</td>
-<td>boolean</td>
-<td>Flag indicating whether this workflow is available for use (disabled workflows are not visible on the ODIP)</td>
-</tr>
-<tr class="odd">
-<td>name</td>
-<td>String</td>
-<td>A short name for the workflow</td>
-</tr>
-<tr class="even">
-<td>outputFileClass</td>
-<td>String</td>
-<td>The file class of the generated output products (from the list of allowed file classes agreed for the mission)</td>
-</tr>
-<tr class="odd">
-<td>outputParameters</td>
-<td>Parameter</td>
-<td>Parameters to set for the generated products</td>
-</tr>
-<tr class="even">
-<td>processingMode</td>
-<td>String</td>
-<td>The processing mode to run the processor(s) in (one of the modes specified for the mission)</td>
-</tr>
-<tr class="odd">
-<td>sliceDuration</td>
-<td>Duration</td>
-<td>Duration of a time slice for slicing type TIME_SLICE</td>
-</tr>
-<tr class="even">
-<td>sliceOverlap</td>
-<td>Duration</td>
-<td>Overlap between adjacent time slices, half of the overlap is added at each end of the slice time interval</td>
-</tr>
-<tr class="odd">
-<td>slicingType</td>
-<td>OrderSlicingType</td>
-<td>Method for slicing the orbit time interval into jobs for product generation (default "NONE" for automatically generated orders)</td>
-</tr>
-<tr class="even">
 <td>uuid</td>
 <td>UUID</td>
 <td>The unique identifier of the workflow</td>
@@ -1609,7 +1591,13 @@ This class must not be confused with the generic concept of a "workflow" in the 
 </tr>
 <tr class="odd">
 <td>WorkflowOption</td>
-<td><p>Description of possible options, which can be set as "Dynamic Processing Parameters" in Job Orders created using the embedding Workflow</p>
+<td><p>Description of possible options, which can be set as "Dynamic Processing Parameters" in Job Orders created using the embedding Workflow. The "parameterType" of the dynamic processing parameter will be derived from the workflow option's "type" parameter as follows:<br />
+<br />
+"string" --&gt; "STRING"<br />
+"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"<br />
+"datenumber" --&gt; "INTEGER"<br />
+<br />
+Note that this mapping will be reversed when creating the final Job Order file.</p>
 <table>
 <thead>
 <tr class="header">
@@ -1676,7 +1664,7 @@ This class must not be confused with the generic concept of a "workflow" in the 
 </tbody>
 </table>
 
-<span id="_Toc188982049" class="anchor"></span>Table ‎3‑3: Processor
+<span id="_Toc239848970" class="anchor"></span>Table ‎3‑3: Processor
 class, version and configuration class detail (for InputFIlter and
 ClassOutputParameter see sec. ‎3.5)
 
@@ -1709,125 +1697,146 @@ Order Entry and Job Generation
 <td>Date and time when the output product(s) was/were available for download from the (OD)PRIP (mandatory for ProcessingOrders created via the ODIP, once they are in state "COMPLETED"; "CompletedDate" in ODPRIP ICD)</td>
 </tr>
 <tr class="even">
-<td>dynamicProcessingParameters</td>
-<td>Parameter</td>
-<td><p>Processing option settings (for on-demand processing called "WorkflowOptions" in the ICD); these options will be passed to the data processors in the "Dynamic Processing Parameter" section of the Job Order file.<br />
-<br />
-If derived from a WorkflowOptions object, then the "Type" value given in that object will be mapped to parameterType as follows (this mapping will be reversed when creating the Job Order file):</p>
-<ul>
-<li><p>"string" --&gt; "STRING"</p></li>
-<li><p>"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"</p></li>
-<li><p>"datenumber" --&gt; "INTEGER"</p></li>
-</ul></td>
+<td>autoClose</td>
+<td>boolean</td>
+<td>If set, the order will be closed immediately after successful completion.</td>
 </tr>
 <tr class="odd">
+<td>autoRelease</td>
+<td>boolean</td>
+<td>If set the processing order will be released automatically either immediately after planning or when its executionTime is reached, whichever comes later.</td>
+</tr>
+<tr class="even">
+<td>closingTime</td>
+<td>Instant</td>
+<td>The date and time of the "order close" operation</td>
+</tr>
+<tr class="odd">
+<td>dynamicProcessingParameters</td>
+<td>Parameter</td>
+<td>Processing option settings (for on-demand processing called "WorkflowOptions" in the ICD); these options will be passed to the data processors in the "Dynamic Processing Parameter" section of the Job Order file.<br />
+<br />
+If derived from a WorkflowOptions object, then the "Type" value given in that object will be mapped to parameterType as follows (this mapping will be reversed when creating the Job Order file):<br />
+"string" --&gt; "STRING"<br />
+"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"<br />
+"datenumber" --&gt; "INTEGER"</td>
+</tr>
+<tr class="even">
 <td>estimatedCompletionTime</td>
 <td>Instant</td>
 <td>Estimated date and time when the output product(s) will be available for download from the (OD)PRIP (mandatory for ProcessingOrders created via the ODIP; "EstimatedDate" in ODPRIP ICD)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>evictionTime</td>
 <td>Instant</td>
 <td>Time for automatic order deletion, if an orderRetentionPeriod is set for the mission and the productionType is SYSTEMATIC_PRODUCTION.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>executionTime</td>
 <td>Instant</td>
-<td>Expected execution time (optional, used for scheduling)</td>
+<td>Expected execution time (optional, used for scheduling); if set, the order will not be released before this date and time is reached</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>hasFailedJobSteps</td>
 <td>Boolean</td>
 <td>Indicates whether at least one of the job steps for this order is in state FAILED</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>identifier</td>
 <td>String</td>
 <td>User-defined order identifier (unique within the mission)</td>
 </tr>
+<tr class="odd">
+<td>inputDataTimeoutPeriod</td>
+<td>Duration</td>
+<td>If set, the order will fail or will automatically be started regardless of input data availability, when the given duration after the release time has elapsed. Start or failure are determined by the setting of onInputDataTimeoutFail.</td>
+</tr>
 <tr class="even">
+<td>onInputDataTimeoutFail</td>
+<td>boolean</td>
+<td>If true (the default setting) and inputDataTimeoutPeriod is set, the order will fail when the timeout period after the release time is expired and the input data is not complete; if false, the order will then be started regardless of the availability of its input data.</td>
+</tr>
+<tr class="odd">
 <td>orderSource</td>
 <td>OrderSource</td>
 <td>Source application for the processing order</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>orderState</td>
 <td>OrderState</td>
 <td>State of the processing order</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>outputFileClass</td>
 <td>String</td>
 <td>The file class of the generated output products (from the list of allowed file classes agreed for the mission)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>outputParameters</td>
 <td>Parameter</td>
-<td>Parameters to set for the generated products.<br />
-<br />
-Note: For Sentinel-5P at least the parameters "copernicusCollection" and "revision" are required</td>
+<td>Parameters to set for the generated products.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>priority</td>
 <td>Integer</td>
 <td>Priority of the ProcessingOrder (lower number means lower priority; value range 1..100 is defined for the ODIP, but other values are allowed outside On-Demand Production, including negative numbers). Default value is 50.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>processingMode</td>
 <td>String</td>
 <td>The processing mode to run the processor(s) in (one of the modes specified for the mission)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>productionType</td>
 <td>ProductionType</td>
 <td>Production type context, in which the order is running</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>productRetentionPeriod</td>
 <td>Duration</td>
 <td>Period between product generation time and product eviction time for all products generated by job steps of this processing order (not just those of the output product classes). If the eviction period is not set, it will be taken from the mission default value; if that is not present either, no eviction time will be computed for the products.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>releaseTime</td>
 <td>Instant</td>
 <td>Date and time at which the releasing of the ProcessingOrder was completed (used during priority calculation by the Production Planner)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>sliceDuration</td>
 <td>Duration</td>
 <td>Duration of a time slice for slicing type TIME_SLICE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>sliceOverlap</td>
 <td>Duration</td>
 <td>Overlap between adjacent time slices, half of the overlap is added at each end of the slice time interval.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>slicingType</td>
 <td>OrderSlicingType</td>
 <td>Method for slicing the orbit time interval into jobs for product generation</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>startTime</td>
 <td>Instant</td>
 <td>The start time of the time interval to process. If a range of orbit numbers is given, this time is set to the earliest start time of the selected orbits.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>stateMessage</td>
 <td>String</td>
 <td>Explanatory message describing the reason for the latest state change ("StatusMessage" in ODPRIP ICD), mandatory for ProcessingOrders created via the ODIP</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>stopTime</td>
 <td>Instant</td>
 <td>The end time of the time interval to process. If a range of orbit numbers is given, this time is set to the latest stop time of the selected orbits.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>submissionTime</td>
 <td>Instant</td>
 <td>Date and time at which the ProcessingOrder was received (mandatory for ProcessingOrders created via the ODIP; "SubmissionDate" in ODPRIP ICD)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>uuid</td>
 <td>UUID</td>
 <td>The universally unique identifier (UUID) for this order</td>
@@ -1941,20 +1950,19 @@ At least either the input file name or the sensing time interval must be specifi
 </tr>
 <tr class="even">
 <td>OrderState</td>
-<td><p>Possible states for a processing order; recommended state transitions:</p>
-<ul>
-<li><p>INITIAL -&gt; APPROVED: Customer approved order parameters and/or committed budget</p></li>
-<li><p>APPROVED -&gt; PLANNED: Jobs for the processing order have been generated</p></li>
-<li><p>APPROVED/PLANNED -&gt; INITIAL: Reset order to initial state, deleting all existing jobs and job steps</p></li>
-<li><p>PLANNED -&gt; RELEASED: The order is released for running as planned</p></li>
-<li><p>RELEASED -&gt; RUNNING: The first jobs have started, further jobs can be started</p></li>
-<li><p>RUNNING -&gt; SUSPENDING: Order execution halted, no further jobs will be started (started jobs will be completed, if they are not halted themselves)</p></li>
-<li><p>SUSPENDING -&gt; PLANNED: All jobs for the order are either completed or halted (after suspending the order)</p></li>
-<li><p>RUNNING -&gt; COMPLETED: All jobs have been completed successfully</p></li>
-<li><p>RUNNING -&gt; FAILED: All jobs have been completed, but at least one of them failed</p></li>
-<li><p>PLANNED -&gt; FAILED: The order was cancelled by the operator</p></li>
-<li><p>COMPLETED/FAILED -&gt;; CLOSED: Delivery/failure has been acknowledged by customer and/or order fee has been paid</p></li>
-</ul>
+<td><p>Possible states for a processing order; recommended state transitions:<br />
+<br />
+INITIAL -&gt; APPROVED: Customer approved order parameters and/or committed budget<br />
+APPROVED -&gt; PLANNED: Jobs for the processing order have been generated<br />
+APPROVED/PLANNED -&gt; INITIAL: Reset order to initial state, deleting all existing jobs and job steps<br />
+PLANNED -&gt; RELEASED: The order is released for running as planned<br />
+RELEASED -&gt; RUNNING: The first jobs have started, further jobs can be started<br />
+RUNNING -&gt; SUSPENDING: Order execution halted, no further jobs will be started (started jobs will be completed, if they are not halted themselves)<br />
+SUSPENDING -&gt; PLANNED: All jobs for the order are either completed or halted (after suspending the order)<br />
+RUNNING -&gt; COMPLETED: All jobs have been completed successfully<br />
+RUNNING -&gt; FAILED: All jobs have been completed, but at least one of them failed<br />
+PLANNED -&gt; FAILED: The order was cancelled by the operator<br />
+COMPLETED/FAILED -&gt;; CLOSED: Delivery/failure has been acknowledged by customer and/or order fee has been paid</p>
 <table>
 <thead>
 <tr class="header">
@@ -2012,7 +2020,7 @@ At least either the input file name or the sensing time interval must be specifi
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" style="width:4.80556in;height:5.06102in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/OrderStateStateMachineDiagram.png" title="OrderState State Machine Diagram" style="width:4.80132in;height:5.05055in" /></td>
 </tr>
 <tr class="even">
 <td>OrderSlicingType</td>
@@ -2141,7 +2149,7 @@ Note: As a future extension a selection by geographical area in addition to or i
 </tr>
 <tr class="odd">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" style="width:4.80556in;height:3.83892in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStateStateMachineDiagram.png" title="JobState State Machine Diagram" style="width:4.80132in;height:3.83016in" /></td>
 </tr>
 <tr class="even">
 <td>JobStep</td>
@@ -2262,7 +2270,7 @@ Note: As a future extension a selection by geographical area in addition to or i
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.png" title="JobStepState State Machine Diagram" style="width:4.80556in;height:3.39703in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/JobStepStateStateMachineDiagram.pngpng" title="JobStepState State Machine Diagram" style="width:4.80132in;height:3.3909in" /></td>
 </tr>
 <tr class="odd">
 <td>ProductQuery</td>
@@ -2386,15 +2394,13 @@ Note: As a future extension a selection by geographical area in addition to or i
 </tr>
 <tr class="odd">
 <td>FacilityState</td>
-<td><p>For the user as well as for planning and product access purposes it is important to know, whether a processing facility is operational or not. To this end the enumeration FacilityState provides the following values:</p>
-<ul>
-<li><p>DISABLED</p></li>
-<li><p>STOPPED</p></li>
-<li><p>STARTING</p></li>
-<li><p>RUNNING</p></li>
-<li><p>STOPPING</p></li>
-</ul>
-<p>Allowed state transitions are DISABLED &lt;--&gt; STOPPED --&gt; STARTING --&gt; RUNNING --&gt; STOPPING --&gt; STOPPED.<br />
+<td><p>For the user as well as for planning and product access purposes it is important to know, whether a processing facility is operational or not. To this end the enumeration FacilityState provides the following values:<br />
+DISABLED<br />
+STOPPED<br />
+STARTING<br />
+RUNNING<br />
+STOPPING<br />
+Allowed state transitions are DISABLED &lt;--&gt; STOPPED --&gt; STARTING --&gt; RUNNING --&gt; STOPPING --&gt; STOPPED.<br />
 Justification: Processing facilities may be taken down for maintenance, and processing facilities may be defined before they actually become available in the Cloud. Introducing a facility state prevents failing requests to unavailable facilities and creates transparency for the user.</p>
 <table>
 <thead>
@@ -2429,13 +2435,278 @@ Justification: Processing facilities may be taken down for maintenance, and proc
 </tr>
 <tr class="even">
 <td></td>
-<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" style="width:4.80556in;height:2.78253in" /></td>
+<td><img src="https://raw.githubusercontent.com/dlr-eoc/prosEO/master/src/images/FacilityStateStateMachineDiagram.png" title="FacilityState State Machine Diagram" style="width:4.80132in;height:2.7737in" /></td>
 </tr>
 </tbody>
 </table>
 
-<span id="_Toc188982050" class="anchor"></span>Table ‎3‑4: Order entry
+<span id="_Toc239848971" class="anchor"></span>Table ‎3‑4: Order entry
 and job generation class detail
+
+Automatic Order Generation
+--------------------------
+
+<table>
+<thead>
+<tr class="header">
+<th><strong>Entity (Class)</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OrderTemplateBase</td>
+<td><p>Abstract base class for classes serving as template for the generation of processing orders. This base class defines common attributes for its subclasses.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>enabled</td>
+<td>boolean</td>
+<td>Flag indicating whether this workflow is available for use (disabled templates cannot be used for order generation)</td>
+</tr>
+<tr class="even">
+<td>name</td>
+<td>String</td>
+<td>A short name for the workflow</td>
+</tr>
+<tr class="odd">
+<td>outputFileClass</td>
+<td>String</td>
+<td>The file class of the generated output products (from the list of allowed file classes agreed for the mission)</td>
+</tr>
+<tr class="even">
+<td>outputParameters</td>
+<td>Parameter</td>
+<td>Parameters to set for the generated products</td>
+</tr>
+<tr class="odd">
+<td>priority</td>
+<td>Integer</td>
+<td>The priority to set for processing orders generated from this workflow (higher value indicates higher priority, default 50).</td>
+</tr>
+<tr class="even">
+<td>processingMode</td>
+<td>String</td>
+<td>The processing mode to run the processor(s) in (one of the modes specified for the mission)</td>
+</tr>
+<tr class="odd">
+<td>sliceDuration</td>
+<td>Duration</td>
+<td>Duration of a time slice for slicing type TIME_SLICE</td>
+</tr>
+<tr class="even">
+<td>sliceOverlap</td>
+<td>Duration</td>
+<td>Overlap between adjacent time slices, half of the overlap is added at each end of the slice time interval</td>
+</tr>
+<tr class="odd">
+<td>slicingType</td>
+<td>OrderSlicingType</td>
+<td>Method for slicing the orbit time interval into jobs for product generation (default "NONE" for automatically generated orders)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>OrderTemplate</td>
+<td><p>This class aims at simplifying the generation of processing orders, either for automatic generation due to an OrderTrigger firing, or for manual generation, e. g. from the GUI or CLI. The template specifies values for various attributes to be set in a ProcessingOrder.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>autoClose</td>
+<td>boolean</td>
+<td>If set, the order will be closed immediately after successful completion.</td>
+</tr>
+<tr class="even">
+<td>autoGenerateSteps</td>
+<td>ThreeValueBool</td>
+<td>Indicates whether automatic job step derivation is done. If attribute is not set (null), the default as configured for the Production Planner will be used.</td>
+</tr>
+<tr class="odd">
+<td>autoRelease</td>
+<td>boolean</td>
+<td>If set the processing order will be released automatically either immediately after planning or when its executionTime is reached, whichever comes later.</td>
+</tr>
+<tr class="even">
+<td>dynamicProcessingParameters</td>
+<td>Parameter</td>
+<td>Processing option settings; these options will be passed to the data processors in the "Dynamic Processing Parameter" section of the Job Order file.</td>
+</tr>
+<tr class="odd">
+<td>inputDataTimeoutPeriod</td>
+<td>Duration</td>
+<td>If set, the order will fail or will automatically be started regardless of input data availability, when the given duration after the release time has elapsed. Start or failure are determined by the setting of onInputDataTimeoutFail.</td>
+</tr>
+<tr class="even">
+<td>onInputDataTimeoutFail</td>
+<td>boolean</td>
+<td>If true (the default setting) and inputDataTimeoutPeriod is set, the order will fail when the timeout period after the release time is expired and the input data is not complete; if false, the order will then be started regardless of the availability of its input data.</td>
+</tr>
+<tr class="odd">
+<td>productionType</td>
+<td>ProductionType</td>
+<td>Production type context, in which the order is running</td>
+</tr>
+<tr class="even">
+<td>productRetentionPeriod</td>
+<td>Duration</td>
+<td>Period between product generation time and product eviction time for all products generated by job steps of this processing order (not just those of the output product classes). If the eviction period is not set, it will be taken from the mission default value; if that is not present either, no eviction time will be computed for the products.</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>Workflow</td>
+<td><p>A Workflow is a template for a processing order. The class supports on-demand processing using ESA's ODPRIP interface. It allows to select a suitable ConfiguredProcessor based on a given input product type (and possibly also an output product type). Within a given mission, the combination of workflow name and version must be unique.<br />
+<br />
+This class must not be confused with the generic concept of a "workflow" in the sense of chained processing steps, since such a concept does not exist in prosEO. The class name is derived from ESA's On-Demand Production Interface Delivery Point (ODPRIP) API.</p>
+<p>See section ‎3.4</p></td>
+</tr>
+<tr class="even">
+<td>WorkflowOption</td>
+<td><p>Description of possible options, which can be set as "Dynamic Processing Parameters" in Job Orders created using the embedding Workflow. The "parameterType" of the dynamic processing parameter will be derived from the workflow option's "type" parameter as follows:<br />
+<br />
+"string" --&gt; "STRING"<br />
+"number" --&gt; if parameterValue is a valid integer then "INTEGER" else "DOUBLE"<br />
+"datenumber" --&gt; "INTEGER"<br />
+<br />
+Note that this mapping will be reversed when creating the final Job Order file.</p>
+<p>See section ‎3.4</p></td>
+</tr>
+<tr class="odd">
+<td>OrderTrigger</td>
+<td><p>Base class for all order generation triggers</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>enabled</td>
+<td>boolean</td>
+<td>Flag indicating whether this trigger can fire</td>
+</tr>
+<tr class="even">
+<td>executionDelay</td>
+<td>Duration</td>
+<td>Delay between order generation time (= trigger firing time) and earliest order execution (release) time; default 0</td>
+</tr>
+<tr class="odd">
+<td>name</td>
+<td>String</td>
+<td>An identifier for the trigger (unique within the mission)</td>
+</tr>
+<tr class="even">
+<td>priority</td>
+<td>Integer</td>
+<td>Priority to be set for generated processing orders; if set, overrides priority of associated workflow</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>TimerOrderTrigger</td>
+<td><p>Base class for triggers which fire upon reaching a certain point in time</p>
+<p>No attributes.</p></td>
+</tr>
+<tr class="odd">
+<td>TimeIntervalOrderTrigger</td>
+<td><p>A trigger that fires in certain time intervals.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nextTriggerTime</td>
+<td>Instant</td>
+<td>The next date and time, at which the trigger is expected to fire (default setting is trigger creation time + triggerInterval)</td>
+</tr>
+<tr class="even">
+<td>triggerInterval</td>
+<td>Duration</td>
+<td>The interval between two firings of the trigger</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>CalendarOrderTrigger</td>
+<td><p>A cron-style trigger, which is tied to specific times of day/week/month.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cronExpression</td>
+<td>String</td>
+<td>A cron-style expression to schedule trigger firing</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>OrbitOrderTrigger</td>
+<td><p>Trigger for the generation of processing orders per spacecraft orbit</p>
+<p>No attributes; references Spacecraft and Orbit.</p></td>
+</tr>
+<tr class="even">
+<td>DatatakeOrderTrigger</td>
+<td><p>Trigger to create a processing order for an expected datatake.</p>
+<p>This trigger class is not yet fully implemented (modelling of datatakes in prosEO is still missing).</p></td>
+</tr>
+<tr class="odd">
+<td>DataDrivenOrderTrigger</td>
+<td><p>A trigger that fires upon ingestion of a product fulfilling certain criteria (match of product class, file class [if set] and/or processing mode [if set]); trigger events may be sent by the Ingestor or by Monitors for non-prosEO pickup points (local or remote)</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>parametersToCopy</td>
+<td>String</td>
+<td>Set of keys for the trigger product parameters, which shall be copied to the output product(s) of the generated processing order; a single entry "*" means "copy all parameters"</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+</tbody>
+</table>
+
+<span id="_Toc239848972" class="anchor"></span>Table ‎3‑5: Order
+generation class detail
 
 User Management
 ---------------
@@ -2727,5 +2998,513 @@ In Spring Security, the user role values are prefixed with "ROLE_" to create aut
 </tbody>
 </table>
 
-<span id="_Toc188982051" class="anchor"></span>Table ‎3‑5: User
+<span id="_Toc239848973" class="anchor"></span>Table ‎3‑6: User
 management class detail
+
+Logging and History Recording
+-----------------------------
+
+<table>
+<thead>
+<tr class="header">
+<th><strong>Entity (Class)</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ProcessingOrderHistory</td>
+<td><p>A history entry for logging the processing times of a production order</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>completionTime</td>
+<td>Instant</td>
+<td>Date and time at which the ProcessingOrder was completed (successfully or not)</td>
+</tr>
+<tr class="even">
+<td>creationTime</td>
+<td>Instant</td>
+<td>Date and time at which the ProcessingOrder was created</td>
+</tr>
+<tr class="odd">
+<td>deletionTime</td>
+<td>Instant</td>
+<td>Date and time at which the ProcessingOrder was deleted</td>
+</tr>
+<tr class="even">
+<td>identifier</td>
+<td>String</td>
+<td>User-defined order identifier (unique within the mission)</td>
+</tr>
+<tr class="odd">
+<td>missionCode</td>
+<td>String</td>
+<td>Mission, to which the processing order belongs</td>
+</tr>
+<tr class="even">
+<td>orderState</td>
+<td>OrderState</td>
+<td>Latest state of the processing order</td>
+</tr>
+<tr class="odd">
+<td>productTypes</td>
+<td>String</td>
+<td>The output product types produced</td>
+</tr>
+<tr class="even">
+<td>releaseTime</td>
+<td>Instant</td>
+<td>Date and time at which the ProcessingOrder was released</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>DownloadHistory</td>
+<td><p>History of product downloads; while originially bound to a ProductFile, the entry persists even after deletion of the ProductFile to give a full history of the Product downloads</p>
+<p>See section ‎3.3</p></td>
+</tr>
+<tr class="odd">
+<td>MonOrderProgress</td>
+<td><p>Progress state of a processing order for a given point in time</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>allJobSteps</td>
+<td>int</td>
+<td>Count of all job steps</td>
+</tr>
+<tr class="even">
+<td>completedJobSteps</td>
+<td>int</td>
+<td>Count of completed job steps</td>
+</tr>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>Order observation timestamp</td>
+</tr>
+<tr class="even">
+<td>failedJobSteps</td>
+<td>int</td>
+<td>Count of failed job steps</td>
+</tr>
+<tr class="odd">
+<td>finishedJobSteps</td>
+<td>int</td>
+<td>Count of finished job steps (failed + completed)</td>
+</tr>
+<tr class="even">
+<td>monOrderState</td>
+<td>String</td>
+<td>The current order state</td>
+</tr>
+<tr class="odd">
+<td>runningJobSteps</td>
+<td>int</td>
+<td>Count of running job steps</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MonProductProduction</td>
+<td><p>Abstract superclass for all entities monitoring product generation performance for a given period of time per production type (systematic/on-demand/reprocessing)</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>count</td>
+<td>int</td>
+<td>The number of products generated</td>
+</tr>
+<tr class="even">
+<td>datetime</td>
+<td>Instant</td>
+<td>The observation time period</td>
+</tr>
+<tr class="odd">
+<td>fileSize</td>
+<td>long</td>
+<td>The aggregated file sizes</td>
+</tr>
+<tr class="even">
+<td>productionLatencyAvg</td>
+<td>int</td>
+<td>Average latency since raw data availability at ground station (in seconds)</td>
+</tr>
+<tr class="odd">
+<td>productionLatencyMax</td>
+<td>int</td>
+<td>Maximum latency since raw data availability at ground station (in seconds)</td>
+</tr>
+<tr class="even">
+<td>productionLatencyMin</td>
+<td>int</td>
+<td>Minimum latency since raw data availability at ground station (in seconds)</td>
+</tr>
+<tr class="odd">
+<td>productionType</td>
+<td>String</td>
+<td>The production type, for which the data has been aggregated</td>
+</tr>
+<tr class="even">
+<td>totalLatencyAvg</td>
+<td>int</td>
+<td>Average total latency since sensing stop time (in seconds)</td>
+</tr>
+<tr class="odd">
+<td>totalLatencyMax</td>
+<td>int</td>
+<td>Maximum total latency since sensing stop time (in seconds)</td>
+</tr>
+<tr class="even">
+<td>totalLatencyMin</td>
+<td>int</td>
+<td>Minimum total latency since sensing stop time (in seconds)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MonProductProductionHour</td>
+<td>Product generation performance per hour per production type (systematic/on-demand/reprocessing)</td>
+</tr>
+<tr class="even">
+<td>MonProductProductionDay</td>
+<td>Product generation performance per calendar day per production type (systematic/on-demand/reprocessing)</td>
+</tr>
+<tr class="odd">
+<td>MonProductProductionMonth</td>
+<td>Product generation performance per calendar month per production type (systematic/on-demand/reprocessing)</td>
+</tr>
+<tr class="even">
+<td>MonService</td>
+<td><p>prosEO service defined by a caption and an ID</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>name</td>
+<td>String</td>
+<td>The service caption</td>
+</tr>
+<tr class="even">
+<td>nameId</td>
+<td>String</td>
+<td>The service name ID</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MonExtServiceStateOperation</td>
+<td><p>The state of an external service at a given point in time</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The point in time for the state determination</td>
+</tr>
+<tr class="even">
+<td>monServiceState</td>
+<td>MonServiceState</td>
+<td>The state of the service</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MonServiceStateOperationDay</td>
+<td><p>The percentage of uptime of a prosEO service for a given calendar day</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The time period in question</td>
+</tr>
+<tr class="even">
+<td>upTime</td>
+<td>double</td>
+<td>The service uptime (in percent)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MonServiceStateOperationMonth</td>
+<td><p>The percentage of uptime of a prosEO service for a given calendar month</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The time period in question</td>
+</tr>
+<tr class="even">
+<td>upTime</td>
+<td>double</td>
+<td>The service uptime (in percent)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MonExtService</td>
+<td><p>External service defined by a caption and an ID</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>name</td>
+<td>String</td>
+<td>The service caption</td>
+</tr>
+<tr class="even">
+<td>nameId</td>
+<td>String</td>
+<td>The service name ID</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MonExtServiceStateOperation</td>
+<td><p>The state of an external service at a given point in time</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The point in time for the state determination</td>
+</tr>
+<tr class="even">
+<td>monServiceState</td>
+<td>MonServiceState</td>
+<td>The state of the service</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MonExtServiceStateOperationDay</td>
+<td><p>The percentage of uptime of an external service for a given calendar day</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The time period in question</td>
+</tr>
+<tr class="even">
+<td>upTime</td>
+<td>double</td>
+<td>The service uptime (in percent)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MonExtServiceStateOperationMonth</td>
+<td><p>The percentage of uptime of an external service for a given calendar month</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>datetime</td>
+<td>Instant</td>
+<td>The time period in question</td>
+</tr>
+<tr class="even">
+<td>upTime</td>
+<td>double</td>
+<td>The service uptime (in percent)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MonServiceState</td>
+<td><p>A service state identified by its name (used for database-based configuration of service monitoring)</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>name</td>
+<td>String</td>
+<td>The order state name</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>ApiMetrics</td>
+<td><p>Collect production metrics</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Type</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>count</td>
+<td>long</td>
+<td>Counter value at reporting timestamp (mandatory if metrictype is COUNTER)</td>
+</tr>
+<tr class="even">
+<td>gauge</td>
+<td>String</td>
+<td>Gauge value at reporting timestamp (mandatory if metrictype is GAUGE)</td>
+</tr>
+<tr class="odd">
+<td>metrictype</td>
+<td>MetricType</td>
+<td>Type of the metric (gauge or counter)</td>
+</tr>
+<tr class="even">
+<td>name</td>
+<td>String</td>
+<td>The metric name (e.g. &lt;productionType&gt;.&lt;platformShortName&gt;.&lt;platformSerialIdentifier&gt;.size)</td>
+</tr>
+<tr class="odd">
+<td>timestamp</td>
+<td>Instant</td>
+<td>Date/time of metric reporting. Time is in UTC in the format YYYY-MM-DDThh:mm:ss.sssZ<br />
+For daily entries it is in the format YYYY-MM-DDT00:00:00.000Z,<br />
+and for monthly entries it is in the format YYYY-MM-01T00:00:00.000Z</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="even">
+<td>MetricType</td>
+<td><p>Metric type to use for a Production Metrics</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Attribute</em></th>
+<th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COUNTER</td>
+<td>Cumulative amount of metric</td>
+</tr>
+<tr class="even">
+<td>GAUGE</td>
+<td>String representation of metric (normally duration in seconds)</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<tr class="odd">
+<td>MetricsCycleBase</td>
+<td><p>This abstract class contains the base functionality to call the metrics function cyclic.</p>
+<p>No attributes.</p></td>
+</tr>
+<tr class="even">
+<td>Metrics10Minutes</td>
+<td><p>This class calls the metric functions in 10 minute cycle</p>
+<p>No attributes.</p></td>
+</tr>
+<tr class="odd">
+<td>MetricsHourly</td>
+<td><p>This class calls the metric functions in hourly cycle</p>
+<p>No attributes.</p></td>
+</tr>
+<tr class="even">
+<td>Metrics</td>
+<td><p>This class contains the functions to calculate each metric</p>
+<p>No attributes.</p></td>
+</tr>
+</tbody>
+</table>
+
+<span id="_Toc239848974" class="anchor"></span>Table ‎3‑7: Logging and
+history recording class detail
