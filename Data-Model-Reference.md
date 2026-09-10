@@ -722,7 +722,7 @@ Note: If the processing level is not set, products of this product class will no
 <td>ProcessingLevel</td>
 <td><p>Processing level, usually indicating the number of processing steps required to create a product of this class from unprocessed ("level 0") data. The enumeration values have been derived from a number of sources (listed below).<br />
 <br />
-Justification: Informational attribute requested in ESA's Sentinel-5P Product Unit Definition and Metadata ICD (ESA-EOPG-EOPGC-SP-4, issue 1.4; a similar attribute will probably be requested for other Sentinel missions). In the framework of the Sentinel missions at least the following processing levels are used: L0, L1, L1A, L1B, L1C, L2, L2A, L2C. Processing of L3 products is planned for Sentinel-5P.<br />
+Justification: Informational attribute requested in ESA's Sentinel-5P Product Unit Definition and Metadata ICD (ESA-EOPG-EOPGC-SP-4; a similar attribute will probably be requested for other Sentinel missions). In the framework of the Sentinel missions at least the following processing levels are used: L0, L1, L1A, L1B, L1C, L2, L2A, L2C. Processing of L3 products is planned for Sentinel-5P.<br />
 <br />
 Sources:<br />
 [1] https://science.nasa.gov/earth-science/earth-science-data/data-processing-levels-for-eosdis-data-products/<br />
@@ -1102,7 +1102,7 @@ If a product is associated to an orbit, its validity period may still differ fro
 </tr>
 <tr class="even">
 <td>ProductionType</td>
-<td><p>Production context for the generation of a product (from the ESA PRIP API specification, ESA-EOPG-EOPGC-IF-3, issue 1.4, sec. 3.2)</p>
+<td><p>Production context for the generation of a product (from the ESA PRIP API specification, ESA-EOPG-EOPGC-IF-3, sec. 3.2)</p>
 <table>
 <thead>
 <tr class="header">
