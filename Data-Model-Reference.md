@@ -11,9 +11,11 @@ Table of Content
 3. [Product Classes, Selection Rules and Products](#product-classes-selection-rules-and-products)
 4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
 5. [Order Entry and Job Generation](#order-entry-and-job-generation)
-6. [User Management](#user-management)
+6. [Automatic Order Generation](#automatic-order-generation)
+7. [User Management](#user-management)
+8. [Logging and History Recording](#logging-and-history-recording)
 
-Last updated: 2025-01-28 (document version 1.7, valid for prosEO V1.1.0)
+Last updated: 2026-09-09 (document version 2.0, valid for prosEO V2.2.0)
 
 
 Data Model Overview
