@@ -8,24 +8,7 @@ Table of Content
 [Class Descriptions](#class-descriptions)
 1. [General Classes](#general-classes)
 2. [Mission Configuration](#mission-configuration)
-3. [Product Classes, Selection Rules Table of Content
-----------------
-
-[Data Model Overview](#data-model-overview)
-1. [General Approach](#general-approach)
-2. [Data Model Aspects](#data-model-aspects)
-
-[Class Descriptions](#class-descriptions)
-1. [General Classes](#general-classes)
-2. [Mission Configuration](#mission-configuration)
 3. [Product Classes, Selection Rules and Products](#product-classes-selection-rules-and-products)
-4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
-5. [Order Entry and Job Generation](#order-entry-and-job-generation)
-6. [Automatic Order Generation](#automatic-order-generation)
-7. [User Management](#user-management)
-8. [Logging and History Recording](#logging-and-history-recording)
-
-Last updated: 2026-09-09 (document version 2.0, valid for prosEO V2.2.0)and Products](#product-classes-selection-rules-and-products)
 4. [Processor Classes, Versions and Configurations](#processor-classes-versions-and-configurations)
 5. [Order Entry and Job Generation](#order-entry-and-job-generation)
 6. [Automatic Order Generation](#automatic-order-generation)
